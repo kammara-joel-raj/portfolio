@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kammara Joel Raj — Offensive Security & Red Team Portfolio</title>
+<meta name="description" content="Kammara Joel Raj — offensive security engineer in training, CRTA certified, top 3% on TryHackMe (rank #69,670). Penetration testing, Active Directory, full-stack & AI/ML.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l2.7 7 7.5.4-5.8 4.8 2 7.3L12 16.9l-6.4 4.4 2-7.3L1.8 9.2l7.5-.4z' fill='%23C8102E' stroke='%23171310' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Noto+Sans+JP:wght@900&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS & BASE ============ */
+:root{
+  --paper:#F1E7D0; --paper2:#E8DABE; --cream:#F8F1DF; --ink:#171310; --ink2:#241D16;
+  --red:#C8102E; --teal:#12A08F; --gold:#E2A413; --orange:#E0662B;
+  --nav-h:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font-family:'Archivo',sans-serif;line-height:1.6}
+::selection{background:var(--red);color:var(--cream)}
+::-webkit-scrollbar{width:12px;background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--ink);border:3px solid var(--paper)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+img,svg{display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;position:relative}
+.jp{font-family:'Noto Sans JP',sans-serif;font-weight:900}
+section{position:relative;padding:clamp(4.5rem,9vw,7.5rem) clamp(1.25rem,5vw,4.5rem);scroll-margin-top:calc(var(--nav-h) + 10px)}
+.sec-ink{background:var(--ink);color:var(--cream);clip-path:polygon(0 3vw,100% 0,100% calc(100% - 3vw),0 100%);padding-top:calc(clamp(4.5rem,9vw,7.5rem) + 3vw);padding-bottom:calc(clamp(4.5rem,9vw,7.5rem) + 3vw)}
+.vjp{position:absolute;top:50%;right:clamp(.4rem,1.6vw,1.8rem);transform:translateY(-50%);writing-mode:vertical-rl;font-family:'Noto Sans JP';font-weight:900;font-size:clamp(2.1rem,4.5vw,3.4rem);letter-spacing:.35em;opacity:.09;pointer-events:none;user-select:none;color:var(--ink)}
+.sec-ink .vjp{color:var(--cream);opacity:.12}
+.nbox{display:inline-block;background:var(--ink);color:var(--cream);padding:.45em .85em;font-weight:800;font-size:.72rem;letter-spacing:.14em;transform:skewX(-6deg);margin-bottom:1.1rem}
+.hazard{height:12px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:repeating-linear-gradient(-45deg,var(--ink) 0 10px,transparent 10px 20px)}
+
+/* ============ BUTTONS / CHIPS ============ */
+.btn{font-family:'Anton',sans-serif;letter-spacing:.06em;font-size:.98rem;text-transform:uppercase;padding:.8em 1.35em;border:3px solid var(--ink);background:var(--cream);color:var(--ink);box-shadow:5px 5px 0 var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:.55rem;transform:skewX(-6deg);text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s,color .15s}
+.btn:hover{transform:skewX(-6deg) translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:skewX(-6deg) translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn-ink{background:var(--ink);color:var(--cream)}
+.btn-red{background:var(--red);color:var(--cream)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn svg{width:1.05em;height:1.05em}
+.chip{display:inline-block;border:2px solid rgba(23,19,16,.4);padding:.28em .65em;font-size:.7rem;font-weight:800;letter-spacing:.08em;margin:.28rem .28rem 0 0;text-transform:uppercase}
+.sec-ink .chip{border-color:rgba(248,241,223,.35)}
+svg.lucide{width:1.1em;height:1.1em;stroke-width:2.4}
+
+/* ============ NAV ============ */
+#topnav{position:fixed;inset:0 0 auto 0;z-index:200;height:var(--nav-h);background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 clamp(1rem,4vw,2.5rem)}
+.logo{display:flex;align-items:center;gap:.55rem;text-decoration:none;font-family:'Anton';font-size:1.05rem;letter-spacing:.05em;transform:skewX(-6deg)}
+.logo svg{color:var(--gold);width:1.25em;height:1.25em}
+.logo b{color:var(--red);font-weight:400}
+.nav-links{display:flex;gap:.2rem}
+.nav-links a{color:var(--cream);text-decoration:none;font-weight:800;font-size:.66rem;letter-spacing:.14em;padding:.55em .6em;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a.active{background:var(--cream);color:var(--ink);transform:skewX(-8deg)}
+.icon-btn{background:transparent;border:2px solid var(--cream);color:var(--cream);width:40px;height:40px;display:none;place-items:center;cursor:pointer}
+.icon-btn svg{width:1.2em;height:1.2em}
+#menuBtn{display:grid}
+@media(min-width:1180px){#menuBtn{display:none}}
+
+/* ============ HERO ============ */
+#hero{min-height:100svh;display:flex;align-items:center;padding-top:calc(var(--nav-h) + 2rem);padding-bottom:3rem;position:relative;overflow:hidden}
+.hero-burst{position:absolute;width:min(72vw,780px);aspect-ratio:1;border-radius:50%;left:-16%;top:46%;translate:0 -50%;background:repeating-conic-gradient(from 0deg,transparent 0deg 3.2deg,rgba(23,19,16,.07) 3.2deg 4.6deg);animation:spin 90s linear infinite;pointer-events:none}
+.hero-ht{position:absolute;top:-6%;right:-8%;width:44%;height:64%;transform:rotate(14deg);background-image:radial-gradient(var(--ink) 1.2px,transparent 1.5px);background-size:9px 9px;opacity:.45;clip-path:polygon(100% 0,100% 100%,0 0);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,4vw,4rem);align-items:center;width:100%}
+.hero-kicker{display:inline-flex;align-items:center;gap:.55rem;border:2.5px solid var(--ink);padding:.5em .85em;font-weight:900;letter-spacing:.14em;font-size:.68rem;background:var(--cream);box-shadow:4px 4px 0 var(--ink);margin-bottom:1.6rem}
+.hero-kicker svg{color:var(--red)}
+.hero-title{font-family:'Anton';text-transform:uppercase;line-height:.94;transform:skewX(-6deg);margin-left:-.06em}
+.hero-title .t1{display:block;font-size:clamp(1.5rem,3.8vw,2.6rem);letter-spacing:.05em}
+.hero-title .t2{display:block;font-size:clamp(3rem,9.5vw,7.2rem);color:var(--red);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.hero-title .t3{display:block;font-size:clamp(2.2rem,7vw,5.2rem);color:transparent;-webkit-text-stroke:2.5px var(--ink);text-shadow:6px 6px 0 var(--gold)}
+.hero-sub{background:var(--ink);color:var(--cream);padding:1rem 1.2rem;max-width:54ch;font-style:italic;font-weight:500;font-size:.95rem;margin:1.8rem 0 1.6rem;transform:rotate(-.6deg);box-shadow:6px 6px 0 rgba(23,19,16,.25)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1.2rem}
+.mini-links{display:flex;flex-wrap:wrap;gap:1.4rem}
+.mini-links a{display:inline-flex;align-items:center;gap:.4rem;font-weight:800;font-size:.72rem;letter-spacing:.12em;text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
+.mini-links a:hover{color:var(--red);border-color:var(--red)}
+.mini-links svg{width:.95em;height:.95em}
+.go{position:absolute;font-family:'Noto Sans JP';font-weight:900;color:var(--ink);opacity:.14;animation:goFloat 5s ease-in-out infinite;pointer-events:none;user-select:none;line-height:1;letter-spacing:.05em}
+.go.red{color:var(--red);opacity:.22}
+.starburst{position:absolute;top:13%;right:clamp(1rem,4vw,4.5rem);width:clamp(118px,13vw,168px);aspect-ratio:1;z-index:3}
+.starburst svg{width:100%;height:100%;animation:spin 26s linear infinite;filter:drop-shadow(4px 4px 0 rgba(23,19,16,.85))}
+.burst-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:'Anton';font-size:clamp(.68rem,.95vw,.9rem);line-height:1.3;transform:rotate(-8deg);letter-spacing:.03em}
+.burst-txt b{font-size:1.5em;color:var(--red);-webkit-text-stroke:1px var(--ink)}
+.scroll-hint{position:absolute;left:50%;bottom:1.2rem;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.2rem;font-weight:900;font-size:.62rem;letter-spacing:.3em;opacity:.75}
+.scroll-hint svg{animation:bounce 1.6s ease-in-out infinite}
+
+/* ============ TICKER ============ */
+.ticker{background:var(--ink);color:var(--cream);transform:rotate(-1.1deg) scale(1.04);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:.6rem 0;overflow:hidden;margin:1.5rem 0}
+.tk-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.tk-set{display:flex;align-items:center;gap:2.2rem;padding-right:2.2rem;font-family:'Anton';font-size:.85rem;letter-spacing:.14em;white-space:nowrap}
+.tk-set b{color:var(--gold);font-weight:400}
+
+/* ============ CHAPTER HEADERS ============ */
+.chap{display:flex;align-items:flex-end;gap:1.2rem;margin-bottom:clamp(2rem,4vw,3.2rem);flex-wrap:wrap}
+.chap-tag{background:var(--ink);color:var(--cream);font-weight:900;padding:.4em 1em;transform:skewX(-8deg);letter-spacing:.22em;font-size:.68rem;white-space:nowrap}
+.sec-ink .chap-tag{background:var(--red);color:var(--cream)}
+.chap-title{font-family:'Anton';font-size:clamp(2.1rem,5.6vw,4rem);transform:skewX(-6deg);line-height:.95;letter-spacing:.01em}
+.chap-cap{width:100%;font-style:italic;font-weight:500;font-size:.92rem;opacity:.8;max-width:62ch;margin-top:.4rem}
+
+/* ============ PANELS ============ */
+.panel{background:var(--cream);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:clamp(1.2rem,2.5vw,1.8rem);transform:rotate(var(--tilt,0deg));position:relative}
+.panel-d{background:var(--ink2);border:3px solid var(--cream);box-shadow:8px 8px 0 rgba(0,0,0,.55);padding:clamp(1.2rem,2.5vw,1.8rem);transform:rotate(var(--tilt,0deg));position:relative}
+
+/* ============ CH1 ABOUT ============ */
+.origin-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,4vw,3.5rem);align-items:start}
+.origin-copy p{margin-bottom:1.1rem;font-size:1.02rem}
+.factline{display:flex;flex-wrap:wrap;gap:.7rem 1.8rem;border-top:3px solid var(--ink);padding-top:1.1rem;margin-top:1.4rem}
+.factline div{font-size:.72rem}
+.factline b{display:block;font-weight:900;letter-spacing:.18em;font-size:.62rem;opacity:.55;margin-bottom:.15rem}
+.license{transform:rotate(-1.6deg)}
+.lic-head{display:flex;justify-content:space-between;align-items:center;background:var(--red);color:var(--cream);font-family:'Anton';letter-spacing:.1em;font-size:.95rem;padding:.5em .8em;margin:-1.2rem -1.2rem 1rem;border-bottom:3px solid var(--ink)}
+.lic-head span{font-size:.62rem;letter-spacing:.2em;font-family:'Archivo';font-weight:800;opacity:.9}
+.lic-body{display:flex;gap:1.1rem;flex-wrap:wrap}
+.lic-photo{width:108px;height:130px;flex:0 0 auto;border:3px solid var(--ink);background-image:radial-gradient(var(--ink) 1.2px,transparent 1.5px);background-size:7px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;text-align:center}
+.lic-photo b{font-family:'Anton';font-size:1.9rem;background:var(--cream);padding:.1em .25em;border:2px solid var(--ink)}
+.lic-photo i{font-style:normal;font-size:.5rem;font-weight:900;letter-spacing:.14em;background:var(--cream);padding:.2em .4em}
+.lic-fields{flex:1;min-width:200px}
+.lic-fields div{padding:.3rem 0;border-bottom:1.5px dashed rgba(23,19,16,.3);font-size:.82rem}
+.lic-fields b{display:inline-block;font-weight:900;letter-spacing:.16em;font-size:.58rem;opacity:.55;width:104px;vertical-align:top;padding-top:.2em}
+.status-dot{display:inline-block;width:.6em;height:.6em;background:var(--teal);border:1.5px solid var(--ink);margin-right:.4em;animation:pulse 1.6s infinite}
+.barcode{height:32px;margin-top:1rem;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 7px,transparent 7px 12px,var(--ink) 12px 13px,transparent 13px 17px)}
+.barcode+p{font-family:'Anton';letter-spacing:.5em;font-size:.7rem;text-align:center;margin-top:.3rem}
+
+/* ---- MISSION LOG ---- */
+.mission{margin-top:clamp(2.2rem,4vw,3.2rem)}
+.m-head{display:flex;align-items:center;gap:.6rem;font-family:'Anton';font-size:1.05rem;letter-spacing:.05em;margin-bottom:1.3rem;transform:skewX(-6deg)}
+.m-head svg{color:var(--red);width:1.2em;height:1.2em}
+.m-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.m-step{display:flex;align-items:flex-start;gap:.7rem;border:2.5px solid var(--ink);padding:.9rem;background:#FFFDF6}
+.m-step .mi{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border:2.5px solid var(--ink)}
+.m-step .mi svg{width:1.1em;height:1.1em}
+.m-step.done .mi{background:var(--teal);color:var(--cream)}
+.m-step.now{box-shadow:5px 5px 0 var(--red);transform:rotate(.6deg)}
+.m-step.now .mi{background:var(--red);color:var(--cream);animation:pulse 1.6s infinite}
+.m-step b{display:block;font-family:'Anton';font-size:.88rem;letter-spacing:.03em}
+.m-step span{font-size:.66rem;font-weight:700;letter-spacing:.05em;opacity:.7}
+
+/* ============ CH2 JOURNEY ============ */
+#journey{background:var(--paper2)}
+.tl{position:relative;max-width:960px;margin:0 auto}
+.tl::before{content:"";position:absolute;left:25px;top:8px;bottom:8px;width:4px;background:var(--ink)}
+.tl-item{position:relative;padding-left:76px;margin-bottom:3rem}
+.tl-node{position:absolute;left:3px;top:4px;width:44px;height:44px;background:var(--accent,var(--red));border:3px solid var(--ink);transform:rotate(45deg);display:grid;place-items:center;z-index:2}
+.tl-node span{transform:rotate(-45deg);color:var(--cream);display:grid;place-items:center}
+.tl-node svg{width:1.25em;height:1.25em}
+.pt-label{font-weight:900;font-size:.64rem;letter-spacing:.3em;color:var(--accent,var(--red))}
+.pt-name{font-family:'Anton';font-size:clamp(1.45rem,3vw,2rem);transform:skewX(-6deg);margin:.15rem 0 .3rem}
+.pt-name em{font-style:normal;color:var(--accent,var(--red))}
+.period{display:inline-block;font-family:'Anton';letter-spacing:.1em;font-size:.78rem;background:var(--ink);color:var(--cream);padding:.28em .6em;transform:skewX(-8deg);margin-right:.5rem}
+.period.now{background:var(--teal);animation:pulse 1.8s infinite}
+.tl-org{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:.78rem;letter-spacing:.12em;margin:.7rem 0 .6rem;text-transform:uppercase}
+.tl-org svg{width:1em;height:1em;color:var(--accent,var(--red))}
+.tl-card{padding:1.3rem 1.5rem}
+.tl-card ul{list-style:none;margin-top:.4rem}
+.tl-card li{position:relative;padding-left:1.25em;margin:.5em 0;font-size:.94rem}
+.tl-card li::before{content:"◆";position:absolute;left:0;top:.34em;font-size:.55em;color:var(--accent,var(--red))}
+.tl-note{font-style:italic;font-weight:600;font-size:.85rem;margin-top:.7rem;opacity:.85}
+
+/* ============ CH3 SKILLS ============ */
+.stands-grid{display:grid;grid-template-columns:260px minmax(280px,400px) 1fr;gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
+.stand-tabs{display:grid;gap:.8rem}
+.stand-tab{display:block;width:100%;text-align:left;background:transparent;border:2.5px solid rgba(248,241,223,.28);color:var(--cream);padding:.95rem 1.05rem;cursor:pointer;font-family:inherit;transition:all .2s}
+.stand-tab .s-name{display:block;font-family:'Anton';font-size:1.08rem;letter-spacing:.03em}
+.stand-tab .s-type{display:block;font-size:.6rem;letter-spacing:.2em;opacity:.6;margin-top:.3rem;font-weight:800}
+.stand-tab:hover{border-color:var(--cream);transform:translateX(6px)}
+.stand-tab.active{background:var(--sc);border-color:var(--cream);color:var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.6);transform:translateX(12px) rotate(-1deg)}
+.stand-tab.active .s-type{opacity:.75}
+.radar-box{padding:.8rem}
+#radar{width:100%;height:auto;opacity:0;transition:opacity .4s}
+#radar.on{opacity:1}
+.stand-cry{font-family:'Noto Sans JP';font-weight:900;color:var(--sc,var(--red));font-size:1.4rem;letter-spacing:.08em;margin-bottom:.3rem}
+.stand-name{font-family:'Anton';font-size:clamp(1.7rem,3.4vw,2.5rem);transform:skewX(-6deg);line-height:1}
+.stand-jp{font-size:.68rem;font-weight:800;letter-spacing:.22em;opacity:.6;margin:.5rem 0 1rem}
+.stand-desc{font-size:.97rem;margin-bottom:1.2rem}
+.stat-letters{display:grid;grid-template-columns:repeat(6,1fr);gap:.6rem;margin-top:1.4rem;border-top:2px solid rgba(248,241,223,.25);padding-top:1.1rem}
+.sl{text-align:center}
+.sl-l{display:block;font-size:.55rem;font-weight:900;letter-spacing:.14em;opacity:.55;margin-bottom:.15rem}
+.sl-v{font-family:'Anton';font-size:2.1rem;line-height:1}
+.grade-note{font-size:.7rem;font-style:italic;opacity:.55;margin-top:1rem}
+
+/* ============ CH4 PROJECTS ============ */
+.battles-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.5rem,3vw,2.5rem)}
+.battle{background:var(--cream);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:clamp(1.3rem,2.5vw,1.9rem);position:relative;overflow:hidden;cursor:crosshair;transform:rotate(var(--tilt,0deg));transition:filter .18s,transform .18s,box-shadow .18s}
+.battle:nth-child(1){grid-column:1/span 7}
+.battle:nth-child(2){grid-column:8/span 5;margin-top:2.8rem}
+.battle:nth-child(3){grid-column:1/span 5;margin-top:-1.2rem}
+.battle:nth-child(4){grid-column:6/span 7}
+.battle:hover,.battle:active{filter:invert(1) hue-rotate(180deg);transform:rotate(var(--tilt,0deg)) translate(-5px,-5px);box-shadow:13px 13px 0 var(--ink)}
+.b-tag{display:inline-flex;align-items:center;gap:.45rem;font-weight:900;font-size:.62rem;letter-spacing:.22em;border:2px solid var(--pc,var(--red));color:var(--pc,var(--red));padding:.35em .7em;margin-bottom:.8rem}
+.b-tag svg{width:1em;height:1em}
+.b-title{font-family:'Anton';font-size:clamp(1.5rem,3vw,2.15rem);transform:skewX(-6deg);line-height:1;margin-bottom:.35rem}
+.b-sub{font-weight:900;font-size:.75rem;letter-spacing:.16em;margin-bottom:.8rem;text-transform:uppercase}
+.b-alias{font-style:italic;font-weight:600;font-size:.78rem;opacity:.65;margin:-.2rem 0 .7rem}
+.b-desc{font-size:.94rem;margin-bottom:1rem;max-width:58ch}
+.wm{position:absolute;right:-.15em;bottom:-.32em;font-family:'Noto Sans JP';font-weight:900;font-size:clamp(4.5rem,9vw,7.5rem);line-height:1;opacity:.1;transform:rotate(-6deg);pointer-events:none;letter-spacing:.05em}
+.sfx{position:absolute;top:.7rem;right:.9rem;font-family:'Noto Sans JP';font-weight:900;font-size:1.2rem;color:var(--pc,var(--red));transform:rotate(8deg) scale(.4);opacity:0;transition:all .18s;pointer-events:none}
+.battle:hover .sfx{opacity:1;transform:rotate(8deg) scale(1)}
+.thm-link{display:inline-flex;align-items:center;gap:.45rem;font-weight:900;font-size:.72rem;letter-spacing:.14em;color:var(--red);text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px}
+.b-stat{font-family:'Anton';font-size:2.6rem;line-height:1;color:var(--red);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;margin-right:.4rem}
+
+/* ============ CH5 ACHIEVEMENTS ============ */
+.top-feature{display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem 2.5rem;margin-bottom:2.2rem;overflow:hidden}
+.tf-num{font-family:'Anton';font-size:clamp(3.6rem,10vw,7.2rem);line-height:.9;color:var(--gold);-webkit-text-stroke:2.5px var(--cream);paint-order:stroke fill;transform:skewX(-6deg);position:relative}
+.tf-num::after{content:"";position:absolute;inset:-18% -12%;background:repeating-conic-gradient(from 20deg,transparent 0deg 4deg,rgba(248,241,223,.08) 4deg 5.6deg);z-index:-1;border-radius:50%}
+.tf-body{flex:1;min-width:260px}
+.tf-body h3{font-family:'Anton';font-size:1.4rem;letter-spacing:.04em;margin-bottom:.3rem}
+.tf-body p{font-size:.92rem;opacity:.85;max-width:52ch;margin-bottom:1rem}
+.gstats{display:flex;flex-wrap:wrap;border-top:3px solid var(--cream);border-bottom:3px solid var(--cream);margin-bottom:2.5rem}
+.gstat{flex:1 1 160px;padding:1.2rem 1.5rem;border-right:2px dashed rgba(248,241,223,.25)}
+.gstat:last-child{border-right:none}
+.gnum{display:block;font-family:'Anton';font-size:clamp(2.2rem,5vw,3.2rem);color:var(--gold);line-height:1}
+.glab{font-size:.62rem;font-weight:900;letter-spacing:.2em;opacity:.65}
+.gold-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
+.crta-t{font-family:'Anton';font-size:1.5rem;transform:skewX(-6deg);display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.crta-t svg{color:var(--gold);width:1.2em;height:1.2em}
+.paths{list-style:none;margin-top:1rem}
+.paths li{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:.9rem;padding:.45rem 0;border-bottom:1.5px dashed rgba(248,241,223,.2)}
+.paths svg{color:var(--teal);width:1em;height:1em;flex:0 0 auto}
+.hacks{display:grid;gap:1.4rem}
+.hack{padding:1.1rem 1.3rem}
+.hack:nth-child(2){margin-left:2.2rem}
+.hack:nth-child(3){margin-left:.8rem}
+.hack-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.35rem}
+.hack-top svg{color:var(--gold);width:1.4em;height:1.4em}
+.hack-tag{font-family:'Anton';font-size:.7rem;letter-spacing:.12em;background:var(--gold);color:var(--ink);padding:.3em .6em;transform:skewX(-8deg)}
+.hack h4{font-family:'Anton';font-size:1.15rem;letter-spacing:.03em}
+.hack p{font-size:.85rem;opacity:.8}
+
+/* ============ CH6 BEYOND ============ */
+.allies-grid{display:grid;grid-template-columns:7fr 5fr;gap:clamp(1.6rem,3vw,2.6rem);align-items:stretch}
+.ally-ic{width:52px;height:52px;display:grid;place-items:center;border:3px solid var(--ink);background:var(--gold);margin-bottom:1rem;transform:rotate(-4deg)}
+.ally-ic svg{width:1.5em;height:1.5em}
+.ally h3{font-family:'Anton';font-size:clamp(1.4rem,2.6vw,1.9rem);transform:skewX(-6deg);margin-bottom:.3rem}
+.ally .role{font-weight:900;font-size:.68rem;letter-spacing:.2em;color:var(--red);margin-bottom:.8rem}
+.ally p{font-size:.95rem}
+.verified{display:inline-flex;align-items:center;gap:.5rem;font-weight:900;font-size:.62rem;letter-spacing:.16em;margin-top:1.1rem;border-top:2px solid var(--ink);padding-top:.8rem}
+.verified svg{color:var(--teal);width:1.2em;height:1.2em}
+
+/* ============ CONTACT / TBC ============ */
+#contact .wrap{max-width:920px;text-align:center}
+.quote{position:relative;display:inline-block;margin:1.5rem 0 1.8rem}
+.quote .go{opacity:.18}
+.quote-l1{display:block;font-family:'Anton';font-size:clamp(1.7rem,4.5vw,3.2rem);transform:skewX(-6deg);letter-spacing:.02em}
+.quote-l2{display:block;font-family:'Anton';font-size:clamp(2.6rem,7.5vw,5.4rem);transform:skewX(-6deg);color:var(--red);-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;line-height:1}
+.contact-sub{max-width:58ch;margin:0 auto 2.2rem;font-size:1rem}
+.contact-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+#tbc{background:var(--ink);color:var(--cream);border-top:6px solid var(--red);padding:3rem clamp(1.25rem,5vw,4rem) 1.6rem;text-align:center}
+.tbc-inner{display:flex;align-items:center;justify-content:center;gap:clamp(.8rem,3vw,2rem);flex-wrap:wrap}
+.tbc-text{font-family:'Anton';font-size:clamp(2rem,6vw,4.2rem);transform:skewX(-8deg);letter-spacing:.03em}
+.tbc-arrow{width:clamp(70px,10vw,120px);animation:nudge 1.6s ease-in-out infinite}
+.tbc-song{display:flex;align-items:center;justify-content:center;gap:.5rem;font-style:italic;font-size:.85rem;opacity:.7;margin:1.2rem 0 2.2rem}
+.foot{border-top:1.5px dashed rgba(248,241,223,.3);padding-top:1.1rem;font-size:.66rem;font-weight:800;letter-spacing:.18em;opacity:.65;display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap}
+.foot svg{width:1.1em;height:1.1em;color:var(--gold)}
+
+/* ============ FIXED UI ============ */
+#zaBtn{position:fixed;right:16px;bottom:16px;z-index:460;display:flex;align-items:center;gap:.55rem;background:var(--ink);color:var(--cream);border:3px solid var(--gold);padding:.55em .9em;font-family:'Anton';letter-spacing:.09em;font-size:.82rem;cursor:pointer;box-shadow:4px 4px 0 rgba(0,0,0,.45);transition:transform .15s,background .2s,color .2s}
+#zaBtn:hover{transform:translate(-2px,-2px)}
+#zaBtn .za-play{display:none}
+body.timestop #zaBtn{background:var(--gold);color:var(--ink);animation:zaPulse 1.2s ease-in-out infinite}
+body.timestop #zaBtn .za-clock{display:none}
+body.timestop #zaBtn .za-play{display:block}
+#zaHint{position:fixed;right:16px;bottom:74px;z-index:455;background:var(--cream);color:var(--ink);border:2px solid var(--ink);font-weight:900;font-size:.58rem;letter-spacing:.16em;padding:.5em .7em;transform:rotate(-3deg);opacity:0;transition:opacity .6s;pointer-events:none;box-shadow:3px 3px 0 var(--ink)}
+#zaHint.show{opacity:1}
+#tsOverlay{position:fixed;inset:0;pointer-events:none;z-index:420;display:none}
+body.timestop #tsOverlay{display:block;box-shadow:inset 0 0 18vmax rgba(12,6,0,.55)}
+#tsFlash{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:430;text-align:center}
+.tf-wrap{opacity:0}
+.tf-wrap.run{animation:tfIn .32s cubic-bezier(.2,1.6,.3,1) both,tfOut .5s 1.6s forwards}
+.tf-main{font-family:'Anton';font-size:clamp(2.8rem,12vw,8.5rem);color:var(--gold);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;transform:skewX(-6deg);line-height:1}
+.tf-sub{font-family:'Noto Sans JP';font-weight:900;color:var(--cream);letter-spacing:.15em;font-size:clamp(.8rem,2vw,1.2rem);text-shadow:2px 2px 0 var(--ink)}
+#tsClock{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:425;display:none;flex-direction:column;align-items:center;gap:.35rem;color:var(--gold);pointer-events:none}
+body.timestop #tsClock{display:flex}
+#tsClock svg{width:52px;height:52px;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.6))}
+#tsClock span{font-weight:900;font-size:.6rem;letter-spacing:.22em;color:var(--cream);text-shadow:1px 1px 0 var(--ink)}
+.toki{position:fixed;font-family:'Noto Sans JP';font-weight:900;pointer-events:none;z-index:415;animation:tokiDrift 5s ease-in-out infinite alternate}
+#oraLayer{position:fixed;inset:0;pointer-events:none;z-index:260}
+.ora{position:fixed;font-family:'Anton';letter-spacing:.02em;pointer-events:none;white-space:nowrap}
+#menuOverlay{position:fixed;inset:0;z-index:470;background:var(--ink);background-image:radial-gradient(rgba(248,241,223,.07) 1.2px,transparent 1.5px);background-size:10px 10px;color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#menuOverlay.open{opacity:1;visibility:visible}
+#menuClose{position:absolute;top:16px;right:16px;display:grid}
+.menu-links{display:flex;flex-direction:column;gap:.4rem;text-align:center}
+.menu-links a{font-family:'Anton';font-size:clamp(1.9rem,8vw,3.2rem);text-decoration:none;transform:skewX(-6deg);line-height:1.15;transition:color .15s,transform .15s}
+.menu-links a small{font-family:'Archivo';font-size:.6rem;font-weight:900;letter-spacing:.28em;vertical-align:middle;margin-left:.7rem;opacity:.5}
+.menu-links a:hover{color:var(--red);transform:skewX(-6deg) translateX(10px)}
+.menu-foot{margin-top:2.5rem;font-weight:800;font-size:.62rem;letter-spacing:.22em;opacity:.55;font-family:'Noto Sans JP'}
+
+/* ============ SPEECH BUBBLES ============ */
+.bubble{position:relative;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:.85rem 1rem;margin:.85rem 0}
+.bubble::after{content:"";position:absolute;bottom:-11px;width:15px;height:15px;background:#fff;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg)}
+.b-j::after{left:26px}
+.b-u::after{right:26px}
+.b-u{background:#FFE9E6}
+.b-u::after{background:#FFE9E6}
+.react{background:#FFF6D8;transform:rotate(-.8deg)}
+.react::after{background:#FFF6D8}
+.who{display:inline-block;font-family:'Anton';font-size:.62rem;letter-spacing:.2em;padding:.25em .6em;margin-bottom:.5rem}
+.w-j{background:var(--ink);color:var(--cream)}
+.w-u{background:var(--red);color:var(--cream)}
+.b-line{font-weight:800;font-size:.8rem;letter-spacing:.06em;margin-bottom:.15rem}
+.b-pred{font-style:italic;font-weight:600;font-size:.95rem;min-height:1.4em}
+#replyLine{font-style:italic;font-weight:600;min-height:1.4em}
+#reactLine{font-weight:600;font-size:.92rem}
+.typing::after{content:"▍";color:var(--red);animation:blink 1s steps(1) infinite}
+.pop{animation:popIn .35s cubic-bezier(.2,1.6,.3,1) both}
+.hide{display:none!important}
+.p-head{display:flex;align-items:center;gap:.55rem;font-weight:900;font-size:.66rem;letter-spacing:.2em;margin-bottom:.4rem}
+.p-head svg{color:var(--red);width:1.1em;height:1.1em}
+.p-count{margin-left:auto;opacity:.55;letter-spacing:.1em}
+.predict .btn{width:100%;justify-content:center;margin-top:.4rem}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(42px) rotate(calc(var(--tilt,0deg) + 2.2deg)) scale(.97);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:translateY(0) rotate(var(--tilt,0deg)) scale(1)}
+
+/* ============ KEYFRAMES ============ */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes goFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(3deg)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes blink{50%{opacity:0}}
+@keyframes popIn{from{transform:scale(.75) rotate(-3deg);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tfIn{from{transform:scale(2.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tfOut{to{opacity:0;transform:scale(.92)}}
+@keyframes zaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
+@keyframes tokiDrift{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-34px) rotate(6deg)}}
+
+/* ============ TIME STOP ============ */
+#page,#topnav{transition:filter .28s}
+body.timestop #page,body.timestop #topnav{filter:invert(1) hue-rotate(180deg)}
+body.timestop #page,body.timestop #page *{animation-play-state:paused!important}
+body.menu-open{overflow:hidden}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1180px){.nav-links{display:none}}
+@media(max-width:1000px){
+  .stands-grid{grid-template-columns:1fr}
+  .stand-tabs{display:flex;overflow-x:auto;padding-bottom:.6rem}
+  .stand-tab{min-width:230px}
+  .radar-box{max-width:420px;margin:0 auto}
+}
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .starburst{top:auto;bottom:11rem;right:.6rem;width:108px}
+  .origin-grid,.gold-grid,.allies-grid{grid-template-columns:1fr}
+  .hack:nth-child(2),.hack:nth-child(3){margin-left:0}
+  .m-steps{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .battle{grid-column:1/-1!important;margin-top:0!important}
+}
+@media(max-width:720px){
+  .vjp{display:none}
+  .tl::before{left:17px}
+  .tl-item{padding-left:52px}
+  .tl-node{width:36px;height:36px;left:0}
+  .stat-letters{grid-template-columns:repeat(3,1fr);row-gap:1.2rem}
+  .hero-burst{left:-40%}
+}
+@media(max-width:520px){.m-steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav id="topnav">
+  <a href="#hero" class="logo"><i data-lucide="star"></i>KAMMARA <b>JOEL RAJ</b></a>
+  <div class="nav-links">
+    <a href="#origin">ABOUT</a><a href="#journey">JOURNEY</a><a href="#skills">SKILLS</a><a href="#projects">PROJECTS</a><a href="#wins">ACHIEVEMENTS</a><a href="#beyond">BEYOND</a><a href="#contact">CONTACT</a>
+  </div>
+  <button id="menuBtn" class="icon-btn" aria-label="Open menu"><i data-lucide="menu"></i></button>
+</nav>
+
+<div id="page">
+
+<!-- ============ HERO ============ -->
+<header id="hero">
+  <div class="hero-burst" aria-hidden="true"></div>
+  <div class="hero-ht" aria-hidden="true"></div>
+  <span class="vjp jp" aria-hidden="true">奇妙な冒険</span>
+
+  <!-- floating menacing -->
+  <span class="go" style="left:4%;top:16%;font-size:2.4rem;animation-delay:.2s">ゴ</span>
+  <span class="go" style="left:12%;bottom:22%;font-size:3.2rem;animation-delay:1.1s">ゴ</span>
+  <span class="go" style="left:44%;top:12%;font-size:2rem;animation-delay:.6s">ゴゴ</span>
+  <span class="go red" style="right:6%;bottom:14%;font-size:3rem;animation-delay:.9s">ゴゴゴ</span>
+  <span class="go" style="right:30%;top:9%;font-size:1.8rem;animation-delay:1.6s">ゴ</span>
+  <span class="go red" style="left:55%;bottom:8%;font-size:2.2rem;animation-delay:.4s">ゴ</span>
+
+  <div class="starburst" aria-hidden="true">
+    <svg viewBox="-70 -70 140 140">
+      <polygon id="burstPoly" fill="#E2A413" stroke="#171310" stroke-width="3"/>
+      <polygon id="burstPoly2" fill="none" stroke="#171310" stroke-width="1.5" opacity=".35"/>
+    </svg>
+    <div class="burst-txt"><span><b>TOP 3%</b><br>TRYHACKME<br>RANK #69,670</span></div>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-kicker"><i data-lucide="star"></i>KAMMARA JOEL RAJ · OFFENSIVE SECURITY · CRTA CERTIFIED</span>
+      <h1 class="hero-title">
+        <span class="t1">A BIZARRE PORTFOLIO BY</span>
+        <span class="t2">RED TEAMER</span>
+        <span class="t3">IN TRAINING</span>
+      </h1>
+      <p class="hero-sub">I break into systems — web apps, Active Directory networks, anything with a pulse — and then tell the people who own them exactly how to fix it. CRTA certified. Top 3% on TryHackMe, rank #69,670 globally. Class of 2026. One goal in sight: red team operator. <span class="jp">ゴゴゴゴ…</span></p>
+      <div class="hero-cta">
+        <a href="#origin" class="btn btn-ink">READ MY STORY <i data-lucide="arrow-right"></i></a>
+        <a href="#skills" class="btn">VIEW MY ARSENAL <i data-lucide="zap"></i></a>
+        <a href="https://drive.google.com/drive/folders/1jnCCwIRySUHRttrBSHuCYFgwWvW17FNP?usp=sharing" target="_blank" rel="noopener" class="btn btn-gold">GET MY RESUME <i data-lucide="file-text"></i></a>
+      </div>
+      <div class="mini-links">
+        <a href="https://github.com/kammara-joel-raj" target="_blank" rel="noopener">GITHUB <i data-lucide="external-link"></i></a>
+        <a href="https://www.linkedin.com/in/joel-raj-kammara-71b091284" target="_blank" rel="noopener">LINKEDIN <i data-lucide="external-link"></i></a>
+        <a href="https://tryhackme.com/p/kammarajoelraj" target="_blank" rel="noopener">TRYHACKME <i data-lucide="external-link"></i></a>
+      </div>
+    </div>
+
+    <!-- prophecy widget -->
+    <div class="panel predict reveal" id="predictBox" style="--tilt:1.2deg">
+      <div class="p-head"><i data-lucide="sparkles"></i><span>PROPHECY MODE — YOUR NEXT LINE IS…</span><span class="p-count" id="pCount">01 / 03</span></div>
+      <div class="bubble b-j">
+        <span class="who w-j">JOEL</span>
+        <p class="b-line">Your next line is —</p>
+        <p class="b-pred" id="predLine"></p>
+      </div>
+      <div class="bubble b-u hide" id="replyB">
+        <span class="who w-u">YOU</span>
+        <p id="replyLine"></p>
+      </div>
+      <div class="bubble b-j react hide" id="reactB">
+        <span class="who w-j">JOEL</span>
+        <p id="reactLine"></p>
+      </div>
+      <button class="btn btn-red" id="predBtn"><span id="predBtnTxt">SAY THE LINE</span><i data-lucide="chevron-right"></i></button>
+    </div>
+  </div>
+
+  <div class="scroll-hint">SCROLL TO BEGIN<i data-lucide="chevron-down"></i></div>
+</header>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="tk-track">
+    <div class="tk-set">
+      <span>RED TEAMING</span><b>★</b><span>PENETRATION TESTING</span><b>★</b><span>ACTIVE DIRECTORY</span><b>★</b><span>CRTA CERTIFIED</span><b>★</b><span>TRYHACKME TOP 3%</span><b>★</b><span>GLOBAL RANK #69,670</span><b>★</b><span>90+ ROOMS</span><b>★</b><span>40+ VULNS DOCUMENTED</span><b>★</b><span>OWASP TOP 10</span><b>★</b><span>MITRE ATT&CK</span><b>★</b>
+    </div>
+    <div class="tk-set">
+      <span>RED TEAMING</span><b>★</b><span>PENETRATION TESTING</span><b>★</b><span>ACTIVE DIRECTORY</span><b>★</b><span>CRTA CERTIFIED</span><b>★</b><span>TRYHACKME TOP 3%</span><b>★</b><span>GLOBAL RANK #69,670</span><b>★</b><span>90+ ROOMS</span><b>★</b><span>40+ VULNS DOCUMENTED</span><b>★</b><span>OWASP TOP 10</span><b>★</b><span>MITRE ATT&CK</span><b>★</b>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CHAPTER 1 : ABOUT ============ -->
+<section id="origin">
+  <span class="vjp jp" aria-hidden="true">起源</span>
+  <div class="wrap">
+    <div class="chap reveal">
+      <span class="chap-tag">CHAPTER 1 — ABOUT ME</span>
+      <h2 class="chap-title">THE ORIGIN STORY</h2>
+      <p class="chap-cap">Every security career starts somewhere. Mine started with a keyboard and a very suspicious amount of curiosity.</p>
+    </div>
+    <div class="origin-grid">
+      <div class="origin-copy reveal">
+        <span class="nbox">NARRATION — THE BEGINNING</span>
+        <p>I'm <strong>Kammara Joel Raj</strong> — Hyderabad-born, Kuwait-raised, and a final-year <strong>B.Tech Computer Science (Honors)</strong> student at Andhra University, Class of 2026.</p>
+        <p>Somewhere between my first Python script and my first Domain Admin escalation, the goal became crystal clear: <strong>I want to become a red team operator.</strong> Not just someone who finds vulnerabilities — someone who thinks like the adversary, chains weaknesses into full attack paths, and documents everything so defenders can actually fix it.</p>
+        <p>So far, that mission has meant a <strong>CRTA certification</strong>, a <strong>top 3% global rank on TryHackMe (#69,670 worldwide)</strong>, and <strong>40+ real vulnerabilities documented</strong> during my security internship. The training continues. <span class="jp">ゴゴゴゴ…</span></p>
+        <div class="factline">
+          <div><b>LOCATION</b>Hyderabad, Telangana, India</div>
+          <div><b>EDUCATION</b>Andhra University — CSE (Hons)</div>
+          <div><b>CLASS OF</b>2026 · CGPA 7.75/10</div>
+          <div><b>STATUS</b><span class="status-dot"></span>Open to opportunities</div>
+        </div>
+      </div>
+
+      <div class="panel license reveal" style="--tilt:-1.6deg;--d:.15s">
+        <div class="lic-head">RED TEAMER LICENSE <span>No. CRTA-2024 · Speedwagon Foundation</span></div>
+        <div class="lic-body">
+          <div class="lic-photo"><b>J★R</b><i>PHOTO: ACCESS DENIED</i></div>
+          <div class="lic-fields">
+            <div><b>NAME</b>KAMMARA JOEL RAJ</div>
+            <div><b>BASE</b>HYDERABAD, INDIA — RAISED IN KUWAIT</div>
+            <div><b>TRAINING</b>ANDHRA UNIVERSITY — CSE (HONS) '26</div>
+            <div><b>SPECIALTY</b>OFFENSIVE SECURITY / RED TEAMING</div>
+            <div><b>CERTIFIED</b>CRTA — RED TEAM ANALYST</div>
+            <div><b>TRYHACKME</b>TOP 3% · RANK #69,670</div>
+            <div><b>BATTLE CRY</b><span class="jp">ゴゴゴゴ…</span></div>
+            <div><b>STATUS</b><span class="status-dot"></span>ACTIVE — OPEN TO ROLES</div>
+          </div>
+        </div>
+        <div class="barcode"></div>
+        <p>CRTA·2024·IND·701</p>
+      </div>
+    </div>
+
+    <!-- MISSION LOG -->
+    <div class="panel mission reveal">
+      <div class="m-head"><i data-lucide="activity"></i>MISSION LOG — ROAD TO RED TEAM</div>
+      <div class="m-steps">
+        <div class="m-step done">
+          <div class="mi"><i data-lucide="check"></i></div>
+          <div><b>CRTA CERTIFIED</b><span>Certified Red Team Analyst</span></div>
+        </div>
+        <div class="m-step done">
+          <div class="mi"><i data-lucide="flag"></i></div>
+          <div><b>TOP 3% ON TRYHACKME</b><span>Rank #69,670 · 90+ rooms cleared</span></div>
+        </div>
+        <div class="m-step done">
+          <div class="mi"><i data-lucide="crosshair"></i></div>
+          <div><b>40+ VULNS DOCUMENTED</b><span>Real findings, real reports, in the field</span></div>
+        </div>
+        <div class="m-step now">
+          <div class="mi"><i data-lucide="radio"></i></div>
+          <div><b>RED TEAM OPERATOR</b><span>Next objective — IN PROGRESS</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 2 : JOURNEY ============ -->
+<section id="journey">
+  <div class="wrap">
+    <div class="chap reveal">
+      <span class="chap-tag">CHAPTER 2 — EXPERIENCE</span>
+      <h2 class="chap-title">THE JOURNEY SO FAR</h2>
+      <p class="chap-cap">Four parts, one trajectory: from a kid who liked breaking things, to an engineer who breaks things professionally — with paperwork.</p>
+    </div>
+    <div class="tl">
+
+      <div class="tl-item reveal" style="--accent:var(--teal)">
+        <div class="tl-node"><span><i data-lucide="map-pin"></i></span></div>
+        <p class="pt-label">PART 1 · 2020 — 2022 · HIGH SCHOOL</p>
+        <h3 class="pt-name"><em>The Training Begins</em></h3>
+        <p class="tl-org"><i data-lucide="graduation-cap"></i>India International School · Mangaf, Kuwait</p>
+        <div class="panel tl-card" style="--tilt:-.6deg">
+          <p>Before the battles began, there was only training — Computer Science, Physics, Mathematics, Chemistry. Graduated 10th &amp; 12th at 70%, having already chosen the path of the machine.</p>
+          <p class="tl-note">"A quiet origin. It never stays quiet."</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" style="--accent:var(--gold)">
+        <div class="tl-node"><span><i data-lucide="graduation-cap"></i></span></div>
+        <p class="pt-label">PART 2 · 2022 — 2026 · UNIVERSITY</p>
+        <h3 class="pt-name"><em>The University Arc</em></h3>
+        <p class="tl-org"><i data-lucide="zap"></i>Andhra University · Visakhapatnam</p>
+        <div class="panel tl-card" style="--tilt:.7deg">
+          <p>The main training arc: <strong>B.Tech CSE (Honors), CGPA 7.75</strong>. Algorithms by day, CTFs by midnight. Somewhere between compilers and hackathons, the engineer became an attacker — and the attacker learned to build. Three hackathon finals, club leadership and a podcast were forged along the way.</p>
+          <p class="tl-note">"Where the curiosity became a craft."</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" style="--accent:var(--red)">
+        <div class="tl-node"><span><i data-lucide="shield"></i></span></div>
+        <p class="pt-label">PART 3 · MAY 2024 — <span class="period now">NOW</span> · SECURITY INTERNSHIP</p>
+        <h3 class="pt-name"><em>The Security Crusade</em></h3>
+        <p class="tl-org"><i data-lucide="briefcase"></i>Information Security Associate Intern · Vatins Systems, Hyderabad</p>
+        <div class="panel tl-card" style="--tilt:-.5deg">
+          <ul>
+            <li>Identified &amp; documented <strong>40+ web application vulnerabilities</strong> — SQL Injection, XSS, IDOR — all mapped to the OWASP Top 10.</li>
+            <li>Conducted <strong>Active Directory enumeration</strong> with Nmap and C2 frameworks, surfacing misconfigurations and viable attack paths.</li>
+            <li>Achieved <strong>Domain Administrator escalation</strong> in isolated lab environments via Windows privilege escalation and lateral movement.</li>
+            <li>Authored formal <strong>penetration testing reports</strong> — attack chains plus remediation guidance, written for both technical and non-technical stakeholders.</li>
+            <li>Sharpened reverse engineering and credential harvesting in recurring internal CTF exercises.</li>
+          </ul>
+          <p class="tl-note">"The crusade has only begun. Next stop: red team."</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" style="--accent:var(--orange)">
+        <div class="tl-node"><span><i data-lucide="pen-tool"></i></span></div>
+        <p class="pt-label">PART 4 · UI/UX INTERNSHIP · KUWAIT</p>
+        <h3 class="pt-name"><em>The Design Detour</em></h3>
+        <p class="tl-org"><i data-lucide="briefcase"></i>UI/UX Intern · Combined Group, Kuwait</p>
+        <div class="panel tl-card" style="--tilt:.8deg">
+          <ul>
+            <li>Designed and optimized user workflows for the <strong>iCards iOS application</strong> — improving accessibility and user retention metrics.</li>
+            <li>Collaborated with cross-functional teams under professional mentorship, aligning design with industry-standard processes and user needs.</li>
+          </ul>
+          <p class="tl-note">"The detour that taught me: if users can't understand it, it's a vulnerability."</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="hazard" aria-hidden="true"></div>
+
+<!-- ============ CHAPTER 3 : SKILLS ============ -->
+<section id="skills" class="sec-ink">
+  <span class="vjp jp" aria-hidden="true">武器庫</span>
+  <div class="wrap" id="skillsWrap">
+    <div class="chap reveal">
+      <span class="chap-tag">CHAPTER 3 — SKILLS</span>
+      <h2 class="chap-title">MY ARSENAL</h2>
+      <p class="chap-cap">In JoJo, a "Stand" is your fighting spirit given form. These are mine — four disciplines, each battle-tested. Select one to inspect its stats.</p>
+    </div>
+    <div class="stands-grid reveal">
+      <div class="stand-tabs" id="standTabs">
+        <button class="stand-tab active" data-i="0" style="--sc:#C8102E">
+          <span class="s-name">OFFENSIVE SECURITY</span><span class="s-type">PRIMARY — THE RED TEAM PATH</span>
+        </button>
+        <button class="stand-tab" data-i="1" style="--sc:#E2A413">
+          <span class="s-name">FULL-STACK DEVELOPMENT</span><span class="s-type">SUPPORT — BUILD IT BACK</span>
+        </button>
+        <button class="stand-tab" data-i="2" style="--sc:#12A08F">
+          <span class="s-name">AI &amp; MACHINE LEARNING</span><span class="s-type">SUPPORT — SMARTER ATTACKS</span>
+        </button>
+        <button class="stand-tab" data-i="3" style="--sc:#E0662B">
+          <span class="s-name">DESIGN &amp; COMMUNICATION</span><span class="s-type">SUPPORT — HUMAN LAYER</span>
+        </button>
+      </div>
+      <div class="panel-d radar-box"><svg id="radar" viewBox="0 0 360 340" role="img" aria-label="Skill stat chart"></svg></div>
+      <div class="stand-info">
+        <p class="stand-cry" id="sCry">ゴゴゴゴ…</p>
+        <h3 class="stand-name" id="sName">「OFFENSIVE SECURITY」</h3>
+        <p class="stand-jp" id="sJp">脅威の波紋 — PRIMARY DISCIPLINE</p>
+        <p class="stand-desc" id="sDesc"></p>
+        <div id="sAbi"></div>
+        <div class="stat-letters" id="sStats"></div>
+        <p class="grade-note">Grading scale: A — devastating · E — still training.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 4 : PROJECTS ============ -->
+<section id="projects">
+  <span class="vjp jp" aria-hidden="true">戦績</span>
+  <div class="wrap">
+    <div class="chap reveal">
+      <span class="chap-tag">CHAPTER 4 — PROJECTS</span>
+      <h2 class="chap-title">PROJECT ARCHIVE</h2>
+      <p class="chap-cap">Real work, fought and won. The JoJo aliases are just how I remember them — hover a panel to see the battle in negative.</p>
+    </div>
+    <div class="battles-grid">
+
+      <article class="battle reveal" style="--tilt:-.5deg;--pc:#C8102E" data-sfx="ザシュッ!!">
+        <span class="wm jp" aria-hidden="true">制圧</span><span class="sfx jp" aria-hidden="true">ザシュッ!!</span>
+        <span class="b-tag"><i data-lucide="server"></i>PROJECT 01 · SECURITY LAB</span>
+        <h3 class="b-title">ACTIVE DIRECTORY ATTACK &amp; DEFENSE LAB</h3>
+        <p class="b-sub">Full attack lifecycle — initial foothold to Domain Admin · Apr–May 2024</p>
+        <p class="b-alias">aka 「King Crimson」 — the attack you never see coming.</p>
+        <p class="b-desc">Architected a virtualized enterprise network — Domain Controller, multiple client machines, the whole battlefield — then executed the complete attack lifecycle from initial foothold to <strong>Domain Admin</strong> using SMB vulnerabilities and local privilege escalation. Every move documented in a formal penetration test report.</p>
+        <span class="chip">Active Directory</span><span class="chip">SMB</span><span class="chip">Privilege Escalation</span><span class="chip">Virtualization</span><span class="chip">Formal Report</span>
+      </article>
+
+      <article class="battle reveal" style="--tilt:.8deg;--pc:#E2A413;--d:.1s" data-sfx="オラッ!!">
+        <span class="wm jp" aria-hidden="true">圧倒</span><span class="sfx jp" aria-hidden="true">オラッ!!</span>
+        <span class="b-tag"><i data-lucide="crosshair"></i>PROJECT 02 · OFFENSIVE PORTFOLIO</span>
+        <h3 class="b-title">TRYHACKME — TOP 3% GLOBAL</h3>
+        <p class="b-sub">Rank #69,670 · 90+ offensive rooms cleared</p>
+        <p class="b-alias">aka 「Star Platinum」 — precision, range, overwhelm.</p>
+        <p class="b-desc"><span class="b-stat">TOP 3%</span>Multi-tiered AD environments compromised via Kerberoasting, AS-REP Roasting and ACL abuse. OWASP Top 10 exploited by hand and with Burp Suite automation. SUID binaries, misconfigured cron jobs and kernel exploits broken on Linux; token impersonation and unquoted service paths abused on Windows.</p>
+        <span class="chip">Kerberoasting</span><span class="chip">AS-REP Roasting</span><span class="chip">ACL Abuse</span><span class="chip">Burp Suite</span>
+        <p style="margin-top:1rem"><a class="thm-link" href="https://tryhackme.com/p/kammarajoelraj" target="_blank" rel="noopener">VERIFY THE RECORD <i data-lucide="external-link"></i></a></p>
+      </article>
+
+      <article class="battle reveal" style="--tilt:-.7deg;--pc:#12A08F;--d:.05s" data-sfx="ドンッ!!">
+        <span class="wm jp" aria-hidden="true">不壊</span><span class="sfx jp" aria-hidden="true">ドンッ!!</span>
+        <span class="b-tag"><i data-lucide="blocks"></i>PROJECT 03 · DEVELOPMENT</span>
+        <h3 class="b-title">CUSTOM BLOCKCHAIN &amp; BITCOIN VIEWER</h3>
+        <p class="b-sub">Built from scratch in Rust</p>
+        <p class="b-alias">aka 「Diamond is Unbreakable」 — immutable, literally.</p>
+        <p class="b-desc">Engineered a blockchain from scratch — SHA-256 hashing, immutable block linking, the full anatomy of digital trust — plus a command-line tool that fetches, parses and visualizes real-time Bitcoin transaction data via blockchain APIs.</p>
+        <span class="chip">Rust</span><span class="chip">SHA-256</span><span class="chip">Immutable Linking</span><span class="chip">CLI</span><span class="chip">Blockchain APIs</span>
+      </article>
+
+      <article class="battle reveal" style="--tilt:.5deg;--pc:#E0662B;--d:.12s" data-sfx="ゴゴゴ!!">
+        <span class="wm jp" aria-hidden="true">黄金</span><span class="sfx jp" aria-hidden="true">ゴゴゴ!!</span>
+        <span class="b-tag"><i data-lucide="shopping-cart"></i>PROJECT 04 · FULL-STACK &amp; AI</span>
+        <h3 class="b-title">AI-POWERED UNIVERSITY STORE</h3>
+        <p class="b-sub">E-commerce platform for Andhra University · PHP + AI/ML</p>
+        <p class="b-alias">aka 「Golden Wind」 — polish in every step.</p>
+        <p class="b-desc">A complete e-commerce platform for Andhra University — PHP backend logic and database management, with AI-driven shopping personalization and dynamic inventory management. The golden path from cart to cashier.</p>
+        <span class="chip">PHP</span><span class="chip">AI/ML</span><span class="chip">Personalization</span><span class="chip">E-commerce</span>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 5 : ACHIEVEMENTS ============ -->
+<section id="wins" class="sec-ink">
+  <span class="vjp jp" aria-hidden="true">黄金</span>
+  <div class="wrap">
+    <div class="chap reveal">
+      <span class="chap-tag">CHAPTER 5 — ACHIEVEMENTS</span>
+      <h2 class="chap-title">THE TROPHY ROOM</h2>
+      <p class="chap-cap">Numbers and trophies — all externally verifiable. No stat inflation, only documented damage.</p>
+    </div>
+
+    <div class="panel-d top-feature reveal">
+      <div class="tf-num">TOP 3%</div>
+      <div class="tf-body">
+        <h3>TRYHACKME — GLOBAL RANK #69,670</h3>
+        <p>Ranked in the top 3% worldwide among millions of hackers, with 90+ offensive rooms cleared: Active Directory exploitation, web application security, and privilege escalation on both Linux and Windows.</p>
+        <a class="btn btn-gold" href="https://tryhackme.com/p/kammarajoelraj" target="_blank" rel="noopener">VERIFY PROFILE <i data-lucide="external-link"></i></a>
+      </div>
+    </div>
+
+    <div class="gstats reveal">
+      <div class="gstat"><span class="gnum" data-count="69670" data-prefix="#">0</span><span class="glab">GLOBAL RANK — TRYHACKME</span></div>
+      <div class="gstat"><span class="gnum" data-count="90" data-suffix="+">0</span><span class="glab">ROOMS CLEARED</span></div>
+      <div class="gstat"><span class="gnum" data-count="40" data-suffix="+">0</span><span class="glab">VULNS DOCUMENTED</span></div>
+      <div class="gstat"><span class="gnum" data-count="3" data-suffix="×">0</span><span class="glab">TOP-3 HACKATHON FINALS</span></div>
+      <div class="gstat"><span class="gnum" data-count="2026">0</span><span class="glab">GRADUATION — NEXT ARC</span></div>
+    </div>
+
+    <div class="gold-grid">
+      <div class="panel-d reveal" style="--tilt:-.7deg">
+        <h3 class="crta-t"><i data-lucide="award"></i>CRTA</h3>
+        <p style="font-size:.92rem;opacity:.85">Certified Red Team Analyst — adversary emulation, command &amp; control, and red team operations, certified.</p>
+        <ul class="paths">
+          <li><i data-lucide="flag"></i>Jr. Penetration Tester — path completed</li>
+          <li><i data-lucide="flag"></i>Offensive Pentesting — path completed</li>
+          <li><i data-lucide="flag"></i>Active Directory — path completed</li>
+        </ul>
+      </div>
+      <div class="hacks">
+        <div class="panel-d hack reveal" style="--tilt:.6deg">
+          <div class="hack-top"><i data-lucide="trophy"></i><span class="hack-tag">TOP 3 FINALIST</span></div>
+          <h4>SIH INTERNAL HACKATHON</h4>
+          <p>Museum Management System — built under fire, ranked among the last standing.</p>
+        </div>
+        <div class="panel-d hack reveal" style="--tilt:-.5deg;--d:.08s">
+          <div class="hack-top"><i data-lucide="trophy"></i><span class="hack-tag">TOP 3 FINALIST</span></div>
+          <h4>BUILD BHARAT THROUGH AI</h4>
+          <p>Image processing solution — teaching machines to see, judged worthy of the finals.</p>
+        </div>
+        <div class="panel-d hack reveal" style="--tilt:.7deg;--d:.16s">
+          <div class="hack-top"><i data-lucide="trophy"></i><span class="hack-tag">TOP 3 FINALIST</span></div>
+          <h4>HACKAP'ART HACKATHON</h4>
+          <p>AI chatbot development — a machine that talks back, and wins.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 6 : BEYOND ============ -->
+<section id="beyond">
+  <span class="vjp jp" aria-hidden="true">仲間</span>
+  <div class="wrap">
+    <div class="chap reveal">
+      <span class="chap-tag">CHAPTER 6 — EXTRACURRICULAR</span>
+      <h2 class="chap-title">BEYOND THE KEYBOARD</h2>
+      <p class="chap-cap">No hacker is only a hacker. Between battles there's a life — and it's loud.</p>
+    </div>
+    <div class="allies-grid">
+      <div class="panel ally reveal" style="--tilt:-.6deg">
+        <div class="ally-ic"><i data-lucide="megaphone"></i></div>
+        <h3>PR HEAD — CODEIAM CLUB</h3>
+        <p class="role">THE LOUDEST ALLY</p>
+        <p>I direct public relations and outreach for the <strong>largest technical club at Andhra University</strong> — community engagement, event marketing, and making sure the room is never, ever empty. Social engineering, but the friendly kind.</p>
+        <span class="verified"><i data-lucide="badge-check"></i>ALLY STATUS — VERIFIED BY THE SPEEDWAGON FOUNDATION</span>
+      </div>
+      <div class="panel ally reveal" style="--tilt:.9deg;--d:.12s">
+        <div class="ally-ic" style="background:var(--teal)"><i data-lucide="mic"></i></div>
+        <h3>CROSS ROADS PODCAST</h3>
+        <p class="role">CO-FOUNDER &amp; PRODUCER</p>
+        <p>Co-founded and produce a podcast on <strong>technology trends and international student life</strong> — end-to-end audio production, editing, and distribution. Yes, the intro music slaps.</p>
+        <span class="verified"><i data-lucide="badge-check"></i>ALLY STATUS — VERIFIED BY THE SPEEDWAGON FOUNDATION</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINALE : CONTACT ============ -->
+<section id="contact">
+  <span class="vjp jp" aria-hidden="true">続く</span>
+  <div class="wrap">
+    <span class="nbox reveal">FINAL CHAPTER — CONTACT</span>
+    <div class="quote reveal">
+      <span class="go" style="left:-3rem;top:-2rem;font-size:2.6rem">ゴ</span>
+      <span class="go red" style="right:-2.4rem;top:1rem;font-size:2rem">ゴゴ</span>
+      <span class="go" style="right:-2.8rem;bottom:-1.4rem;font-size:2.4rem">ゴ</span>
+      <span class="quote-l1">I, KAMMARA JOEL RAJ,</span>
+      <span class="quote-l2">HAVE A DREAM.</span>
+    </div>
+    <p class="contact-sub reveal">The dream has a name: <strong>Red Team Operator</strong>. Every room cleared, every vulnerability documented, every report written is a step toward it. If you're building an offensive security team — or just want to talk shop about breaking things responsibly — send a transmission.</p>
+    <div class="contact-btns reveal">
+      <a class="btn btn-red" href="mailto:kammarajoelraj@gmail.com"><i data-lucide="mail"></i>EMAIL ME</a>
+      <a class="btn btn-gold" href="https://drive.google.com/drive/folders/1jnCCwIRySUHRttrBSHuCYFgwWvW17FNP?usp=sharing" target="_blank" rel="noopener"><i data-lucide="file-text"></i>GET MY RESUME</a>
+      <a class="btn btn-ink" href="https://www.linkedin.com/in/joel-raj-kammara-71b091284" target="_blank" rel="noopener"><i data-lucide="linkedin"></i>LINKEDIN</a>
+      <a class="btn" href="https://github.com/kammara-joel-raj" target="_blank" rel="noopener"><i data-lucide="github"></i>GITHUB</a>
+      <a class="btn" href="https://tryhackme.com/p/kammarajoelraj" target="_blank" rel="noopener"><i data-lucide="target"></i>TRYHACKME</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TO BE CONTINUED ============ -->
+<div id="tbc">
+  <div class="tbc-inner">
+    <span class="tbc-text">TO BE CONTINUED</span>
+    <svg class="tbc-arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M4 18 H72 V4 L116 30 L72 56 V42 H4 Z" fill="#E2A413" stroke="#F8F1DF" stroke-width="3"/></svg>
+  </div>
+  <div class="tbc-song"><i data-lucide="music"></i><em>"Roundabout" — Yes, 1971</em></div>
+  <p class="foot"><i data-lucide="star"></i>© 2025 KAMMARA JOEL RAJ · OFFENSIVE SECURITY · HANDCRAFTED WITH PURE FIGHTING SPIRIT · <span class="jp">ゴゴゴゴ</span></p>
+</div>
+
+</div><!-- /#page -->
+
+<!-- ============ FIXED UI ============ -->
+<span id="zaHint">TIME CAN BE STOPPED</span>
+<button id="zaBtn" title="「The World」 — stop time">
+  <i data-lucide="clock" class="za-clock"></i><i data-lucide="play" class="za-play"></i>
+  <span id="zaLabel">ZA WARUDO</span>
+</button>
+
+<div id="tsOverlay">
+  <div id="tsFlash"><div class="tf-wrap" id="tfWrap"><div class="tf-main" id="tfMain">ZA WARUDO!!</div><div class="tf-sub" id="tfSub">「世界」— 時よ止まれ</div></div></div>
+  <div id="tsClock">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/><line id="tsHand" x1="50" y1="50" x2="50" y2="14" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+    <span>TOKI YO TOMARE — 時よ止まれ</span>
+  </div>
+</div>
+
+<div id="oraLayer" aria-hidden="true"></div>
+
+<div id="menuOverlay">
+  <button id="menuClose" class="icon-btn" aria-label="Close menu"><i data-lucide="x"></i></button>
+  <nav class="menu-links">
+    <a href="#origin">ABOUT<small>CH.1</small></a>
+    <a href="#journey">JOURNEY<small>CH.2</small></a>
+    <a href="#skills">SKILLS<small>CH.3</small></a>
+    <a href="#projects">PROJECTS<small>CH.4</small></a>
+    <a href="#wins">ACHIEVEMENTS<small>CH.5</small></a>
+    <a href="#beyond">BEYOND<small>CH.6</small></a>
+    <a href="#contact">CONTACT<small>FINAL</small></a>
+  </nav>
+  <div class="menu-foot jp">ゴゴゴゴ — ヒント：時間は止められる</div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function icons(){ if(window.lucide) lucide.createIcons(); }
+icons();
+
+/* ---------- starburst badge ---------- */
+function starPts(n,ro,ri,rot){
+  rot=rot||0; const s=[];
+  for(let i=0;i<2*n;i++){const r=i%2?ri:ro,a=Math.PI*i/n+rot;s.push((r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)).toFixed(1));}
+  return s.join(' ');
+}
+const bp=$('#burstPoly');
+if(bp){bp.setAttribute('points',starPts(14,64,48));$('#burstPoly2').setAttribute('points',starPts(14,68,52,Math.PI/14));}
+
+/* ---------- scroll reveals ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+ $$('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- counters ---------- */
+function countUp(el){
+  const end=parseFloat(el.dataset.count), suf=el.dataset.suffix||'', pre=el.dataset.prefix||'', t0=performance.now(), dur=1400;
+  function f(t){
+    const p=Math.min(1,(t-t0)/dur);
+    el.textContent=pre+Math.round(end*(1-Math.pow(1-p,3))).toLocaleString('en-US')+suf;
+    if(p<1)requestAnimationFrame(f);
+  }
+  requestAnimationFrame(f);
+}
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);co.unobserve(e.target);}}),{threshold:.5});
+ $$('.gnum').forEach(el=>co.observe(el));
+
+/* ---------- nav spy ---------- */
+const links={};
+ $$('.nav-links a').forEach(a=>links[a.getAttribute('href').slice(1)]=a);
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    $$('.nav-links a').forEach(a=>a.classList.remove('active'));
+    if(links[e.target.id])links[e.target.id].classList.add('active');
+  }
+}),{rootMargin:'-40% 0px -55% 0px'});
+['origin','journey','skills','projects','wins','beyond','contact'].forEach(id=>{const s=document.getElementById(id);if(s)so.observe(s);});
+
+/* ---------- mobile menu ---------- */
+ $('#menuBtn').addEventListener('click',()=>{$('#menuOverlay').classList.add('open');document.body.classList.add('menu-open');});
+function closeMenu(){$('#menuOverlay').classList.remove('open');document.body.classList.remove('menu-open');}
+ $('#menuClose').addEventListener('click',closeMenu);
+ $$('.menu-links a').forEach(a=>a.addEventListener('click',closeMenu));
+
+/* ---------- typewriter ---------- */
+async function typeInto(el,txt,spd){
+  spd=spd||22; el.classList.add('typing'); el.textContent='';
+  for(let i=1;i<=txt.length;i++){el.textContent=txt.slice(0,i);await sleep(spd);}
+  el.classList.remove('typing');
+}
+
+/* ---------- prophecy widget ---------- */
+const PREDS=[
+  {line:"\u201CThis has to be the most bizarre security portfolio on the internet.\u201D",
+   reply:"This has to be the most bizarre security portfolio on the intern\u2014",
+   react:"HA! Exactly as predicted. \u30B4\u30B4\u30B4\u30B4\u2026"},
+  {line:"\u201CTop 3% on TryHackMe? Rank 69,670? Yeah, right \u2014 prove it.\u201D",
+   reply:"Top 3% on TryHackMe? Rank 69,670? Yeah, right \u2014 prove i\u2014",
+   react:"tryhackme.com/p/kammarajoelraj \u2014 rank #69,670, publicly verifiable. The numbers don't lie."},
+  {line:"\u201CI'm contacting this guy before someone else hires him.\u201D",
+   reply:"I'm contacting this guy before someone else hires h\u2014",
+   react:"A wise decision \u2014 the contact panel awaits below. No time-stop required."}
+];
+const predBtn=$('#predBtn'),predBtnTxt=$('#predBtnTxt'),predLine=$('#predLine'),
+      replyB=$('#replyB'),replyLine=$('#replyLine'),reactB=$('#reactB'),reactLine=$('#reactLine'),pCount=$('#pCount');
+let pIdx=0,pPhase='ready';
+predBtn.addEventListener('click',async()=>{
+  if(predBtn.disabled)return;
+  if(pPhase==='ready'){
+    pPhase='busy';predBtn.disabled=true;
+    replyB.classList.remove('hide');replyB.classList.add('pop');
+    await typeInto(replyLine,PREDS[pIdx].reply);
+    await sleep(320);
+    reactB.classList.remove('hide');reactB.classList.add('pop');reactLine.textContent=PREDS[pIdx].react;
+    predBtnTxt.textContent='NEXT PROPHECY';predBtn.disabled=false;pPhase='done';
+  }else if(pPhase==='done'){
+    predBtn.disabled=true;
+    replyB.classList.add('hide');reactB.classList.add('hide');
+    replyB.classList.remove('pop');reactB.classList.remove('pop');
+    pIdx=(pIdx+1)%PREDS.length;
+    pCount.textContent=String(pIdx+1).padStart(2,'0')+' / 03';
+    predBtnTxt.textContent='SAY THE LINE';
+    pPhase='ready';predBtn.disabled=false;
+    typeInto(predLine,PREDS[pIdx].line);
+  }
+});
+const pio=new IntersectionObserver(es=>{
+  if(es[0].isIntersecting){pio.disconnect();typeInto(predLine,PREDS[0].line);}
+},{threshold:.35});
+pio.observe($('#predictBox'));
+
+/* ---------- SKILLS + radar ---------- */
+const AXES=[
+  {k:'power',label:'POWER'},{k:'speed',label:'SPEED'},{k:'range',label:'RANGE'},
+  {k:'durability',label:'DURABILITY'},{k:'precision',label:'PRECISION'},{k:'potential',label:'POTENTIAL'}
+];
+const GRADE_NUM={A:5,B:4,C:3,D:2,E:1};
+const GRADE_COLORS={A:'#E2A413',B:'#1FBFAE',C:'#F8F1DF',D:'#B7ADA0',E:'#B7ADA0'};
+const STANDS=[
+  {color:'#C8102E',name:'OFFENSIVE SECURITY',jp:'脅威の波紋',type:'PRIMARY DISCIPLINE — RED TEAM PATH',cry:'ゴゴゴゴ…',
+   desc:"My primary discipline — the one I train every single day. Reconnaissance, exploitation, privilege escalation, and the professionalism to write it all up so defenders can actually fix it. CRTA-certified combat rhythm; the end goal is full red team operator.",
+   abilities:['Red Teaming','Penetration Testing','Vulnerability Assessment','MITRE ATT&CK','OWASP Top 10','Burp Suite','Nmap','Metasploit','C2 Frameworks','Gobuster','Nikto','LinPEAS / WinPEAS','Wireshark'],
+   stats:{power:'A',speed:'B',range:'B',durability:'A',precision:'A',potential:'A'}},
+  {color:'#E2A413',name:'FULL-STACK DEVELOPMENT',jp:'黄金の構築',type:'SUPPORT DISCIPLINE — BUILD IT BACK',cry:'ORA ORA ORA!!',
+   desc:"The builder discipline. A red teamer who can't code is a tourist — so this one covers Rust systems code, PHP backends and React frontends, delivered at overwhelming speed.",
+   abilities:['Python','Rust','PHP','C','JavaScript','React','SEO','E-commerce Architecture'],
+   stats:{power:'B',speed:'A',range:'B',durability:'B',precision:'B',potential:'A'}},
+  {color:'#12A08F',name:'AI & MACHINE LEARNING',jp:'静寂の学習',type:'SUPPORT DISCIPLINE — SMARTER TOOLS',cry:'MUDA MUDA…',
+   desc:"The learning discipline. It studies the pattern before the enemy knows they have one — models that personalize shopping, forecast inventory, and make tooling smarter.",
+   abilities:['TensorFlow','PyTorch','scikit-learn','Prompt Engineering','Personalization','Dynamic Inventory AI'],
+   stats:{power:'B',speed:'C',range:'A',durability:'C',precision:'B',potential:'A'}},
+  {color:'#E0662B',name:'DESIGN & COMMUNICATION',jp:'創造の風',type:'SUPPORT DISCIPLINE — HUMAN LAYER',cry:'ARRIVEDERCI!',
+   desc:"The human discipline. A vulnerability report nobody understands is a vulnerability that never gets fixed — so this one covers UX, accessibility, report writing and public relations.",
+   abilities:['Figma','UI Design','UX Workflows','Accessibility','User Research','Report Writing','Team Collaboration','Public Relations'],
+   stats:{power:'C',speed:'B',range:'A',precision:'A',durability:'C',potential:'B'}}
+];
+
+const NS='http://www.w3.org/2000/svg';
+const RV={cx:180,cy:172,R:100};
+function pAt(i,r){const a=Math.PI*2*i/6-Math.PI/2;return[RV.cx+r*Math.cos(a),RV.cy+r*Math.sin(a)];}
+const svg=$('#radar');
+let poly,dots=[],chips=[],chipTxt=[],cur=[0,0,0,0,0,0],raf=null;
+(function buildRadar(){
+  function mk(n,at){const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);return e;}
+  for(let l=1;l<=5;l++){
+    const pts=AXES.map((_,i)=>pAt(i,RV.R*l/5).map(v=>v.toFixed(1)).join(',')).join(' ');
+    svg.appendChild(mk('polygon',{points:pts,fill:'none',stroke:l===5?'rgba(248,241,223,.5)':'rgba(248,241,223,.14)','stroke-width':l===5?2:1}));
+  }
+  AXES.forEach((ax,i)=>{const p=pAt(i,RV.R);svg.appendChild(mk('line',{x1:RV.cx,y1:RV.cy,x2:p[0].toFixed(1),y2:p[1].toFixed(1),stroke:'rgba(248,241,223,.14)'}));});
+  AXES.forEach((ax,i)=>{
+    const p=pAt(i,124);
+    const t=mk('text',{x:p[0].toFixed(1),y:(p[1]+4).toFixed(1),'text-anchor':'middle',fill:'rgba(248,241,223,.8)','font-size':'11','font-weight':'800','letter-spacing':'2','font-family':'Archivo, sans-serif'});
+    t.textContent=ax.label;svg.appendChild(t);
+  });
+  poly=mk('polygon',{points:''});
+  poly.style.fill='var(--sc)';poly.setAttribute('fill-opacity','.15');
+  poly.style.stroke='var(--sc)';poly.setAttribute('stroke-width','3');poly.setAttribute('stroke-linejoin','round');
+  svg.appendChild(poly);
+  AXES.forEach(()=>{const d=mk('circle',{r:'4.5'});d.style.fill='var(--sc)';svg.appendChild(d);dots.push(d);});
+  AXES.forEach(()=>{
+    const g=mk('g');const c=mk('circle',{r:'12'});
+    c.style.fill='#171310';c.style.stroke='var(--sc)';c.setAttribute('stroke-width','2');
+    const t=mk('text',{'text-anchor':'middle',dy:'.36em','font-size':'12','font-weight':'900','font-family':'Archivo, sans-serif'});
+    g.appendChild(c);g.appendChild(t);svg.appendChild(g);chips.push(g);chipTxt.push(t);
+  });
+})();
+function drawRadar(){
+  const pts=cur.map((v,i)=>pAt(i,v/5*RV.R));
+  poly.setAttribute('points',pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '));
+  pts.forEach((p,i)=>{
+    dots[i].setAttribute('cx',p[0].toFixed(1));dots[i].setAttribute('cy',p[1].toFixed(1));
+    chips[i].setAttribute('transform','translate('+p[0].toFixed(1)+','+p[1].toFixed(1)+')');
+  });
+}
+function setRadar(vals,letters){
+  AXES.forEach((ax,i)=>{chipTxt[i].textContent=letters[i];chipTxt[i].style.fill=GRADE_COLORS[letters[i]];});
+  if(raf)cancelAnimationFrame(raf);
+  const from=cur.slice(),t0=performance.now(),dur=560;
+  const step=t=>{
+    const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+    cur=from.map((f,i)=>f+(vals[i]-f)*e);drawRadar();
+    if(p<1)raf=requestAnimationFrame(step);
+  };
+  raf=requestAnimationFrame(step);
+}
+const tabs=$$('.stand-tab');
+let standInit=false;
+function setStand(i){
+  standInit=true;
+  const s=STANDS[i];
+  tabs.forEach((t,j)=>t.classList.toggle('active',j===i));
+  $('#skillsWrap').style.setProperty('--sc',s.color);
+  $('#sCry').textContent=s.cry;
+  $('#sName').textContent='「'+s.name+'」';
+  $('#sJp').textContent=s.jp+' — '+s.type;
+  $('#sDesc').textContent=s.desc;
+  $('#sAbi').innerHTML=s.abilities.map(a=>'<span class="chip">'+a+'</span>').join('');
+  $('#sStats').innerHTML=AXES.map(ax=>'<div class="sl"><span class="sl-l">'+ax.label+'</span><span class="sl-v" style="color:'+GRADE_COLORS[s.stats[ax.k]]+'">'+s.stats[ax.k]+'</span></div>').join('');
+  svg.classList.add('on');
+  setRadar(AXES.map(ax=>GRADE_NUM[s.stats[ax.k]]),AXES.map(ax=>s.stats[ax.k]));
+}
+tabs.forEach(t=>t.addEventListener('click',()=>setStand(+t.dataset.i)));
+const sto=new IntersectionObserver(es=>{
+  if(es[0].isIntersecting&&!standInit){setStand(0);sto.disconnect();}
+},{threshold:.15});
+sto.observe($('#skills'));
+
+/* ---------- ZA WARUDO ---------- */
+let stopped=false,zBusy=false,resumeTimer=null;
+const zaBtn=$('#zaBtn'),zaLabel=$('#zaLabel'),tfWrap=$('#tfWrap');
+function flash(main,sub){
+  $('#tfMain').textContent=main;$('#tfSub').textContent=sub;
+  tfWrap.classList.remove('run');void tfWrap.offsetWidth;tfWrap.classList.add('run');
+}
+function spawnToki(){
+  const o=$('#tsOverlay');
+  for(let i=0;i<12;i++){
+    const s=document.createElement('span');s.className='toki';s.textContent='時';
+    s.style.left=(Math.random()*94+2)+'vw';s.style.top=(Math.random()*88+5)+'vh';
+    s.style.fontSize=(16+Math.random()*32)+'px';s.style.animationDelay=(Math.random()*2)+'s';
+    s.style.color=Math.random()<.3?'rgba(226,164,19,.55)':'rgba(248,241,223,.4)';
+    o.appendChild(s);
+  }
+}
+function clearToki(){$$('.toki').forEach(s=>s.remove());}
+function toggleTime(){
+  if(zBusy)return;
+  if(!stopped){
+    stopped=true;zBusy=true;
+    document.body.classList.add('timestop');
+    const h=$('#tsHand');h.setAttribute('transform','rotate('+Math.round(Math.random()*360)+' 50 50)');
+    flash('ZA WARUDO!!','「世界」— 時よ止まれ');
+    spawnToki();
+    zaLabel.textContent='RESUME TIME';
+    $('#zaHint').classList.remove('show');
+    resumeTimer=setTimeout(toggleTime,7000);
+    setTimeout(()=>zBusy=false,350);
+  }else{
+    stopped=false;zBusy=true;
+    clearTimeout(resumeTimer);
+    flash('TOKI WA UGOKIDASU','時は動き出す — TIME RESUMES');
+    document.body.classList.remove('timestop');
+    clearToki();
+    zaLabel.textContent='ZA WARUDO';
+    setTimeout(()=>zBusy=false,350);
+  }
+}
+zaBtn.addEventListener('click',toggleTime);
+setTimeout(()=>{if(!stopped)$('#zaHint').classList.add('show');},4500);
+
+/* ---------- ORA ORA ORA (click burst) ---------- */
+const oraLayer=$('#oraLayer');
+document.addEventListener('pointerdown',e=>{
+  if(e.target.closest('a,button,input,textarea,select,nav,#zaBtn,.stand-tab'))return;
+  if(oraLayer.childElementCount>80)return;
+  const n=5+Math.floor(Math.random()*4);
+  for(let i=0;i<n;i++){
+    const s=document.createElement('span');s.className='ora';
+    s.textContent=Math.random()<.14?'ゴ':(Math.random()<.5?'ORA!':'ORA');
+    s.style.fontSize=(13+Math.random()*15)+'px';
+    const c=Math.random();
+    s.style.color=c<.68?'var(--ink)':(c<.88?'var(--red)':'var(--gold)');
+    s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+    oraLayer.appendChild(s);
+    const ang=Math.random()*Math.PI*2,d=36+Math.random()*95;
+    const dx=Math.cos(ang)*d,dy=Math.sin(ang)*d-20,rot=Math.random()*50-25;
+    s.animate([
+      {transform:'translate(-50%,-50%) rotate(0deg) scale(.5)',opacity:0},
+      {opacity:1,offset:.15},
+      {transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) rotate('+rot+'deg) scale(1)',opacity:0}
+    ],{duration:420+Math.random()*260,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>s.remove();
+  }
+});
+})();
+</script>
+</body>
+</html>
