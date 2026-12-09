@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script>document.documentElement.className += ' js';</script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 * { font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -68,17 +69,6 @@ button { font: inherit; }
 @keyframes splashTop { from { transform: translateY(0%); } to { transform: translateY(-100%); } }
 @keyframes splashBottom { from { transform: translateY(0%); } to { transform: translateY(100%); } }
 @keyframes splashHide { to { opacity: 0; visibility: hidden; } }
-
-/* ===== HERO IMAGE ENTRANCE ===== */
-@keyframes heroImageIn {
-  from { opacity: 0; transform: scale(1.5) rotate(3deg); }
-  to { opacity: 1; transform: scale(1) rotate(0deg); }
-}
-.hero-image-animate {
-  animation: heroImageIn 1.2s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
-  animation-delay: 1s;
-  opacity: 0;
-}
 
 /* ===== WORD REVEAL ===== */
 @keyframes wordReveal {
@@ -143,13 +133,6 @@ button { font: inherit; }
 }
 .menu-cta-btn:hover .menu-cta-circle { transform: translateX(-4px); }
 
-/* ===== CREATOR TEXT ===== */
-@keyframes creatorSlideUp { from { transform: translateY(330px); } to { transform: translateY(0); } }
-.creator-text-animate {
-  transform: translateY(330px);
-  animation: creatorSlideUp 1s cubic-bezier(0.16,1,0.3,1) forwards;
-  animation-delay: 1.5s;
-}
 
 /* ===== NAVIGATION ===== */
 .logo-wrapper {
@@ -427,8 +410,8 @@ section[id] { scroll-margin-top: 0; }
 .section .sec-lead { color: #5f5f5f; }
 
 /* generic fade-up */
-.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
-.reveal.in { opacity: 1; transform: none; }
+.js .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
 
 /* pills */
 .pill {
@@ -810,6 +793,68 @@ dialog.lightbox[open] { animation: lbIn 0.5s var(--ease-out); }
 }
 .lb-close:hover { background: #f6b780; }
 
+/* ===== BEYOND THE KEYBOARD ===== */
+.beyond { margin-top: 120px; }
+.beyond-head { display: grid; grid-template-columns: 1fr; gap: 20px; margin-bottom: 40px; align-items: end; }
+@media (min-width: 900px) { .beyond-head { grid-template-columns: 1fr auto; } }
+.beyond-head h3 { font-size: clamp(36px, 5vw, 72px); font-weight: 500; letter-spacing: -0.05em; line-height: 1; }
+.beyond-head p { color: #858583; font-size: 16px; line-height: 150%; max-width: 340px; }
+.allies { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 900px) { .allies { grid-template-columns: 1fr 1fr; } }
+.ally { position: relative; overflow: hidden; background: rgba(230,231,227,0.05); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px; min-height: 340px; transition: background 0.4s ease; }
+.ally:hover { background: rgba(230,231,227,0.08); }
+.ally .glyph { position: absolute; top: 28px; right: 28px; width: 40px; height: 40px; color: rgba(246,183,128,0.55); transition: transform 0.6s var(--ease-out); }
+.ally:hover .glyph { transform: rotate(-8deg) scale(1.1); }
+.ally .role { font-size: 14px; font-weight: 500; color: #f6b780; padding-right: 56px; }
+.ally h4 { font-size: clamp(26px, 2.6vw, 36px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
+.ally p { font-size: 16px; line-height: 155%; color: rgba(230,231,227,0.7); max-width: 520px; }
+.ally .stamp { margin-top: auto; align-self: flex-start; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #cc4a40; border: 1.5px solid #cc4a40; border-radius: 6px; padding: 6px 10px; transform: rotate(-2deg); }
+@media (max-width: 767px) { .ally { padding: 26px; min-height: 0; } }
+
+/* ===== PROPHECY ===== */
+.prophecy { margin-top: 80px; max-width: 720px; background: rgba(230,231,227,0.05); border-radius: 16px; padding: 24px; display: grid; gap: 12px; }
+.pr-head span:last-child { white-space: nowrap; }
+.pr-head { display: flex; justify-content: space-between; gap: 16px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #858583; margin-bottom: 4px; }
+.bub { max-width: 88%; padding: 14px 18px; border-radius: 18px; font-size: 17px; line-height: 145%; }
+.bub b { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; margin-bottom: 4px; }
+.bub.j { justify-self: start; background: #e6e7e3; color: #0d0c0f; border-bottom-left-radius: 6px; }
+.bub.u { justify-self: end; background: #cc4a40; color: #e6e7e3; border-bottom-right-radius: 6px; }
+.bub.hide { display: none; }
+.bub.pop { animation: bubPop 0.45s var(--ease-out); }
+@keyframes bubPop { from { opacity: 0; transform: translateY(12px) scale(0.96); } }
+.bub a { color: inherit; text-underline-offset: 3px; }
+.pr-line { font-weight: 600; }
+.typing::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: currentColor; animation: blink 0.9s steps(1) infinite; }
+.pr-btn { justify-self: start; margin-top: 6px; display: inline-flex; align-items: center; gap: 10px; border: none; cursor: pointer; background: #f6b780; color: #0d0c0f; font: 500 15px/1 Inter, sans-serif; padding: 14px 18px 14px 22px; border-radius: 9999px; transition: transform 0.3s var(--ease), background 0.3s ease; }
+.pr-btn:hover { transform: translateY(-2px); background: #e6e7e3; }
+.pr-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+.pr-btn svg { width: 16px; height: 16px; }
+
+/* ===== ZA WARUDO ===== */
+.zw-btn { position: fixed; left: 24px; bottom: 24px; z-index: 8; width: 52px; height: 52px; border-radius: 50%; border: none; cursor: pointer; background: #0d0c0f; color: #f6b780; display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(230,231,227,0.2), 0 10px 30px rgba(13,12,15,0.25); transform: scale(0); transition: transform 0.5s var(--ease-out), background 0.3s ease; }
+.zw-btn.show { transform: scale(1); }
+.zw-btn:hover { background: #cc4a40; color: #e6e7e3; }
+.zw-ico { width: 24px; height: 24px; }
+.zw-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none; }
+.zw-ring circle { fill: none; stroke: #f6b780; stroke-width: 3; stroke-dasharray: 154; stroke-dashoffset: 154; }
+body.timestop .zw-ring circle { animation: zwDrain var(--zw-t, 5s) linear forwards; animation-play-state: running !important; }
+@keyframes zwDrain { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 154; } }
+.zw-tip { position: absolute; left: 64px; top: 50%; translate: 0 -50%; white-space: nowrap; background: #e6e7e3; color: #0d0c0f; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 9999px; opacity: 0; transform: translateX(-6px); transition: opacity 0.3s ease, transform 0.3s var(--ease); pointer-events: none; box-shadow: 0 6px 20px rgba(13,12,15,0.2); }
+.zw-btn:hover .zw-tip, .zw-btn:focus-visible .zw-tip, .zw-btn.hint .zw-tip { opacity: 1; transform: none; }
+.zw-sphere { position: fixed; inset: 0; z-index: 50; pointer-events: none; -webkit-backdrop-filter: grayscale(1) invert(1) sepia(0.45) contrast(1.05); backdrop-filter: grayscale(1) invert(1) sepia(0.45) contrast(1.05); clip-path: circle(0px at 50% 50%); }
+body.timestop *:not(.zw-flash):not(.zw-flash *):not(.zw-ring circle) { animation-play-state: paused !important; }
+body.timestop { cursor: progress; }
+.zw-flash { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; pointer-events: none; text-align: center; opacity: 0; }
+.zw-flash b { display: block; font-size: clamp(56px, 12vw, 190px); font-weight: 800; font-style: italic; letter-spacing: -0.05em; line-height: 0.9; color: #f6b780; -webkit-text-stroke: 3px #0d0c0f; paint-order: stroke fill; }
+.zw-flash span { display: inline-block; margin-top: 18px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #e6e7e3; background: #0d0c0f; padding: 6px 12px; border-radius: 6px; }
+.zw-flash.run { animation: zwFlash 1.7s var(--ease-out) forwards; }
+@keyframes zwFlash { 0% { opacity: 0; transform: scale(1.35); } 14% { opacity: 1; transform: scale(1); } 72% { opacity: 1; transform: scale(0.98); } 100% { opacity: 0; transform: scale(0.95); } }
+@media (max-width: 767px) { .zw-btn { left: 16px; bottom: 16px; width: 46px; height: 46px; } .zw-ico { width: 21px; height: 21px; } .zw-tip { left: 56px; } }
+
+/* ===== ORA ORA ===== */
+.ora-layer { position: fixed; inset: 0; z-index: 7; pointer-events: none; overflow: hidden; }
+.ora { position: absolute; font-weight: 800; font-style: italic; letter-spacing: -0.03em; white-space: nowrap; will-change: transform, opacity; }
+
 /* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
   html, body { scroll-behavior: auto; }
@@ -819,7 +864,7 @@ dialog.lightbox[open] { animation: lbIn 0.5s var(--ease-out); }
     animation: none !important; opacity: 1 !important;
     transform: none !important; filter: none !important; visibility: visible !important;
   }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
   .strip-track { animation: none; }
   .scene-word .ln > span, .scene-cap, .scene-vis, .scene-n { transition: none !important; }
   .prog::after, .pill.live .dot, .cert-thumb.pending .term-line::after { animation: none; }
@@ -1240,7 +1285,7 @@ dialog.lightbox[open] { animation: lbIn 0.5s var(--ease-out); }
       <div class="tk-row reveal"><h4>Offensive security</h4><div class="tk-chips"><span class="chip">Red teaming</span><span class="chip">Penetration testing</span><span class="chip">Vulnerability assessment</span><span class="chip">Active Directory</span><span class="chip">MITRE ATT&amp;CK</span><span class="chip">OWASP Top 10</span><span class="chip">Burp Suite</span><span class="chip">Nmap</span><span class="chip">Metasploit</span><span class="chip">C2 frameworks</span><span class="chip">Gobuster</span><span class="chip">Nikto</span><span class="chip">LinPEAS / WinPEAS</span><span class="chip">Wireshark</span></div></div>
       <div class="tk-row reveal"><h4>Languages</h4><div class="tk-chips"><span class="chip">Python</span><span class="chip">Rust</span><span class="chip">PHP</span><span class="chip">C</span><span class="chip">JavaScript</span></div></div>
       <div class="tk-row reveal"><h4>Data &amp; AI</h4><div class="tk-chips"><span class="chip">Machine learning</span><span class="chip">TensorFlow</span><span class="chip">PyTorch</span><span class="chip">scikit-learn</span><span class="chip">Prompt engineering</span></div></div>
-      <div class="tk-row reveal"><h4>Beyond the keyboard</h4><div class="tk-chips"><span class="chip">Technical report writing</span><span class="chip">Client presentations</span><span class="chip">Team collaboration</span><span class="chip">User research</span><span class="chip">Public relations</span></div></div>
+      <div class="tk-row reveal"><h4>People skills</h4><div class="tk-chips"><span class="chip">Technical report writing</span><span class="chip">Client presentations</span><span class="chip">Team collaboration</span><span class="chip">User research</span><span class="chip">Public relations</span></div></div>
     </div>
   </div>
 </section>
@@ -1384,6 +1429,32 @@ dialog.lightbox[open] { animation: lbIn 0.5s var(--ease-out); }
         <span class="yr">2025</span>
       </div>
     </div>
+
+    <div class="beyond">
+      <div class="beyond-head">
+        <div>
+          <span class="eyebrow">Beyond the keyboard <em>/ allies</em></span>
+          <h3 class="split" data-split>No hacker is only a hacker.</h3>
+        </div>
+        <p class="reveal">Between engagements there's a life, and it's loud.</p>
+      </div>
+      <div class="allies">
+        <article class="ally reveal">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <span class="role">PR Head · CodeIAM Club</span>
+          <h4>The loudest ally</h4>
+          <p>I run public relations and outreach for the largest technical club at Andhra University: community engagement, event marketing, and making sure the room is never, ever empty. Social engineering, but the friendly kind.</p>
+          <span class="stamp">Ally status — verified by the Speedwagon Foundation</span>
+        </article>
+        <article class="ally reveal">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
+          <span class="role">Co-founder &amp; producer · Cross Roads Podcast</span>
+          <h4>Tech, trends and student life</h4>
+          <p>I co-founded and produce a podcast on technology trends and international student life, handling the whole pipeline: recording, editing and distribution. Yes, the intro music slaps.</p>
+          <span class="stamp">Ally status — verified by the Speedwagon Foundation</span>
+        </article>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1464,6 +1535,13 @@ dialog.lightbox[open] { animation: lbIn 0.5s var(--ease-out); }
         <a href="https://drive.google.com/drive/folders/1jnCCwIRySUHRttrBSHuCYFgwWvW17FNP?usp=sharing" target="_blank" rel="noopener">Résumé</a>
       </div>
     </div>
+    <div class="prophecy reveal" id="prophecy" aria-live="polite">
+      <div class="pr-head"><span>Prophecy mode — your next line is…</span><span id="pr-count">01 / 03</span></div>
+      <div class="bub j"><b>Joel</b>Your next line is: <span class="pr-line" id="pr-line"></span></div>
+      <div class="bub u hide" id="pr-you"><b>You</b><span id="pr-reply"></span></div>
+      <div class="bub j hide" id="pr-joel"><b>Joel</b><span id="pr-react"></span></div>
+      <button class="pr-btn" id="pr-btn" type="button"><span id="pr-btn-t">Say the line</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
     <button class="tbc" id="tbc" aria-label="To be continued — back to the top">
       <svg viewBox="0 0 380 56" aria-hidden="true">
         <path class="tbc-arrow" d="M0 28 L40 0 L40 13 L372 13 Q380 13 380 21 L380 35 Q380 43 372 43 L40 43 L40 56 Z"/>
@@ -1479,6 +1557,16 @@ dialog.lightbox[open] { animation: lbIn 0.5s var(--ease-out); }
   </div>
 </section>
 <div class="after-foot"></div>
+
+<!-- ZA WARUDO + ORA -->
+<button class="zw-btn" id="zw-btn" type="button" aria-label="Stop time (ZA WARUDO)">
+  <svg class="zw-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24.5"/></svg>
+  <svg class="zw-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4M12 2v3"/></svg>
+  <span class="zw-tip" id="zw-tip">Stop time</span>
+</button>
+<div class="zw-sphere" id="zw-sphere" aria-hidden="true"></div>
+<div class="zw-flash" id="zw-flash" aria-hidden="true"><div><b id="zw-main">ZA WARUDO!</b><span id="zw-sub">time has stopped</span></div></div>
+<div class="ora-layer" id="ora-layer" aria-hidden="true"></div>
 
 <!-- LIGHTBOX -->
 <dialog class="lightbox" id="lightbox" aria-label="Certificate">
@@ -1524,6 +1612,10 @@ dialog.lightbox[open] { animation: lbIn 0.5s var(--ease-out); }
       if (p < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
+  }
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal, .split, .feature-photo').forEach(function(el) { el.classList.add('in'); });
+    window.IntersectionObserver = function() { return { observe: function() {}, unobserve: function() {}, disconnect: function() {} }; };
   }
   var io = new IntersectionObserver(function(entries) {
     entries.forEach(function(en) {
@@ -1598,8 +1690,8 @@ dialog.lightbox[open] { animation: lbIn 0.5s var(--ease-out); }
   var logHtml = RECON_LOG.join('\n');
   document.getElementById('v-log').innerHTML = logHtml + '\n' + logHtml;
   var STAR = '<svg class="star" viewBox="0 0 24 24"><path d="M12 0c.8 6.4 4.8 10.6 12 12-7.2 1.4-11.2 5.6-12 12-.8-6.4-4.8-10.6-12-12C7.2 10.6 11.2 6.4 12 0z"/></svg>';
-  var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle curX="12" curY="10" r="2.5"/></svg>';
-  var stripItems = ['<span class="nm">joel raj</span>', '<span class="loc">' + PIN + 'india / kuwait</span>', '<span>red team</span>', '<span class="nm">crta certified</span>', '<span>top 3% on tryhackme</span>', '<span class="loc">' + PIN + 'open to roles</span>'];
+  var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+  var stripItems = ['<span class="nm">joel raj</span>', '<span class="loc">' + PIN + 'india / kuwait</span>', '<span>red team</span>', '<span class="nm">crta certified</span>', '<span>top 3% on tryhackme</span>', '<span class="nm">global rank #69,670</span>', '<span class="loc">' + PIN + 'open to roles</span>'];
   var setEl = document.getElementById('strip-set');
   setEl.innerHTML = stripItems.map(function(t) { return t + STAR; }).join('');
   setEl.parentNode.appendChild(setEl.cloneNode(true)).removeAttribute('id');
@@ -1785,8 +1877,10 @@ dialog.lightbox[open] { animation: lbIn 0.5s var(--ease-out); }
   document.querySelectorAll('[data-cert]').forEach(function(b) {
     b.addEventListener('click', function() { openCert(b.getAttribute('data-cert'), b.getAttribute('data-caption')); });
   });
-  document.getElementById('lb-close').addEventListener('click', function() { lb.close(); });
-  lb.addEventListener('click', function(e) { if (e.target === lb) lb.close(); });
+  function closeLb() { if (typeof lb.close === 'function') lb.close(); else lb.removeAttribute('open'); }
+  document.getElementById('lb-close').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && lb.hasAttribute('open')) closeLb(); });
 
   /* ---------- Copy email ---------- */
   var copyBtn = document.getElementById('copy-email');
@@ -1803,6 +1897,151 @@ dialog.lightbox[open] { animation: lbIn 0.5s var(--ease-out); }
 
   /* ---------- Terminal + mini CTF ---------- */
   var out = document.getElementById('term-out');
+
+  /* ---------- Prophecy mode ---------- */
+  var PROPHECIES = [
+    { line: '“This has to be the most bizarre security portfolio on the internet.”',
+      reply: 'This has to be the most bizarre security portfolio on the intern—',
+      react: 'Exactly as predicted. Menacing…' },
+    { line: '“Top 3% on TryHackMe? Rank #69,670? Yeah, right — prove it.”',
+      reply: 'Top 3% on TryHackMe? Rank #69,670? Yeah, right — prove i—',
+      react: 'Public and verifiable: <a href="https://tryhackme.com/p/kammarajoelraj" target="_blank" rel="noopener">tryhackme.com/p/kammarajoelraj</a>. The numbers don’t lie.' },
+    { line: '“I’m emailing this guy before someone else hires him.”',
+      reply: 'I’m emailing this guy before someone else hires h—',
+      react: 'A wise decision. The button’s right above — no time-stop required.' }
+  ];
+  var prBox = document.getElementById('prophecy');
+  var prLine = document.getElementById('pr-line'), prYou = document.getElementById('pr-you'), prReply = document.getElementById('pr-reply');
+  var prJoel = document.getElementById('pr-joel'), prReact = document.getElementById('pr-react');
+  var prBtn = document.getElementById('pr-btn'), prBtnT = document.getElementById('pr-btn-t'), prCount = document.getElementById('pr-count');
+  var prIdx = 0, prPhase = 'ready';
+  function typeInto(el, text, done) {
+    if (reduceMotion) { el.textContent = text; if (done) done(); return; }
+    var i = 0; el.textContent = ''; el.classList.add('typing');
+    (function step() {
+      el.textContent = text.slice(0, ++i);
+      if (i < text.length) setTimeout(step, 18 + Math.random() * 26);
+      else { el.classList.remove('typing'); if (done) done(); }
+    })();
+  }
+  function show(el) { el.classList.remove('hide'); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+  prBtn.addEventListener('click', function() {
+    if (prBtn.disabled) return;
+    prBtn.disabled = true;
+    if (prPhase === 'ready') {
+      show(prYou);
+      typeInto(prReply, PROPHECIES[prIdx].reply, function() {
+        setTimeout(function() {
+          show(prJoel); prReact.innerHTML = PROPHECIES[prIdx].react;
+          prBtnT.textContent = 'Next prophecy'; prPhase = 'done'; prBtn.disabled = false;
+        }, 320);
+      });
+    } else {
+      prYou.classList.add('hide'); prJoel.classList.add('hide');
+      prIdx = (prIdx + 1) % PROPHECIES.length;
+      prCount.textContent = '0' + (prIdx + 1) + ' / 03';
+      prBtnT.textContent = 'Say the line'; prPhase = 'ready';
+      typeInto(prLine, PROPHECIES[prIdx].line, function() { prBtn.disabled = false; });
+    }
+  });
+  prBtn.disabled = true;
+  var prIO = new IntersectionObserver(function(en) {
+    if (!en[0].isIntersecting) return;
+    prIO.disconnect();
+    typeInto(prLine, PROPHECIES[0].line, function() { prBtn.disabled = false; });
+  }, { threshold: 0.3 });
+  prIO.observe(prBox);
+
+  /* ---------- ZA WARUDO (stop time) ---------- */
+  var zwBtn = document.getElementById('zw-btn'), zwTip = document.getElementById('zw-tip');
+  var zwSphere = document.getElementById('zw-sphere'), zwFlash = document.getElementById('zw-flash');
+  var zwMain = document.getElementById('zw-main'), zwSub = document.getElementById('zw-sub');
+  var STOP_MS = 5000, stopped = false, zwBusy = false, zwTimer = null, reelWasPlaying = false, frozen = [];
+  function zwFlashText(main, sub) {
+    zwMain.textContent = main; zwSub.textContent = sub;
+    zwFlash.classList.remove('run'); void zwFlash.offsetWidth; zwFlash.classList.add('run');
+  }
+  function sphereTo(open, x, y) {
+    var at = ' at ' + Math.round(x) + 'px ' + Math.round(y) + 'px)';
+    zwSphere.style.transition = 'none';
+    zwSphere.style.clipPath = 'circle(' + (open ? '0px' : '150vmax') + at;
+    void zwSphere.offsetWidth;
+    zwSphere.style.transition = reduceMotion ? 'none' : 'clip-path 0.9s cubic-bezier(0.7,0,0.2,1)';
+    zwSphere.style.clipPath = 'circle(' + (open ? '150vmax' : '0px') + at;
+  }
+  function stopTime(x, y) {
+    if (zwBusy) return;
+    zwBusy = true; setTimeout(function() { zwBusy = false; }, 600);
+    var r = zwBtn.getBoundingClientRect();
+    if (x == null) { x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    if (!stopped) {
+      stopped = true;
+      reelWasPlaying = reelPlaying; setPlaying(false);
+      document.body.style.setProperty('--zw-t', STOP_MS + 'ms');
+      document.body.classList.add('timestop');
+      zwBtn.setAttribute('aria-label', 'Resume time'); zwTip.textContent = 'Resume time';
+      sphereTo(true, x, y);
+      zwFlashText('ZA WARUDO!', 'time has stopped');
+      zwTimer = setTimeout(function() { zwBusy = false; stopTime(); }, STOP_MS);
+    } else {
+      stopped = false; clearTimeout(zwTimer);
+      sphereTo(false, x, y);
+      document.body.classList.remove('timestop');
+      zwBtn.setAttribute('aria-label', 'Stop time (ZA WARUDO)'); zwTip.textContent = 'Stop time';
+      zwFlashText('…and time resumes.', 'ora ora ora');
+      if (reelWasPlaying) setPlaying(true);
+      frozen.forEach(function(a) { a.play(); }); frozen = [];
+    }
+    zwVis();
+  }
+  zwBtn.addEventListener('click', function() { stopTime(); });
+  var zwHinted = false;
+  var pastHero = false, nearEnd = false;
+  function zwVis() { zwBtn.classList.toggle('show', (pastHero && !nearEnd) || stopped); }
+  new IntersectionObserver(function(en) { nearEnd = en[0].isIntersecting; zwVis(); }).observe(document.getElementById('tbc'));
+  new IntersectionObserver(function(en) {
+    var past = !en[0].isIntersecting;
+    pastHero = past; zwVis();
+    if (past && !zwHinted) {
+      zwHinted = true; zwBtn.classList.add('hint');
+      setTimeout(function() { zwBtn.classList.remove('hint'); }, 3200);
+    }
+  }).observe(hero);
+
+  /* ---------- ORA ORA: click empty space ---------- */
+  var oraLayer = document.getElementById('ora-layer');
+  document.addEventListener('click', function(e) {
+    if (reduceMotion || !e.isTrusted) return;
+    var t = e.target;
+    if (!t.closest || t.closest('a, button, input, textarea, select, label, dialog, .hero, .term, #menu-panel, .burger-wrapper, .logo-wrapper, .stand-tabs, .chip, .pill')) return;
+    var sel = window.getSelection && window.getSelection();
+    if (sel && String(sel).length) return;
+    if (oraLayer.childElementCount > 80) return;
+    var dark = !!t.closest('.section-dark');
+    if (stopped) dark = !dark;
+    var n = 5 + Math.floor(Math.random() * 4);
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('span');
+      s.className = 'ora';
+      s.textContent = Math.random() < 0.5 ? 'ORA!' : 'ORA';
+      s.style.fontSize = (14 + Math.random() * 16) + 'px';
+      var c = Math.random();
+      s.style.color = c < 0.6 ? (dark ? '#e6e7e3' : '#0d0c0f') : (c < 0.85 ? '#cc4a40' : '#f6b780');
+      s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+      oraLayer.appendChild(s);
+      var ang = Math.random() * Math.PI * 2, d = 40 + Math.random() * 95;
+      var dx = Math.cos(ang) * d, dy = Math.sin(ang) * d - 20, rot = Math.random() * 50 - 25;
+      if (!s.animate) { s.remove(); continue; }
+      var a = s.animate([
+        { transform: 'translate(-50%,-50%) rotate(0deg) scale(.5)', opacity: 0 },
+        { opacity: 1, offset: 0.15 },
+        { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) rotate(' + rot + 'deg) scale(1)', opacity: 0 }
+      ], { duration: 440 + Math.random() * 260, easing: 'cubic-bezier(.2,.8,.3,1)' });
+      a.onfinish = (function(el) { return function() { el.remove(); }; })(s);
+      if (stopped) { a.currentTime = 70; a.pause(); frozen.push(a); }
+    }
+  });
+
   var form = document.getElementById('term-form');
   var input = document.getElementById('term-input');
   var term = document.getElementById('term');
@@ -1857,6 +2096,7 @@ dialog.lightbox[open] { animation: lbIn 0.5s var(--ease-out); }
         '  <span class="c">flags</span>           your progress\n' +
         '  <span class="c">hint</span>            a nudge in the right direction\n' +
         '  <span class="c">skills</span>          skill ratings (my Stands)\n' +
+        '  <span class="c">za warudo</span>       stop time\n' +
         '  <span class="c">resume</span> · <span class="c">contact</span> · <span class="c">clear</span>');
     },
     whoami: function() { print('joel — offensive security engineer · CRTA · top 3% TryHackMe\n<span class="m">(you are guest. nice try.)</span>'); },
@@ -1968,6 +2208,7 @@ dialog.lightbox[open] { animation: lbIn 0.5s var(--ease-out); }
     if (/^flag\{.*\}$/.test(line)) return CMDS.submit([line]);
     if (/^(bites the dust|killer queen|killer)$/i.test(line)) return CMDS.kira();
     if (/^yare yare/i.test(line)) return CMDS.yare();
+    if (/^(za ?warudo!*|the world|stop time)$/i.test(line)) { print('<span style="color:#f6b780">ZA WARUDO!</span> <span class="m">time stops for 5 seconds.</span>'); input.blur(); return stopTime(); }
     if (/^dora+/i.test(cmd)) return CMDS.dora();
     if (CMDS[cmd]) CMDS[cmd](args);
     else print(esc(cmd) + ': command not found. try <span class="c">help</span>', 'err');
