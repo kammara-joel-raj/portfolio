@@ -230,139 +230,170 @@ button { font: inherit; }
 }
 .menu-socials a:hover { color: #e6e7e3; }
 
-/* ===== HERO ===== */
+/* ===== HERO — a looping "showreel" of the job, inspired by reel-first
+   portfolios: full-bleed dark stage, scene words, a custom play/pause
+   cursor, clickable progress, and a name/location strip underneath. ===== */
 .hero {
-  position: relative; width: 100%; overflow: hidden;
-  background: #e6e7e3; min-height: 100vh;
+  position: relative; height: 100vh; height: 100svh; min-height: 680px;
+  background: #0d0c0f; color: #e6e7e3; overflow: hidden;
+  display: flex; flex-direction: column; cursor: none;
 }
-@media (min-width: 768px) { .hero { height: 100vh; min-height: 800px; } }
+@media (hover: none), (pointer: coarse) { .hero { cursor: auto; } }
+.hero a, .hero button { cursor: pointer; }
+.reel { position: relative; flex: 1; min-height: 0; }
 
-.hero-big-text {
-  position: absolute; bottom: -30px; left: 0; right: 0; z-index: 2;
-  pointer-events: none; width: 100%; text-align: center;
+.scene {
+  position: absolute; inset: 0; padding: 120px 40px 24px;
+  display: flex; flex-direction: column; justify-content: center;
+  visibility: hidden; pointer-events: none;
 }
-@media (min-width: 768px) { .hero-big-text { bottom: -40px; } }
-.hero-big-text h2 {
-  font-weight: 500; color: #f6b780; line-height: 80%;
-  letter-spacing: -0.04em; white-space: nowrap;
-  font-size: clamp(180px, 28vw, 560px);
+.scene.on, .scene.out { visibility: visible; }
+@media (max-width: 767px) { .scene { padding: 104px 16px 12px; justify-content: flex-end; } }
+.scene-n { font-family: var(--mono); font-size: 13px; color: rgba(230,231,227,0.5); margin-bottom: 18px; position: relative; z-index: 2; opacity: 0; transition: opacity 0.5s ease; }
+.scene.on .scene-n { opacity: 1; transition-delay: 0.2s; }
+.scene-word {
+  position: relative; z-index: 2; max-width: 60%;
+  font-size: clamp(56px, 10.5vw, 188px); font-weight: 500; letter-spacing: -0.055em; line-height: 0.88;
 }
+@media (max-width: 767px) { .scene-word { max-width: none; font-size: clamp(54px, 17vw, 96px); } }
+.scene-word .ln { display: block; overflow: hidden; padding: 0 0.04em 0.08em 0; }
+.scene-word .ln > span { display: inline-block; transform: translateY(108%); transition: transform 0.6s var(--ease); }
+.scene.on .scene-word .ln > span { transform: none; transition: transform 0.9s var(--ease-out); }
+.scene.on .scene-word .ln + .ln > span { transition-delay: 0.08s; }
+.scene.out .scene-word .ln > span { transform: translateY(-108%); }
+.scene-word em { font-style: normal; color: #cc4a40; }
+.scene-cap { position: relative; z-index: 2; margin-top: 28px; max-width: 520px; font-size: 18px; line-height: 1.45; opacity: 0; transform: translateY(12px); transition: opacity 0.4s ease, transform 0.4s ease; }
+.scene-cap small { display: block; margin-top: 6px; font-size: 14px; color: rgba(230,231,227,0.55); font-family: var(--mono); }
+.scene.on .scene-cap { opacity: 1; transform: none; transition: opacity 0.6s ease 0.35s, transform 0.8s var(--ease-out) 0.35s; }
+@media (max-width: 767px) { .scene-cap { font-size: 16px; margin-top: 18px; } .scene-cap small { font-size: 12px; } }
 
-.hero-base-img {
-  position: absolute; top: 30vh; left: 0; right: 0; bottom: 0;
-  background-size: cover; background-repeat: no-repeat;
-  background-position: 60% center; z-index: 5;
-}
-@media (min-width: 768px) { .hero-base-img { top: 0; background-position: center; } }
-
-.hero-reveal-img {
-  position: absolute; top: 30vh; left: 0; right: 0; bottom: 0;
-  background-size: cover; background-repeat: no-repeat;
-  background-position: 60% center; z-index: 7; pointer-events: none;
-}
-@media (min-width: 768px) { .hero-reveal-img { top: 0; background-position: center; } }
-
-.hero-content {
-  position: relative;
-  display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start;
-  width: 100%; max-width: 1600px; margin: 0 auto;
-  padding: 110px 16px 24px 16px; pointer-events: none;
-}
-@media (min-width: 768px) {
-  .hero-content {
-    position: absolute; inset: 0;
-    justify-content: space-between;
-    padding: 160px 40px 100px 40px;
-  }
-}
-.hero-content-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 30px; width: 100%; pointer-events: auto; }
-
-.hero-headline {
-  font-size: 22px; font-weight: 500; line-height: 120%;
-  letter-spacing: -0.02em; color: #0d0c0f; max-width: 447px;
-}
-@media (min-width: 768px) { .hero-headline { font-size: 28px; } }
-
-/* layers above the reveal: headline + hint use difference blending so they
-   read as #0d0c0f on the light surface and as cream inside the spotlight */
-.hero-headline, .hero-hint { position: relative; z-index: 8; color: #e6e7e3; mix-blend-mode: difference; }
-.hero-hint { color: #0d0c0f; mix-blend-mode: normal; }
-.hero-cta-wrap { position: relative; z-index: 8; }
-
-.hero-hint {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-size: 14px; font-weight: 500; letter-spacing: -0.01em;
-  pointer-events: none; margin-top: 28px;
-  opacity: 0; animation: hintIn 0.8s var(--ease) 2.3s forwards;
-}
-.hero-hint svg { width: 18px; height: 18px; }
-@keyframes hintIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@media (min-width: 768px) { .hero-hint { margin-top: 0; } }
-.hint-touch { display: none; }
-@media (hover: none) { .hint-touch { display: inline; } .hint-mouse { display: none; } }
-
-/* --- network map: the "surface" layer --- */
-.net { position: absolute; inset: 0; }
-.net svg.edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.hero-base-img { background-image: radial-gradient(rgba(13,12,15,0.13) 1px, transparent 1.4px); background-size: 26px 26px; }
-.edges line { stroke: rgba(13,12,15,0.22); stroke-width: 1.2; }
-.node {
-  position: absolute; left: var(--lx); top: var(--ly);
-  transform: translate(-50%, -50%);
-  display: flex; align-items: center; gap: 10px;
-  padding: 9px 16px 9px 9px; border-radius: 9999px;
-  background: var(--surface); color: #0d0c0f; white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(13,12,15,0.06), 0 10px 30px rgba(13,12,15,0.07);
-}
-.node .ic {
-  width: 32px; height: 32px; border-radius: 50%; background: #e6e7e3; flex-shrink: 0;
+/* scene visuals: right half on desktop, a faint backdrop on phones */
+.scene-vis {
+  position: absolute; z-index: 1; right: 40px; top: 120px; bottom: 24px; width: 42%;
   display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.5s ease;
 }
-.node .ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.node b { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.2; }
-.node .rw { display: grid; }
-.node .rw > span { grid-area: 1 / 1; }
-.node span.r { display: block; font-size: 12px; color: #858583; line-height: 1.3; }
-.node span.f { font-family: var(--mono); font-size: 11.5px; line-height: 1.3; color: #f6b780; visibility: hidden; }
-.hero-reveal-img .node span.r { visibility: hidden; }
-.hero-reveal-img .node span.f { visibility: visible; }
-.node.p-hide { }
-@media (max-width: 767px) {
-  .node { left: var(--px); top: var(--py); padding: 7px 12px 7px 7px; gap: 8px; }
-  .node .ic { width: 26px; height: 26px; }
-  .node .ic svg { width: 13px; height: 13px; }
-  .node b { font-size: 12px; }
-  .node span.r { font-size: 11px; }
-  .node span.f { font-size: 10.5px; }
-  .node.p-hide { display: none; }
-}
+.scene.on .scene-vis { opacity: 1; transition: opacity 0.8s ease 0.15s; }
+@media (max-width: 767px) { .scene-vis { left: 16px; right: 16px; top: 104px; bottom: 52%; width: auto; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); } .scene.on .scene-vis { opacity: 0.4; } }
 
-/* --- the "attacker's view" layer, revealed by the spotlight --- */
-.hero-reveal-img {
-  background-color: #0d0c0f;
-  --mx: -999px; --my: -999px; --r: 260px;
-  -webkit-mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), rgba(255,255,255,1) 0%, rgba(255,255,255,1) 40%, rgba(255,255,255,0.75) 60%, rgba(255,255,255,0.4) 75%, rgba(255,255,255,0.12) 88%, rgba(255,255,255,0) 100%);
-          mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), rgba(255,255,255,1) 0%, rgba(255,255,255,1) 40%, rgba(255,255,255,0.75) 60%, rgba(255,255,255,0.4) 75%, rgba(255,255,255,0.12) 88%, rgba(255,255,255,0) 100%);
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+/* 01 recon — scrolling scan output */
+.v-log { position: relative; width: 100%; height: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.v-log pre { font-family: var(--mono); font-size: 13px; line-height: 22px; color: rgba(246,183,128,0.75); white-space: pre; }
+.scene.on .v-log pre { animation: logUp 14s linear infinite; }
+@keyframes logUp { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.v-log pre b { color: #e6e7e3; font-weight: 500; }
+.v-log pre i { font-style: normal; color: #cc4a40; }
+
+/* 02 exploit — a payload typing itself, then a shell */
+.v-exploit { width: 100%; font-family: var(--mono); }
+.v-field { border: 1px solid rgba(230,231,227,0.18); border-radius: 14px; padding: 22px 24px; }
+.v-field label { display: block; font-size: 12px; color: rgba(230,231,227,0.5); margin-bottom: 10px; }
+.v-type { display: inline-block; overflow: hidden; white-space: nowrap; width: 0; vertical-align: bottom; font-size: clamp(22px, 2.6vw, 40px); color: #f6b780; border-right: 3px solid #f6b780; }
+.scene.on .v-type { animation: typeIn 1.3s steps(var(--n)) 0.6s forwards, caret 0.8s steps(1) infinite; }
+@keyframes typeIn { to { width: calc(var(--n) * 1ch + 4px); } }
+@keyframes caret { 50% { border-color: transparent; } }
+.v-shell { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; padding: 10px 16px; border-radius: 9999px; background: #cc4a40; color: #e6e7e3; opacity: 0; transform: translateY(10px) scale(0.9); }
+.scene.on .v-shell { animation: popIn 0.5s var(--ease-out) 2.2s forwards; }
+@keyframes popIn { to { opacity: 1; transform: none; } }
+.v-resp { margin-top: 18px; font-size: 13px; line-height: 22px; color: rgba(230,231,227,0.55); opacity: 0; }
+.scene.on .v-resp { animation: popIn 0.5s ease 2.6s forwards; }
+
+/* 03 escalate — privilege ladder filling */
+.v-ladder { width: 100%; display: flex; flex-direction: column-reverse; gap: 10px; }
+.v-rung { position: relative; overflow: hidden; border-radius: 12px; padding: 18px 22px; background: rgba(230,231,227,0.06); font-family: var(--mono); font-size: 15px; display: flex; justify-content: space-between; }
+.v-rung::before { content: ""; position: absolute; inset: 0; background: #cc4a40; transform: scaleX(0); transform-origin: left; z-index: 0; }
+.v-rung:last-child::before { background: #f6b780; }
+.v-rung span { position: relative; z-index: 1; transition: color 0.3s; }
+.scene.on .v-rung::before { animation: fillX 0.7s var(--ease) forwards; animation-delay: calc(0.5s + var(--i) * 0.6s); }
+.scene.on .v-rung:last-child span { animation: toInk 0.1s linear forwards; animation-delay: calc(0.9s + var(--i) * 0.6s); }
+@keyframes fillX { to { transform: scaleX(1); } }
+@keyframes toInk { to { color: #0d0c0f; } }
+
+/* 04 own the domain — attack path drawing to the DC */
+.v-graph { width: 100%; height: auto; overflow: visible; }
+.v-graph .e { stroke: rgba(230,231,227,0.16); stroke-width: 1.5; }
+.v-graph .p { stroke: #f6b780; stroke-width: 3; stroke-linecap: round; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+.scene.on .v-graph .p { animation: draw 0.6s var(--ease) forwards; animation-delay: calc(0.5s + var(--i) * 0.55s); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.v-graph circle { fill: #0d0c0f; stroke: rgba(230,231,227,0.35); stroke-width: 1.5; }
+.v-graph .hit circle { animation: nodeHit 0.4s ease forwards; animation-play-state: paused; }
+.scene.on .v-graph .hit circle { animation-play-state: running; animation-delay: calc(0.9s + var(--i) * 0.55s); }
+@keyframes nodeHit { to { fill: #cc4a40; stroke: #cc4a40; } }
+.v-graph .dc circle { stroke: #f6b780; }
+.scene.on .v-graph .dc .ring { animation: ring 1.4s ease-out 2.8s infinite; }
+.v-graph .ring { fill: none; stroke: #f6b780; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+@keyframes ring { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
+.v-graph text { fill: rgba(230,231,227,0.75); font-family: var(--mono); font-size: 13px; text-anchor: middle; }
+.v-graph .dc text { fill: #f6b780; }
+
+/* 05 then fix it — remediation checklist + To Be Continued */
+.v-report { width: 100%; background: #e6e7e3; color: #0d0c0f; border-radius: 18px; padding: 26px 26px 20px; }
+.v-report h4 { font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; margin-bottom: 14px; }
+.v-report h4 span { font-weight: 400; color: #5f5f5f; font-family: var(--mono); font-size: 12px; }
+.v-report ul { list-style: none; }
+.v-report li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid rgba(13,12,15,0.1); font-size: 15px; }
+.v-report li i { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(13,12,15,0.3); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.v-report li i svg { width: 12px; height: 12px; opacity: 0; }
+.scene.on .v-report li i { animation: tick 0.35s ease forwards; animation-delay: calc(0.6s + var(--i) * 0.45s); }
+.scene.on .v-report li i svg { animation: popIn 0.2s ease forwards; animation-delay: calc(0.7s + var(--i) * 0.45s); }
+@keyframes tick { to { background: #2475b8; border-color: #2475b8; color: #e6e7e3; } }
+.v-tbc { margin-top: 22px; height: 46px; opacity: 0; transform: translateX(60px); }
+.scene.on .v-tbc { animation: tbcIn 0.7s var(--ease-out) 2.9s forwards; }
+@keyframes tbcIn { to { opacity: 1; transform: none; } }
+.v-fix { width: 100%; }
+
+/* foot: intro, CTA, progress */
+.reel-foot {
+  position: relative; z-index: 3; flex-shrink: 0;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 32px;
+  padding: 0 40px 28px;
 }
-@media (max-width: 767px) { .hero-reveal-img { --r: 170px; } }
-.reveal-log {
-  position: absolute; inset: 0; overflow: hidden; padding: 24px 28px;
-  font-family: var(--mono); font-size: 12px; line-height: 19px;
-  color: rgba(246,183,128,0.16); white-space: pre; pointer-events: none;
+@media (max-width: 767px) { .reel-foot { flex-direction: column; align-items: stretch; gap: 20px; padding: 0 16px 18px; } }
+.reel-intro h1 { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; max-width: 440px; }
+.reel-intro h1 span { color: rgba(230,231,227,0.55); }
+.reel-intro .cta-btn { margin: 14px 0 0 -8px; }
+@media (max-width: 767px) { .reel-intro h1 { font-size: 15px; } .reel-intro .cta-btn { display: none; } }
+.reel-ctl { display: flex; align-items: center; gap: 18px; }
+.segs { display: flex; gap: 8px; }
+@media (max-width: 767px) { .reel-ctl { width: 100%; } .segs { flex: 1; } }
+.seg { width: 104px; background: none; border: none; color: inherit; text-align: left; padding: 10px 0; }
+@media (max-width: 767px) { .seg { flex: 1; width: auto; } .seg span { display: none; } }
+.seg i { display: block; height: 2px; border-radius: 2px; background: rgba(230,231,227,0.18); overflow: hidden; }
+.seg i b { display: block; height: 100%; background: #e6e7e3; transform: scaleX(0); transform-origin: left; }
+.seg span { display: block; margin-top: 10px; font-size: 13px; color: rgba(230,231,227,0.45); transition: color 0.3s ease; }
+.seg.on span, .seg:hover span { color: #e6e7e3; }
+.pp {
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(230,231,227,0.25); background: none; color: #e6e7e3;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.3s ease, color 0.3s ease;
 }
-.hero-reveal-img .hero-big-text h2 { color: transparent; -webkit-text-stroke: 1.5px rgba(246,183,128,0.55); }
-.hero-reveal-img .edges line { stroke: rgba(230,231,227,0.16); stroke-width: 1.2; }
-.hero-reveal-img .edges line.path { stroke: #f6b780; stroke-width: 2; stroke-dasharray: 7 7; animation: dashFlow 1.2s linear infinite; }
-@keyframes dashFlow { to { stroke-dashoffset: -28; } }
-.hero-reveal-img .node { background: #0d0c0f; color: #e6e7e3; box-shadow: 0 0 0 1px rgba(246,183,128,0.28); }
-.hero-reveal-img .node .ic { background: rgba(246,183,128,0.14); color: #f6b780; }
-.hero-reveal-img .node.on-path { box-shadow: 0 0 0 1.5px #f6b780, 0 0 40px rgba(246,183,128,0.25); }
-.node .step {
-  position: absolute; top: -9px; right: -6px;
-  font-size: 10px; font-weight: 600; padding: 3px 7px; border-radius: 9999px;
-  background: #f6b780; color: #0d0c0f; font-family: var(--mono);
+.pp:hover { background: #e6e7e3; color: #0d0c0f; }
+.pp svg { width: 14px; height: 14px; }
+.pp .i-play { display: none; }
+.hero.paused .pp .i-play { display: block; }
+.hero.paused .pp .i-pause { display: none; }
+.hero.paused .scene * { animation-play-state: paused !important; }
+
+/* name / location strip */
+.strip { position: relative; z-index: 3; flex-shrink: 0; border-top: 1px solid rgba(230,231,227,0.12); overflow: hidden; padding: 20px 0 22px; }
+@media (max-width: 767px) { .strip { padding: 14px 0 16px; } }
+.strip-track { display: flex; width: max-content; animation: strip 36s linear infinite; }
+.strip:hover .strip-track { animation-play-state: paused; }
+.strip-set { display: flex; align-items: center; gap: 48px; padding-right: 48px; white-space: nowrap; font-size: clamp(22px, 2.4vw, 34px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+.strip .nm { color: #f6b780; }
+.strip .loc { display: inline-flex; align-items: center; gap: 10px; }
+.strip .loc svg { width: 0.8em; height: 0.8em; color: #cc4a40; }
+.strip .star { width: 14px; height: 14px; fill: #e6e7e3; flex-shrink: 0; }
+@keyframes strip { to { transform: translateX(-50%); } }
+
+/* custom cursor */
+.reel-cursor {
+  position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none;
+  background: #e6e7e3; color: #0d0c0f; font-size: 22px; font-weight: 700; letter-spacing: -0.045em;
+  padding: 5px 12px 8px; line-height: 1;
+  transform: translate(-50%, -50%) scale(0); transition: transform 0.3s var(--ease);
 }
+.reel-cursor.show { transform: translate(-50%, -50%) scale(1); }
+@media (hover: none), (pointer: coarse) { .reel-cursor { display: none; } }
 
 /* ===================================================================
    SITE SECTIONS — extend the hero's system: Inter 500, tight tracking,
@@ -695,14 +726,6 @@ section[id] { scroll-margin-top: 0; }
 :root { --pink: #f6b780; }
 .sfx-type { font-weight: 700; font-style: italic; letter-spacing: -0.02em; }
 
-/* DORARARA punches */
-.dora {
-  position: fixed; z-index: 50; pointer-events: none; left: 0; top: 0;
-  font-size: 40px; line-height: 1; color: #f6b780; white-space: nowrap;
-  -webkit-text-stroke: 2.5px #0d0c0f; paint-order: stroke fill;
-}
-.dora.c { color: #cc4a40; }
-.hero.hit .hero-base-img { animation: hit 0.22s linear; }
 @keyframes hit { 25% { translate: -4px 2px; } 50% { translate: 3px -3px; } 75% { translate: -2px -1px; } }
 
 /* Stands */
@@ -792,12 +815,14 @@ dialog.lightbox[open] { animation: lbIn 0.5s var(--ease-out); }
   html, body { scroll-behavior: auto; }
   .splash { animation: splashHide 0.01s linear forwards; }
   .splash-box { animation: none !important; }
-  .hero-image-animate, .word-reveal, .cta-animate, .creator-text-animate, .hero-hint {
+  .word-reveal, .cta-animate {
     animation: none !important; opacity: 1 !important;
     transform: none !important; filter: none !important; visibility: visible !important;
   }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .prog::after, .hero-reveal-img .edges line.path, .pill.live .dot, .cert-thumb.pending .term-line::after { animation: none; }
+  .strip-track { animation: none; }
+  .scene-word .ln > span, .scene-cap, .scene-vis, .scene-n { transition: none !important; }
+  .prog::after, .pill.live .dot, .cert-thumb.pending .term-line::after { animation: none; }
   .feature-photo img { transform: none; }
 }
 </style>
@@ -877,48 +902,130 @@ dialog.lightbox[open] { animation: lbIn 0.5s var(--ease-out); }
   </div>
 </div>
 
-<!-- HERO -->
-<main class="hero" id="top">
-  <!-- Big text behind the network -->
-  <div class="hero-big-text creator-text-animate" aria-hidden="true">
-    <h2>Red Team</h2>
-  </div>
+<!-- HERO — the showreel -->
+<main class="hero" id="top" aria-label="Introduction">
+  <div class="reel" id="reel">
 
-  <!-- Base layer: the network as everyone else sees it -->
-  <div class="hero-base-img hero-image-animate" id="base-img" aria-hidden="true">
-    <div class="net" id="net-base"></div>
-  </div>
+    <section class="scene" data-i="0" aria-hidden="true">
+      <p class="scene-n">01 / 05</p>
+      <h2 class="scene-word"><span class="ln"><span>recon<em>.</em></span></span></h2>
+      <p class="scene-cap">Map the attack surface — ports, services, users, paths.<small>nmap · gobuster · LDAP enumeration</small></p>
+      <div class="scene-vis"><div class="v-log"><pre id="v-log"></pre></div></div>
+    </section>
 
-  <!-- Reveal layer: the same network, the way I see it -->
-  <div class="hero-reveal-img" id="reveal-img" aria-hidden="true">
-    <div class="reveal-log" id="reveal-log"></div>
-    <div class="hero-big-text creator-text-animate"><h2>Red Team</h2></div>
-    <div class="net" id="net-reveal"></div>
-  </div>
-
-  <!-- Content -->
-  <div class="hero-content">
-    <div class="hero-content-inner">
-      <h1 class="hero-headline" id="headline" aria-label="I break into web apps and Active Directory networks, then show teams exactly how to fix them."></h1>
-      <div class="hero-cta-wrap">
-        <a class="cta-btn cta-animate" href="#contact">
-          <span class="cta-btn-bg"></span>
-          <span class="cta-btn-text">Let's work together</span>
-          <span class="cta-btn-circle">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </a>
+    <section class="scene" data-i="1" aria-hidden="true">
+      <p class="scene-n">02 / 05</p>
+      <h2 class="scene-word"><span class="ln"><span>exploit<em>.</em></span></span></h2>
+      <p class="scene-cap">Find the one input nobody checked.<small>SQL injection · XSS · IDOR · OWASP Top 10</small></p>
+      <div class="scene-vis">
+        <div class="v-exploit">
+          <div class="v-field"><label>POST /login — username</label><span class="v-type" style="--n:13">admin' OR 1=1</span></div>
+          <div class="v-shell">✓ foothold — shell as www-data</div>
+          <div class="v-resp">HTTP/1.1 302 Found<br/>Location: /dashboard<br/>Set-Cookie: session=…</div>
+        </div>
       </div>
+    </section>
+
+    <section class="scene" data-i="2" aria-hidden="true">
+      <p class="scene-n">03 / 05</p>
+      <h2 class="scene-word"><span class="ln"><span>escalate<em>.</em></span></span></h2>
+      <p class="scene-cap">Climb from a service account to the top.<small>Windows &amp; Linux privesc · lateral movement</small></p>
+      <div class="scene-vis">
+        <div class="v-ladder">
+          <div class="v-rung" style="--i:0"><span>www-data</span><span>web01</span></div>
+          <div class="v-rung" style="--i:1"><span>local admin</span><span>ws-014</span></div>
+          <div class="v-rung" style="--i:2"><span>svc_sql</span><span>sql01</span></div>
+          <div class="v-rung" style="--i:3"><span>Domain Admins</span><span>dc01</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" data-i="3" aria-hidden="true">
+      <p class="scene-n">04 / 05</p>
+      <h2 class="scene-word"><span class="ln"><span>own the</span></span><span class="ln"><span>domain<em>.</em></span></span></h2>
+      <p class="scene-cap">Chain small weaknesses into one path to Domain Admin.<small>Kerberoasting · AS-REP roasting · ACL abuse</small></p>
+      <div class="scene-vis">
+        <svg class="v-graph" viewBox="0 0 560 360" aria-hidden="true">
+          <g>
+            <line class="e" x1="50" y1="180" x2="170" y2="290"/><line class="e" x1="170" y1="290" x2="300" y2="180"/>
+            <line class="e" x1="300" y1="180" x2="420" y2="290"/><line class="e" x1="420" y1="290" x2="510" y2="190"/>
+            <line class="e" x1="170" y1="70" x2="420" y2="70"/>
+            <line class="p" style="--i:0" x1="50" y1="180" x2="170" y2="70"/>
+            <line class="p" style="--i:1" x1="170" y1="70" x2="300" y2="180"/>
+            <line class="p" style="--i:2" x1="300" y1="180" x2="420" y2="70"/>
+            <line class="p" style="--i:3" x1="420" y1="70" x2="510" y2="190"/>
+          </g>
+          <g><circle cx="50" cy="180" r="14" style="fill:#cc4a40;stroke:#cc4a40"/><text x="50" y="216">you</text></g>
+          <g class="hit" style="--i:0"><circle cx="170" cy="70" r="14"/><text x="170" y="40">WEB01</text></g>
+          <g><circle cx="170" cy="290" r="14"/><text x="170" y="326">FW-EDGE</text></g>
+          <g class="hit" style="--i:1"><circle cx="300" cy="180" r="14"/><text x="300" y="216">WS-014</text></g>
+          <g class="hit" style="--i:2"><circle cx="420" cy="70" r="14"/><text x="420" y="40">SQL01</text></g>
+          <g><circle cx="420" cy="290" r="14"/><text x="420" y="326">FILE01</text></g>
+          <g class="hit dc" style="--i:3"><circle class="ring" cx="510" cy="190" r="18"/><circle cx="510" cy="190" r="18"/><text x="510" y="232">DC01</text></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="scene" data-i="4" aria-hidden="true">
+      <p class="scene-n">05 / 05</p>
+      <h2 class="scene-word"><span class="ln"><span>then fix</span></span><span class="ln"><span>it<em>.</em></span></span></h2>
+      <p class="scene-cap">Write the report that closes every door I opened.<small>findings · risk · remediation — for engineers and execs</small></p>
+      <div class="scene-vis">
+        <div class="v-fix">
+          <div class="v-report">
+            <h4>Remediation <span>pentest-report.pdf</span></h4>
+            <ul>
+              <li style="--i:0"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Parameterise the login query</li>
+              <li style="--i:1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Unique local admin passwords (LAPS)</li>
+              <li style="--i:2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Rotate svc_sql, enforce AES</li>
+              <li style="--i:3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Tighten ACLs on Domain Admins</li>
+            </ul>
+          </div>
+          <svg class="v-tbc" viewBox="0 0 380 56" aria-hidden="true">
+            <path fill="#f6b780" d="M0 28 L40 0 L40 13 L372 13 Q380 13 380 21 L380 35 Q380 43 372 43 L40 43 L40 56 Z"/>
+            <text x="214" y="35" text-anchor="middle" fill="#0d0c0f" font-family="Inter, sans-serif" font-size="19" font-weight="700" font-style="italic" letter-spacing="1.5">TO BE CONTINUED</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="reel-foot">
+    <div class="reel-intro">
+      <h1>Kammara Joel Raj — offensive security engineer. <span>I break into web apps and Active Directory, then show teams exactly how to fix them.</span></h1>
+      <a class="cta-btn" href="#contact">
+        <span class="cta-btn-bg"></span>
+        <span class="cta-btn-text">Let's work together</span>
+        <span class="cta-btn-circle">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
     </div>
-    <p class="hero-hint" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-      <span class="hint-mouse">Move your cursor to see the network the way I do — click for DORARARA</span>
-      <span class="hint-touch">Drag to see what I see · tap for DORARARA</span>
-    </p>
+    <div class="reel-ctl">
+      <div class="segs" id="segs" aria-label="Reel scenes">
+        <button class="seg" data-i="0"><i><b></b></i><span>recon</span></button>
+        <button class="seg" data-i="1"><i><b></b></i><span>exploit</span></button>
+        <button class="seg" data-i="2"><i><b></b></i><span>escalate</span></button>
+        <button class="seg" data-i="3"><i><b></b></i><span>own</span></button>
+        <button class="seg" data-i="4"><i><b></b></i><span>fix</span></button>
+      </div>
+      <button class="pp" id="pp" aria-label="Pause reel">
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <div class="strip-set" id="strip-set"></div>
+    </div>
   </div>
 </main>
+<div class="reel-cursor" id="reel-cursor" aria-hidden="true">pause</div>
 
 <!-- ABOUT -->
 <section class="section" id="about">
@@ -1388,18 +1495,6 @@ dialog.lightbox[open] { animation: lbIn 0.5s var(--ease-out); }
 (function() {
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Word reveal (hero) ---------- */
-  var headline = document.getElementById('headline');
-  var text = "I break into web apps & Active Directory, then show teams exactly how to fix them.";
-  text.split(' ').forEach(function(word, i) {
-    var span = document.createElement('span');
-    span.className = 'word-reveal';
-    span.setAttribute('aria-hidden', 'true');
-    span.textContent = word;
-    span.style.animationDelay = (1 + i * 0.05) + 's';
-    headline.appendChild(span);
-  });
-
   /* ---------- Word reveal (sections, on scroll) ---------- */
   document.querySelectorAll('[data-split]').forEach(function(el) {
     var words = el.textContent.trim().split(/\s+/);
@@ -1469,191 +1564,103 @@ dialog.lightbox[open] { animation: lbIn 0.5s var(--ease-out); }
     if (menuOpen && !menuPanel.contains(e.target) && !burgerBtn.contains(e.target)) setMenu(false);
   });
 
-  /* ---------- Hero network map ---------- */
-  var ICONS = {
-    terminal: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
-    globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
-    server: '<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>',
-    monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
-    db: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
-    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-    folder: '<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>',
-    crown: '<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>',
-    printer: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>'
-  };
-  // L = landscape position (% of layer), P = portrait position (null = hidden on phones)
-  var NODES = [
-    { id: 'out',   name: 'OUTSIDE',    role: 'Public internet',    find: 'recon · nmap, gobuster',  icon: 'globe',    step: '01', L: [47, 23], P: [28, 18] },
-    { id: 'web',   name: 'WEB01',      role: 'Company website',    find: "SQLi in /login → shell",  icon: 'server',   step: '02', L: [63, 15], P: [70, 29] },
-    { id: 'hr',    name: 'HR-PORTAL',  role: 'Internal app',       find: 'IDOR on /api/users/{id}', icon: 'monitor',              L: [85, 16], P: null },
-    { id: 'fw',    name: 'FW-EDGE',    role: 'Firewall',           find: 'egress 443 allowed',      icon: 'shield',               L: [53, 44], P: null },
-    { id: 'ws1',   name: 'WS-014',     role: 'Workstation',        find: 'local admin reused',      icon: 'monitor',  step: '03', L: [73, 36], P: [30, 41] },
-    { id: 'file',  name: 'FILE01',     role: 'File share',         find: 'creds in deploy.ps1',     icon: 'folder',               L: [90, 33], P: [73, 52] },
-    { id: 'sql',   name: 'SQL01',      role: 'Database',           find: 'svc_sql kerberoastable',  icon: 'db',       step: '04', L: [65, 59], P: [30, 63] },
-    { id: 'ws2',   name: 'WS-022',     role: 'Workstation',        find: 'unquoted service path',   icon: 'monitor',              L: [87, 55], P: null },
-    { id: 'prn',   name: 'PRN-02',     role: 'Printer',            find: 'default credentials',     icon: 'printer',              L: [33, 64], P: null },
-    { id: 'dc',    name: 'DC01',       role: 'Domain controller',  find: 'Domain Admin ✓',          icon: 'crown',    step: '05', L: [79, 76], P: [68, 74] }
-  ];
-  var EDGES = [['out','web'],['out','fw'],['web','hr'],['web','ws1'],['fw','ws1'],['fw','prn'],['fw','sql'],['ws1','file'],['ws1','sql'],['hr','file'],['sql','ws2'],['sql','dc'],['ws2','dc'],['file','ws2'],['prn','sql']];
-  var PATH = ['out-web','web-ws1','ws1-sql','sql-dc'];
-  var byId = {}; NODES.forEach(function(n) { byId[n.id] = n; });
+  /* ---------- Hero showreel ---------- */
+  var hero = document.querySelector('.hero');
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var segs = Array.prototype.slice.call(document.querySelectorAll('.seg'));
+  var pp = document.getElementById('pp');
+  var cursorEl = document.getElementById('reel-cursor');
+  var DUR = [4200, 4400, 4400, 4800, 6200];
+  var sceneIdx = -1, sceneElapsed = 0, reelPlaying = !reduceMotion, heroInView = true, lastT = null;
 
-  function buildNet(container, reveal) {
-    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', 'edges');
-    container.appendChild(svg);
-    NODES.forEach(function(n) {
-      var d = document.createElement('div');
-      d.className = 'node' + (n.P ? '' : ' p-hide') + (reveal && n.step ? ' on-path' : '');
-      d.style.setProperty('--lx', n.L[0] + '%'); d.style.setProperty('--ly', n.L[1] + '%');
-      if (n.P) { d.style.setProperty('--px', n.P[0] + '%'); d.style.setProperty('--py', n.P[1] + '%'); }
-      d.innerHTML = '<span class="ic"><svg viewBox="0 0 24 24">' + ICONS[n.icon] + '</svg></span>' +
-        '<span><b>' + n.name + '</b><span class="rw"><span class="r">' + n.role + '</span><span class="f">' + n.find + '</span></span></span>' +
-        (reveal && n.step ? '<span class="step">' + n.step + '</span>' : '');
-      container.appendChild(d);
-    });
-    return svg;
-  }
-  var netBase = document.getElementById('net-base');
-  var netReveal = document.getElementById('net-reveal');
-  var svgs = [buildNet(netBase, false), buildNet(netReveal, true)];
-  var portraitMQ = window.matchMedia('(max-width: 767px)');
-
-  function layoutEdges() {
-    var portrait = portraitMQ.matches;
-    svgs.forEach(function(svg, li) {
-      var w = svg.parentNode.clientWidth, h = svg.parentNode.clientHeight;
-      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-      var html = '';
-      EDGES.forEach(function(e) {
-        var a = byId[e[0]], b = byId[e[1]];
-        var pa = portrait ? a.P : a.L, pb = portrait ? b.P : b.L;
-        if (!pa || !pb) return;
-        var onPath = PATH.indexOf(e[0] + '-' + e[1]) > -1;
-        html += '<line' + (li === 1 && onPath ? ' class="path"' : '') + ' x1="' + (pa[0] / 100 * w) + '" y1="' + (pa[1] / 100 * h) + '" x2="' + (pb[0] / 100 * w) + '" y2="' + (pb[1] / 100 * h) + '"/>';
-      });
-      svg.innerHTML = html;
-    });
-  }
-  layoutEdges();
-  window.addEventListener('resize', layoutEdges);
-
-  // the attacker's-eye log that fills the reveal layer
-  var LOG = [
-    'Starting Nmap 7.94 against 10.10.20.0/24',
+  // recon log + strip contents
+  var RECON_LOG = [
+    '<b>$ nmap -sC -sV 10.10.20.0/24</b>',
     'PORT      STATE  SERVICE        VERSION',
     '53/tcp    open   domain         Simple DNS Plus',
     '88/tcp    open   kerberos-sec   Microsoft Windows Kerberos',
     '135/tcp   open   msrpc          Microsoft Windows RPC',
-    '389/tcp   open   ldap           Active Directory LDAP (corp.local)',
+    '389/tcp   open   ldap           AD LDAP (corp.local)',
     '443/tcp   open   https          nginx 1.18.0',
     '445/tcp   open   microsoft-ds',
-    '1433/tcp  open   ms-sql-s       Microsoft SQL Server 2019',
-    '3389/tcp  open   ms-wbt-server',
-    '[*] gobuster: /login /admin /api/users /backup',
-    "[+] WEB01 /login?id=1'  -> error-based SQL injection",
-    '[+] foothold: www-data on WEB01',
-    '[*] enumerating domain users over LDAP ...',
-    '[+] SPN found: MSSQLSvc/sql01.corp.local:1433  (svc_sql)',
-    '[+] TGS captured for svc_sql -> cracking offline',
-    '[*] shortest path to Domain Admins: 4 hops',
-    '[+] WS-014: local admin password reused on SQL01',
-    '[+] DC01: corp\\Domain Admins  -- owned',
-    '[*] writing finding  CVSS 9.8  -> fix: parameterised queries',
-    '[*] writing finding  -> fix: rotate svc_sql, enable AES, LAPS',
+    '1433/tcp  open   ms-sql-s       SQL Server 2019',
+    '<b>$ gobuster dir -u https://web01 -w common.txt</b>',
+    '/login     (Status: 200)',
+    '/admin     (Status: 302)',
+    '/api/users (Status: 200)',
+    '/backup    (Status: 403)',
+    '<b>$ ldapsearch -x -b "dc=corp,dc=local"</b>',
+    '<i>[+]</i> 214 users · 38 groups · 61 computers',
+    '<i>[+]</i> SPN: MSSQLSvc/sql01.corp.local  (svc_sql)',
+    '<i>[+]</i> DONT_REQ_PREAUTH: j.doe',
     ''
   ];
-  var logEl = document.getElementById('reveal-log');
-  var logText = '';
-  for (var r = 0; r < 4; r++) logText += LOG.join('\n') + '\n';
-  logEl.textContent = logText;
+  var logHtml = RECON_LOG.join('\n');
+  document.getElementById('v-log').innerHTML = logHtml + '\n' + logHtml;
+  var STAR = '<svg class="star" viewBox="0 0 24 24"><path d="M12 0c.8 6.4 4.8 10.6 12 12-7.2 1.4-11.2 5.6-12 12-.8-6.4-4.8-10.6-12-12C7.2 10.6 11.2 6.4 12 0z"/></svg>';
+  var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle curX="12" curY="10" r="2.5"/></svg>';
+  var stripItems = ['<span class="nm">joel raj</span>', '<span class="loc">' + PIN + 'india / kuwait</span>', '<span>red team</span>', '<span class="nm">crta certified</span>', '<span>top 3% on tryhackme</span>', '<span class="loc">' + PIN + 'open to roles</span>'];
+  var setEl = document.getElementById('strip-set');
+  setEl.innerHTML = stripItems.map(function(t) { return t + STAR; }).join('');
+  setEl.parentNode.appendChild(setEl.cloneNode(true)).removeAttribute('id');
 
-  /* ---------- Spotlight reveal ---------- */
-  var hero = document.querySelector('.hero');
-  var imgLayer = document.getElementById('reveal-img');
-  var mouse = { x: -999, y: -999 };
-  var smooth = { x: -999, y: -999 };
-  var lastTouch = -1e9, hasMouse = false, mouseInside = false, touching = false;
-  var startTime = performance.now();
-
-  window.addEventListener('pointermove', function(e) {
-    if (e.pointerType !== 'mouse') return;
-    mouse.x = e.clientX; mouse.y = e.clientY;
-    hasMouse = true; mouseInside = true;
-  }, { passive: true });
-  document.documentElement.addEventListener('mouseleave', function() { mouseInside = false; });
-  function onTouch(e) {
-    var t = e.touches[0]; if (!t) return;
-    mouse.x = t.clientX; mouse.y = t.clientY;
-    lastTouch = performance.now(); touching = true;
-  }
-  hero.addEventListener('touchstart', onTouch, { passive: true });
-  hero.addEventListener('touchmove', onTouch, { passive: true });
-  hero.addEventListener('touchend', function() { touching = false; lastTouch = performance.now(); }, { passive: true });
-
-  var heroVisible = true, running = false;
-  new IntersectionObserver(function(en) {
-    heroVisible = en[0].isIntersecting;
-    if (heroVisible && !running) { running = true; requestAnimationFrame(loop); }
-  }).observe(hero);
-
-  function loop(now) {
-    var rect = imgLayer.getBoundingClientRect();
-    var portrait = portraitMQ.matches;
-    // follow the user's finger/mouse; otherwise wander on autopilot so the effect is discoverable
-    var userDriven = touching || (now - lastTouch < 2600) || (hasMouse && mouseInside);
-    var tx, ty;
-    if (userDriven) { tx = mouse.x; ty = mouse.y; }
-    else if (reduceMotion) {
-      tx = rect.left + rect.width * (portrait ? 0.5 : 0.72);
-      ty = rect.top + rect.height * 0.5;
-    } else if (now - startTime < 2200) { tx = -999; ty = -999; }
-    else {
-      var t = now * 0.001;
-      if (portrait) {
-        tx = rect.left + rect.width * (0.5 + 0.28 * Math.sin(t * 0.55));
-        ty = rect.top + rect.height * (0.4 + 0.28 * Math.sin(t * 0.37 + 1.2));
-      } else {
-        tx = rect.left + rect.width * (0.68 + 0.2 * Math.sin(t * 0.45));
-        ty = rect.top + rect.height * (0.45 + 0.27 * Math.sin(t * 0.7 + 1));
-      }
-    }
-
-    if (smooth.x < -900 && tx > -900) { smooth.x = tx + (portrait ? 0 : 400); smooth.y = ty - 300; }
-    smooth.x += (tx - smooth.x) * 0.1;
-    smooth.y += (ty - smooth.y) * 0.1;
-
-    imgLayer.style.setProperty('--mx', (smooth.x - rect.left) + 'px');
-    imgLayer.style.setProperty('--my', (smooth.y - rect.top) + 'px');
-
-    if (heroVisible) requestAnimationFrame(loop); else running = false;
-  }
-
-  /* ---------- DORARARA: punch the hero ---------- */
-  var punches = 0;
-  hero.addEventListener('click', function(e) {
-    if (e.target.closest('a, button')) return;
-    var words = ['DORA', 'DORA!', 'RARA', 'DORAA', 'DORARA!'];
-    var n = reduceMotion ? 1 : 5;
-    for (var i = 0; i < n; i++) {
-      var d = document.createElement('span');
-      d.className = 'dora sfx-type' + ((punches + i) % 2 ? ' c' : '');
-      d.textContent = words[(punches + i) % words.length];
-      document.body.appendChild(d);
-      var ang = (Math.random() * 1.6 - 0.8) - Math.PI / 2;
-      var dist = 90 + Math.random() * 110;
-      var x = e.clientX - 40, y = e.clientY - 24;
-      var rot = (Math.random() * 40 - 20);
-      if (reduceMotion) { d.style.transform = 'translate(' + x + 'px,' + (y - 40) + 'px)'; setTimeout(d.remove.bind(d), 700); continue; }
-      d.animate([
-        { transform: 'translate(' + x + 'px,' + y + 'px) scale(0.3) rotate(' + rot + 'deg)', opacity: 1 },
-        { transform: 'translate(' + (x + Math.cos(ang) * dist * 0.7) + 'px,' + (y + Math.sin(ang) * dist * 0.7) + 'px) scale(1.15) rotate(' + rot + 'deg)', opacity: 1, offset: 0.45 },
-        { transform: 'translate(' + (x + Math.cos(ang) * dist) + 'px,' + (y + Math.sin(ang) * dist) + 'px) scale(0.9) rotate(' + (rot * 1.5) + 'deg)', opacity: 0 }
-      ], { duration: 750 + i * 60, delay: i * 55, easing: 'cubic-bezier(0.16,1,0.3,1)', fill: 'forwards' }).onfinish = d.remove.bind(d);
-    }
-    punches += n;
-    if (!reduceMotion) { hero.classList.remove('hit'); void hero.offsetWidth; hero.classList.add('hit'); }
+  // attack-path line lengths for the draw-on animation
+  document.querySelectorAll('.v-graph .p').forEach(function(l) {
+    var len = Math.hypot(l.x2.baseVal.value - l.x1.baseVal.value, l.y2.baseVal.value - l.y1.baseVal.value);
+    l.style.setProperty('--len', len.toFixed(1));
   });
+
+  function setFill(i, k) { segs[i].querySelector('b').style.transform = 'scaleX(' + k + ')'; }
+  function goScene(i) {
+    if (i === sceneIdx) return;
+    var prev = scenes[sceneIdx];
+    if (prev) {
+      prev.classList.remove('on'); prev.classList.add('out');
+      setTimeout(function() { prev.classList.remove('out'); }, 650);
+    }
+    sceneIdx = i; sceneElapsed = 0;
+    var s = scenes[i];
+    s.classList.remove('out'); void s.offsetWidth; s.classList.add('on');
+    segs.forEach(function(g, j) { g.classList.toggle('on', j === i); setFill(j, j < i ? 1 : 0); g.setAttribute('aria-current', j === i ? 'step' : 'false'); });
+  }
+  function setPlaying(p) {
+    reelPlaying = p;
+    hero.classList.toggle('paused', !p);
+    pp.setAttribute('aria-label', p ? 'Pause reel' : 'Play reel');
+    cursorEl.textContent = p ? 'pause' : 'play';
+  }
+  function reelTick(t) {
+    if (lastT === null) lastT = t;
+    var dt = Math.min(64, t - lastT); lastT = t;
+    if (reelPlaying && heroInView && !document.hidden) {
+      sceneElapsed += dt;
+      if (sceneElapsed >= DUR[sceneIdx]) goScene((sceneIdx + 1) % scenes.length);
+      setFill(sceneIdx, Math.min(1, sceneElapsed / DUR[sceneIdx]));
+    }
+    requestAnimationFrame(reelTick);
+  }
+  // start after the splash clears
+  setTimeout(function() { goScene(0); setPlaying(!reduceMotion); requestAnimationFrame(reelTick); }, reduceMotion ? 0 : 1300);
+
+  segs.forEach(function(g) { g.addEventListener('click', function(e) { e.stopPropagation(); goScene(+g.getAttribute('data-i')); }); });
+  pp.addEventListener('click', function(e) { e.stopPropagation(); setPlaying(!reelPlaying); });
+  document.getElementById('reel').addEventListener('click', function() { setPlaying(!reelPlaying); });
+  new IntersectionObserver(function(en) { heroInView = en[0].isIntersecting; }).observe(hero);
+
+  // custom "pause / play" cursor over the reel
+  var curX = -200, curY = -200, tgtX = -200, tgtY = -200, overReel = false;
+  var reelEl = document.getElementById('reel');
+  reelEl.addEventListener('pointermove', function(e) {
+    if (e.pointerType !== 'mouse') return;
+    tgtX = e.clientX; tgtY = e.clientY;
+    if (!overReel) { overReel = true; curX = tgtX; curY = tgtY; cursorEl.classList.add('show'); }
+  });
+  reelEl.addEventListener('pointerleave', function() { overReel = false; cursorEl.classList.remove('show'); });
+  (function follow() {
+    curX += (tgtX - curX) * 0.22; curY += (tgtY - curY) * 0.22;
+    cursorEl.style.left = curX + 'px'; cursorEl.style.top = curY + 'px';
+    requestAnimationFrame(follow);
+  })();
 
   /* ---------- Stands ---------- */
   var STANDS = [
