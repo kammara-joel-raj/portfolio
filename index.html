@@ -2013,7 +2013,7 @@ body.timestop { cursor: progress; }
       restTimer = setTimeout(function() {
         if (!frozen) { restMouth = restMouth === 'grin' ? 'smile' : 'grin'; renderFace(); }
         scheduleRest();
-      }, restMouth === 'grin' ? 4000 + Math.random() * 3000 : 3000 + Math.random() * 3000);
+      }, restMouth === 'grin' ? 3500 + Math.random() * 1000 : 2500 + Math.random() * 1000); // grin ~4 s + smile ~3 s ≈ 7 s a cycle
     }
     function updateHold() { reelHold = active && (overCard || dragging || focusHold); }
 
