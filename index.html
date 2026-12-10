@@ -1964,8 +1964,8 @@ body.timestop { cursor: progress; }
     av.querySelectorAll('[data-mouth]').forEach(function(el) { mouthEls[el.getAttribute('data-mouth')] = el; });
 
     var active = false, frozen = false, running = false, lastFrame = null;
-    var hovering = false, overCard = false, dragging = false, focusHold = false, idle = false, blinking = false;
-    var temp = null, tempUntil = 0, tempTimer = null, blinkTimer = null, idleTimer = null, hoverAt = 0, hoverTimer = null;
+    var hovering = false, overCard = false, dragging = false, focusHold = false, blinking = false;
+    var temp = null, tempUntil = 0, tempTimer = null, blinkTimer = null, hoverAt = 0, hoverTimer = null;
     var S = { x: 0, y: 0, vx: 0, vy: 0, rot: 0, vrot: 0, sc: 1, vsc: 0, sq: 0, vsq: 0, px: 0, py: 0, tpx: 0, tpy: 0 };
     var drag = null, B = { x0: -1e4, x1: 1e4, y0: -1e4, y1: 1e4 };
     var curEyes = 'idle', curMouth = 'grin', restMouth = 'grin', restTimer = null;
@@ -1983,7 +1983,6 @@ body.timestop { cursor: progress; }
       if (t) { e = temp[0]; m = temp[1]; }                                     // laugh after a grab / throw
       else if (dragging) { e = 'happy'; m = 'flat'; }                          // held: screwed-up eyes, tight mouth
       else if (hovering && Date.now() - hoverAt < 1400) { m = 'o'; }           // pointer moving over him: "ooh"
-      else if (idle) { m = 'flat'; }                                           // 20 s without attention: bored
       if (blinking && !t && !dragging) e = 'blink';
       setFace(e, m);
     }
@@ -1991,10 +1990,8 @@ body.timestop { cursor: progress; }
       temp = [e, m]; tempUntil = Date.now() + ms; renderFace();
       clearTimeout(tempTimer); tempTimer = setTimeout(function() { temp = null; renderFace(); }, ms);
     }
-    function poke() { // any interaction wakes him up and restarts the 20 s idle timer
-      if (idle) { idle = false; renderFace(); }
-      clearTimeout(idleTimer);
-      if (active) idleTimer = setTimeout(function() { if (!dragging) { idle = true; renderFace(); } }, 20000);
+    function poke() { // any interaction starts his resting cycle again from the grin
+      restMouth = 'grin'; scheduleRest();
     }
     function scheduleBlink() {
       clearTimeout(blinkTimer);
@@ -2007,13 +2004,15 @@ body.timestop { cursor: progress; }
         scheduleBlink();
       }, 3000 + Math.random() * 3000);
     }
-    function scheduleRest() { // at rest he switches between the big grin and a closed smile
+    // at rest he cycles: big grin -> closed smile -> plain face, 3 s each
+    var REST = ['grin', 'smile', 'flat'], REST_MS = 3000;
+    function scheduleRest() {
       clearTimeout(restTimer);
       if (!active) return;
       restTimer = setTimeout(function() {
-        if (!frozen) { restMouth = restMouth === 'grin' ? 'smile' : 'grin'; renderFace(); }
+        if (!frozen) { restMouth = REST[(REST.indexOf(restMouth) + 1) % REST.length]; renderFace(); }
         scheduleRest();
-      }, restMouth === 'grin' ? 3500 + Math.random() * 1000 : 2500 + Math.random() * 1000); // grin ~4 s + smile ~3 s ≈ 7 s a cycle
+      }, REST_MS);
     }
     function updateHold() { reelHold = active && (overCard || dragging || focusHold); }
 
@@ -2163,10 +2162,10 @@ body.timestop { cursor: progress; }
     function setActive(on) {
       if (on === active) return;
       active = on;
-      if (on) { idle = false; restMouth = 'grin'; renderFace(); scheduleBlink(); scheduleRest(); poke(); return; }
-      clearTimeout(blinkTimer); clearTimeout(idleTimer); clearTimeout(tempTimer); clearTimeout(hoverTimer); clearTimeout(restTimer); restMouth = 'grin';
+      if (on) { restMouth = 'grin'; renderFace(); scheduleBlink(); scheduleRest(); return; }
+      clearTimeout(blinkTimer); clearTimeout(tempTimer); clearTimeout(hoverTimer); clearTimeout(restTimer); restMouth = 'grin';
       if (drag) { try { av.releasePointerCapture(drag.id); } catch (err) {} drag = null; }
-      temp = null; blinking = hovering = overCard = dragging = focusHold = idle = false;
+      temp = null; blinking = hovering = overCard = dragging = focusHold = false;
       av.classList.remove('dragging', 'av-fade'); hero.classList.remove('av-grabbing');
       S = { x: 0, y: 0, vx: 0, vy: 0, rot: 0, vrot: 0, sc: 1, vsc: 0, sq: 0, vsq: 0, px: 0, py: 0, tpx: 0, tpy: 0 };
       apply(); renderFace(); updateHold();
