@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23111111'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23F4F1E8' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23F2B83B'/%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Gochi+Hand&display=swap" rel="stylesheet"/>
 <script>document.documentElement.className += ' js';</script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -336,6 +336,107 @@ button { font: inherit; }
 @keyframes tbcIn { to { opacity: 1; transform: none; } }
 .v-fix { width: 100%; }
 
+/* 00 whoami — a GitHub-dark card with a draggable avatar built from layers */
+.scene-who .scene-vis { z-index: 4; top: 96px; bottom: 16px; }
+/* wide screens: the foot is empty above the progress bar, so the card can use that height */
+@media (min-width: 1100px) { .scene-who .scene-vis { bottom: -56px; } }
+@media (min-width: 768px) and (max-width: 1099px) { .scene-who .scene-vis { width: 50%; } .scene-who .scene-word, .scene-who .scene-cap { max-width: calc(50% - 64px); } }
+.who-card {
+  --gh-surface: #161b22; --gh-border: #30363d; --gh-text: #e6edf3; --gh-muted: #7d8590; --gh-accent: #2f81f7; --gh-green: #3fb950;
+  position: relative; container-type: size;
+  width: 100%; height: 100%; max-width: 560px; max-height: 660px;
+  display: flex; flex-direction: column;
+  background-color: var(--gh-surface);
+  background-image: radial-gradient(rgba(125,133,144,0.17) 1px, transparent 1.4px);
+  background-size: 18px 18px; background-position: 9px 9px;
+  border: 1px solid var(--gh-border); border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  color: var(--gh-text); pointer-events: auto; cursor: default;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.who-bar { flex-shrink: 0; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid var(--gh-border); background: rgba(1,4,9,0.35); border-radius: 6px 6px 0 0; }
+.who-bar i { width: 10px; height: 10px; border-radius: 50%; background: #484f58; flex-shrink: 0; }
+.who-bar span { margin-left: 8px; font-family: var(--mono); font-size: 12px; color: var(--gh-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who-body { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; padding: 3.2cqh 16px 2.6cqh; }
+.who-q, .who-name, .who-me, .doodle figcaption { font-family: "Gochi Hand", "Comic Sans MS", "Chalkboard SE", cursive; font-weight: 400; text-transform: uppercase; }
+.who-q { font-size: clamp(13px, 4.4cqh, 26px); line-height: 1; color: var(--gh-green); letter-spacing: 0.05em; transform: translateX(0.9em) rotate(-6deg) skewX(-10deg); }
+.who-name { margin-top: 1cqh; font-size: clamp(22px, min(9.4cqh, 15cqw), 66px); line-height: 0.92; text-align: center; letter-spacing: 0.05em; color: var(--gh-text); -webkit-text-stroke: 0.045em currentColor; paint-order: stroke fill; text-shadow: 0.05em 0.06em 0 #010409; }
+.who-name i { display: inline-block; font-style: normal; transform: translateY(var(--y)) rotate(var(--r)); }
+.who-name span { display: block; transform: rotate(-2deg); }
+.who-name span + span { transform: rotate(2.5deg) translateX(0.08em); }
+.who-stage { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; margin-top: 1.2cqh; container-type: size; }
+/* --avh: the avatar's height. Never taller than 320px, and always leaves room for "ME →" on the left */
+.who-stage > * { --avh: min(100cqh, 320px, calc((100cqw - 124px) * 1.067)); }
+.who-me { position: absolute; top: 50%; right: calc(50% + var(--avh) * 0.47 + 2px); display: flex; align-items: center; gap: 0.25em; font-size: clamp(12px, calc(var(--avh) * 0.075), 22px); color: var(--gh-green); letter-spacing: 0.06em; transform: translateY(-20%) rotate(-7deg); white-space: nowrap; }
+.who-me svg { width: 1.9em; height: auto; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the avatar: .av is the face's own box (x148–1805, y118–1886 of the 2048 canvas) */
+.av { position: absolute; inset: 0; margin: auto; height: var(--avh); width: calc(var(--avh) * 0.9372); cursor: grab; touch-action: none; outline: none; border-radius: 46%; transform-origin: 50% 60%; transition: opacity 0.15s ease; }
+.av:focus-visible { outline: 2px solid var(--gh-accent); outline-offset: 6px; }
+.av.dragging { cursor: grabbing; }
+.av.av-fade { opacity: 0; }
+.hero.av-grabbing, .hero.av-grabbing * { cursor: grabbing !important; }
+.av-canvas {
+  position: absolute; pointer-events: none;
+  width: calc(100% * 2048 / 1657); height: calc(100% * 2048 / 1768);
+  left: calc(-100% * 148 / 1657); top: calc(-100% * 118 / 1768);
+  transform: rotate(-3deg);
+  filter: drop-shadow(0 0 1.5px rgba(230,237,243,0.85)) drop-shadow(0 14px 16px rgba(0,0,0,0.45));
+}
+.av-l {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; transform-origin: 0 0;
+  transform:
+    translate(calc(var(--tx) / 2048 * 100% + var(--px, 0) * var(--d) * var(--avh) / 100),
+              calc(var(--ty) / 2048 * 100% + var(--py, 0) * var(--d) * var(--avh) / 100))
+    scale(var(--s));
+  -webkit-user-drag: none; user-select: none;
+}
+.av-x { opacity: 0; transition: opacity 80ms linear; }
+.av-x.on { opacity: 1; }
+
+/* ===== AVATAR LAYERS — tweak the face here =====
+   --tx / --ty: offset in 2048-px canvas units, --s: scale (dst = s·src + t, origin top-left).
+   --d: parallax depth (how far the layer drifts toward the pointer; 1 ≈ 1% of the avatar's height). */
+.av-hair-back  { --tx: 0;     --ty: 0;     --s: 1;    --d: 0;   }
+.av-ear-right  { --tx: 353.6; --ty: 364.3; --s: 0.72; --d: 0.4; }
+.av-ear-left   { --tx: 239.3; --ty: 425;   --s: 0.72; --d: 0.4; }
+.av-head       { --tx: -92.7; --ty: -70.5; --s: 1.15; --d: 0.6; }
+.av-eyes       { --tx: 506.4; --ty: 415;   --s: 0.62; --d: 1.6; }
+.av-nose       { --tx: 437;   --ty: 490;   --s: 0.65; --d: 2;   }
+.av-mouth      { --tx: 433.4; --ty: 504.6; --s: 0.68; --d: 1.6; }
+.av-hair-front { --tx: 0;     --ty: 0;     --s: 1;    --d: 1;   }
+
+/* DRAG / GRAB doodles */
+.who-doodles { flex-shrink: 0; display: flex; justify-content: center; gap: clamp(28px, 14cqw, 88px); margin-top: 0.8cqh; }
+.doodle { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--gh-muted); cursor: pointer; transition: color 0.25s ease; }
+.doodle:hover { color: var(--gh-accent); }
+.doodle svg { height: clamp(24px, 8.4cqh, 54px); width: auto; aspect-ratio: 64 / 48; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.doodle figcaption { font-size: clamp(10px, 2.7cqh, 16px); line-height: 1; letter-spacing: 0.14em; }
+.scene.on .doodle svg { animation: boil 0.9s steps(1) infinite; }
+.doodle.d-grab svg { animation-delay: -0.45s; }
+@keyframes boil { 0% { transform: none; } 33% { transform: rotate(-1.6deg) translate(0.4px, -0.4px); } 66% { transform: rotate(1.3deg) translate(-0.4px, 0.3px); } }
+
+@media (max-width: 767px) {
+  .scene-who { padding-top: 76px; }
+  .scene-who .scene-vis { position: relative; inset: auto; order: -1; flex: 1 1 auto; min-height: 0; width: auto; margin-bottom: 16px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .scene-who.on .scene-vis { opacity: 1; }
+  .who-card { max-width: none; max-height: 440px; }
+  .who-body { padding: 2.4cqh 12px 2cqh; }
+  .who-stage > * { --avh: min(100cqh, 180px, calc((100cqw - 104px) * 1.067)); }
+}
+/* short cards (small phones, short laptops): name on one line, doodles tucked into the corners */
+.who-card { container-name: who; }
+.who-body { position: relative; }
+@container who (max-height: 360px) {
+  .who-name { font-size: clamp(18px, 9cqh, 34px); white-space: nowrap; }
+  .who-name span, .who-name span + span { display: inline-block; margin: 0 0.12em; }
+  .who-doodles { position: absolute; left: 12px; right: 12px; bottom: 8px; justify-content: space-between; margin: 0; pointer-events: none; }
+  .doodle { pointer-events: auto; }
+  .who-stage { margin-bottom: 4px; }
+  .who-stage > * { --avh: min(100cqh, 320px, calc((100cqw - 150px) * 1.067)); }
+}
+@media (prefers-reduced-motion: reduce) { .scene.on .doodle svg { animation: none; } }
+
 /* foot: intro, CTA, progress */
 .reel-foot {
   position: relative; z-index: 3; flex-shrink: 0;
@@ -366,6 +467,13 @@ button { font: inherit; }
 .hero.paused .pp .i-play { display: block; }
 .hero.paused .pp .i-pause { display: none; }
 .hero.paused .scene * { animation-play-state: paused !important; }
+.seg { width: 92px; }
+@media (min-width: 768px) and (max-width: 1099px) {
+  .reel-foot { flex-direction: column; align-items: stretch; gap: 22px; }
+  .reel-intro h1 { max-width: 560px; }
+  .reel-ctl { width: 100%; } .segs { flex: 1; } .seg { flex: 1; width: auto; }
+}
+@media (max-width: 767px) { .segs { gap: 5px; min-width: 0; } .seg { min-width: 0; } .seg span { font-size: 10px; letter-spacing: -0.01em; white-space: nowrap; } }
 
 /* name / location strip */
 .strip { position: relative; z-index: 3; flex-shrink: 0; border-top: 1px solid rgba(230,231,227,0.12); overflow: hidden; padding: 20px 0 22px; }
@@ -980,14 +1088,62 @@ body.timestop { cursor: progress; }
   </div>
   <div class="reel" id="reel">
 
-    <section class="scene" data-i="0" aria-hidden="true">
+    <section class="scene scene-who" data-i="0" aria-hidden="true">
+      <p class="scene-n">00 / 05</p>
+      <h2 class="scene-word"><span class="ln"><span>hello<em>.</em></span></span></h2>
+      <p class="scene-cap">That's me. Go on, drag me around.<small>$ whoami → joel raj</small></p>
+      <div class="scene-vis">
+        <div class="who-card" id="who-card">
+          <div class="who-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/joel-raj — whoami</span></div>
+          <div class="who-body">
+            <p class="who-q" aria-hidden="true">whoami ?</p>
+            <p class="who-name" aria-hidden="true"><span><i style="--r:-7deg;--y:0.03em">J</i><i style="--r:4deg;--y:-0.04em">o</i><i style="--r:-3deg;--y:0.02em">e</i><i style="--r:6deg;--y:0em">l</i></span><span><i style="--r:4deg;--y:-0.02em">R</i><i style="--r:-5deg;--y:0.03em">a</i><i style="--r:5deg;--y:-0.01em">j</i></span></p>
+            <div class="who-stage">
+              <span class="who-me" aria-hidden="true">me<svg viewBox="0 0 44 18"><path d="M2 10.5c6.5-2.2 14-3 22.4-1.6 4 .7 8.4 1.1 15.2-.6M31.4 3.2c2.9 1.8 5.6 3.6 8.4 5.6-2.7 2.1-5.6 4.4-8.6 6.6"/></svg></span>
+              <div class="av" id="av" tabindex="0" role="img" aria-label="Joel Raj's avatar — drag or grab me">
+                <div class="av-canvas">
+                  <img class="av-l av-hair-back" src="assets/avatar/hair-back.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-ear-right" src="assets/avatar/ear-right.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-ear-left" src="assets/avatar/ear-left.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-head" src="assets/avatar/head.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-eyes av-x on" data-eyes="squint" src="assets/avatar/eyes-squint.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-eyes av-x" data-eyes="blink" src="assets/avatar/eyes-blink.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-eyes av-x" data-eyes="happy" src="assets/avatar/eyes-happy.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-eyes av-x" data-eyes="laugh" src="assets/avatar/eyes-laugh.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-eyes av-x" data-eyes="angry" src="assets/avatar/eyes-angry.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-eyes av-x" data-eyes="idle" src="assets/avatar/eyes-idle.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-nose" src="assets/avatar/nose.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-mouth av-x on" data-mouth="grin" src="assets/avatar/mouth-grin.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-mouth av-x" data-mouth="laugh" src="assets/avatar/mouth-laugh.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-mouth av-x" data-mouth="angry" src="assets/avatar/mouth-angry.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-mouth av-x" data-mouth="flat" src="assets/avatar/mouth-flat.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-hair-front" src="assets/avatar/hair-front.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                </div>
+              </div>
+            </div>
+            <div class="who-doodles" aria-hidden="true">
+              <figure class="doodle d-drag">
+                <svg viewBox="0 0 64 48"><path d="M11.4 11.6c-.4-3 2-5.5 5-5.4 2.8.1 4.9 2.6 4.6 5.4-.3 2.7-2.7 4.6-5.2 4.4-2.4-.2-4.2-2-4.4-4.4z"/><path d="M17.2 16.4c.8 5.2 2.8 10.6 5.6 15.4"/><path d="M22.8 31.8c-2.4 3.8-5.4 7.6-9 11.2M22.8 31.8c1.4 4 3.6 7.8 6.8 11.4"/><path d="M18.4 20.6c4.6.8 9.6.2 14-1.6M19.2 23.8c4.4-.2 8.8-1.4 13-3.4"/><path d="M32.4 19.6c7.2-2.6 14.6-4.8 22.6-6.4"/><path d="M55 13.2c2.6-.9 4.8 1.2 3.6 3.4-1 1.8-3.8 1.4-4.2-.6"/><path d="M4.6 23.4h4.6M3.6 28.6h5.6"/></svg>
+                <figcaption>drag</figcaption>
+              </figure>
+              <figure class="doodle d-grab">
+                <svg viewBox="0 0 64 48"><path d="M21.6 15.8c-1.8-5.6 2.8-11.4 9.2-11.8 6.6-.4 11.8 5 10.2 11.2-1 4-6.2 2.6-9.8 2.8-3.6.2-8.6 1.8-9.6-2.2z"/><path d="M26.6 10.6c.2.6.2 1.2 0 1.8M34.2 10.2c.2.6.2 1.2 0 1.8M27.8 14.2c1.8 1 3.8 1 5.6-.2"/><path d="M26.8 23.4c-.2-2.6 1.8-4.8 4.4-4.8 2.6 0 4.6 2.2 4.4 4.8-.2 2.4-2.2 4.2-4.6 4-2.2-.2-4-1.8-4.2-4z"/><path d="M31.2 28c-.4 4.2-.2 8.2.6 12.2"/><path d="M31.8 40.2c-2.6 2.4-5 4.6-7.8 6.4M31.8 40.2c2 2.4 4.4 4.6 7.4 6.4"/><path d="M30.8 30.4c-3.4-2.8-5.6-6.8-7-11.4M31.4 30.4c3.6-2.6 6.4-6.4 7.8-11"/></svg>
+                <figcaption>grab</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" data-i="1" aria-hidden="true">
       <p class="scene-n">01 / 05</p>
       <h2 class="scene-word"><span class="ln"><span>recon<em>.</em></span></span></h2>
       <p class="scene-cap">Map the attack surface — ports, services, users, paths.<small>nmap · gobuster · LDAP enumeration</small></p>
       <div class="scene-vis"><div class="v-log"><pre id="v-log"></pre></div></div>
     </section>
 
-    <section class="scene" data-i="1" aria-hidden="true">
+    <section class="scene" data-i="2" aria-hidden="true">
       <p class="scene-n">02 / 05</p>
       <h2 class="scene-word"><span class="ln"><span>exploit<em>.</em></span></span></h2>
       <p class="scene-cap">Find the one input nobody checked.<small>SQL injection · XSS · IDOR · OWASP Top 10</small></p>
@@ -1000,7 +1156,7 @@ body.timestop { cursor: progress; }
       </div>
     </section>
 
-    <section class="scene" data-i="2" aria-hidden="true">
+    <section class="scene" data-i="3" aria-hidden="true">
       <p class="scene-n">03 / 05</p>
       <h2 class="scene-word"><span class="ln"><span>escalate<em>.</em></span></span></h2>
       <p class="scene-cap">Climb from a service account to the top.<small>Windows &amp; Linux privesc · lateral movement</small></p>
@@ -1014,7 +1170,7 @@ body.timestop { cursor: progress; }
       </div>
     </section>
 
-    <section class="scene" data-i="3" aria-hidden="true">
+    <section class="scene" data-i="4" aria-hidden="true">
       <p class="scene-n">04 / 05</p>
       <h2 class="scene-word"><span class="ln"><span>own the</span></span><span class="ln"><span>domain<em>.</em></span></span></h2>
       <p class="scene-cap">Chain small weaknesses into one path to Domain Admin.<small>Kerberoasting · AS-REP roasting · ACL abuse</small></p>
@@ -1040,7 +1196,7 @@ body.timestop { cursor: progress; }
       </div>
     </section>
 
-    <section class="scene" data-i="4" aria-hidden="true">
+    <section class="scene" data-i="5" aria-hidden="true">
       <p class="scene-n">05 / 05</p>
       <h2 class="scene-word"><span class="ln"><span>then fix</span></span><span class="ln"><span>it<em>.</em></span></span></h2>
       <p class="scene-cap">Write the report that closes every door I opened.<small>findings · risk · remediation — for engineers and execs</small></p>
@@ -1080,11 +1236,12 @@ body.timestop { cursor: progress; }
     </div>
     <div class="reel-ctl">
       <div class="segs" id="segs" aria-label="Reel scenes">
-        <button class="seg" data-i="0"><i><b></b></i><span>recon</span></button>
-        <button class="seg" data-i="1"><i><b></b></i><span>exploit</span></button>
-        <button class="seg" data-i="2"><i><b></b></i><span>escalate</span></button>
-        <button class="seg" data-i="3"><i><b></b></i><span>own</span></button>
-        <button class="seg" data-i="4"><i><b></b></i><span>fix</span></button>
+        <button class="seg" data-i="0"><i><b></b></i><span>whoami</span></button>
+        <button class="seg" data-i="1"><i><b></b></i><span>recon</span></button>
+        <button class="seg" data-i="2"><i><b></b></i><span>exploit</span></button>
+        <button class="seg" data-i="3"><i><b></b></i><span>escalate</span></button>
+        <button class="seg" data-i="4"><i><b></b></i><span>own</span></button>
+        <button class="seg" data-i="5"><i><b></b></i><span>fix</span></button>
       </div>
       <button class="pp" id="pp" aria-label="Pause reel">
         <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
@@ -1692,8 +1849,9 @@ body.timestop { cursor: progress; }
   var segs = Array.prototype.slice.call(document.querySelectorAll('.seg'));
   var pp = document.getElementById('pp');
   var cursorEl = document.getElementById('reel-cursor');
-  var DUR = [4200, 4400, 4400, 4800, 6200];
+  var DUR = [7000, 4200, 4400, 4400, 4800, 6200];
   var sceneIdx = -1, sceneElapsed = 0, reelPlaying = !reduceMotion, heroInView = true, lastT = null;
+  var reelHold = false; // set while someone is playing with the avatar on scene 00
 
   // recon log + strip contents
   var RECON_LOG = [
@@ -1737,12 +1895,12 @@ body.timestop { cursor: progress; }
     if (i === sceneIdx) return;
     var prev = scenes[sceneIdx];
     if (prev) {
-      prev.classList.remove('on'); prev.classList.add('out');
+      prev.classList.remove('on'); prev.classList.add('out'); prev.setAttribute('aria-hidden', 'true');
       setTimeout(function() { prev.classList.remove('out'); }, 650);
     }
     sceneIdx = i; sceneElapsed = 0;
     var s = scenes[i];
-    s.classList.remove('out'); void s.offsetWidth; s.classList.add('on');
+    s.classList.remove('out'); void s.offsetWidth; s.classList.add('on'); s.setAttribute('aria-hidden', 'false');
     segs.forEach(function(g, j) { g.classList.toggle('on', j === i); setFill(j, j < i ? 1 : 0); g.setAttribute('aria-current', j === i ? 'step' : 'false'); });
   }
   function setPlaying(p) {
@@ -1754,7 +1912,7 @@ body.timestop { cursor: progress; }
   function reelTick(t) {
     if (lastT === null) lastT = t;
     var dt = Math.min(64, t - lastT); lastT = t;
-    if (reelPlaying && heroInView && !document.hidden) {
+    if (reelPlaying && heroInView && !document.hidden && !reelHold) {
       sceneElapsed += dt;
       if (sceneElapsed >= DUR[sceneIdx]) goScene((sceneIdx + 1) % scenes.length);
       setFill(sceneIdx, Math.min(1, sceneElapsed / DUR[sceneIdx]));
@@ -1775,6 +1933,8 @@ body.timestop { cursor: progress; }
   reelEl.addEventListener('pointermove', function(e) {
     if (e.pointerType !== 'mouse') return;
     tgtX = e.clientX; tgtY = e.clientY;
+    // the whoami card has its own cursor (grab), so hide the pause/play label over it
+    if (e.target.closest && e.target.closest('.who-card')) { overReel = false; cursorEl.classList.remove('show'); return; }
     if (!overReel) { overReel = true; curX = tgtX; curY = tgtY; cursorEl.classList.add('show'); }
   });
   reelEl.addEventListener('pointerleave', function() { overReel = false; cursorEl.classList.remove('show'); });
@@ -1782,6 +1942,220 @@ body.timestop { cursor: progress; }
     curX += (tgtX - curX) * 0.22; curY += (tgtY - curY) * 0.22;
     cursorEl.style.left = curX + 'px'; cursorEl.style.top = curY + 'px';
     requestAnimationFrame(follow);
+  })();
+
+  /* ---------- Scene 00: whoami avatar (drag / grab) ---------- */
+  (function() {
+    var scene = document.querySelector('.scene-who');
+    var card = document.getElementById('who-card');
+    var av = document.getElementById('av');
+    if (!scene || !card || !av) return;
+    var canvas = av.querySelector('.av-canvas');
+    var eyesEls = {}, mouthEls = {};
+    av.querySelectorAll('[data-eyes]').forEach(function(el) { eyesEls[el.getAttribute('data-eyes')] = el; });
+    av.querySelectorAll('[data-mouth]').forEach(function(el) { mouthEls[el.getAttribute('data-mouth')] = el; });
+
+    var active = false, frozen = false, running = false, lastFrame = null;
+    var hovering = false, overCard = false, dragging = false, focusHold = false, idle = false, blinking = false;
+    var temp = null, tempUntil = 0, tempTimer = null, blinkTimer = null, idleTimer = null;
+    var S = { x: 0, y: 0, vx: 0, vy: 0, rot: 0, vrot: 0, sc: 1, vsc: 0, sq: 0, vsq: 0, px: 0, py: 0, tpx: 0, tpy: 0 };
+    var drag = null, B = { x0: -1e4, x1: 1e4, y0: -1e4, y1: 1e4 };
+    var curEyes = 'squint', curMouth = 'grin';
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+    // expressions: one eyes layer + one mouth layer visible at a time
+    function setFace(e, m) {
+      if (e !== curEyes) { eyesEls[curEyes].classList.remove('on'); eyesEls[e].classList.add('on'); curEyes = e; }
+      if (m !== curMouth) { mouthEls[curMouth].classList.remove('on'); mouthEls[m].classList.add('on'); curMouth = m; }
+    }
+    function renderFace() {
+      if (frozen) return;
+      var e = 'squint', m = 'grin', t = temp && Date.now() < tempUntil;
+      if (t) { e = temp[0]; m = temp[1]; }
+      else if (dragging) { e = 'squint'; m = 'grin'; }
+      else if (hovering) { e = 'happy'; m = 'grin'; }
+      else if (idle) { e = 'idle'; m = 'flat'; }
+      if (blinking && !t) e = 'blink';
+      setFace(e, m);
+    }
+    function showTemp(e, m, ms) {
+      temp = [e, m]; tempUntil = Date.now() + ms; renderFace();
+      clearTimeout(tempTimer); tempTimer = setTimeout(function() { temp = null; renderFace(); }, ms);
+    }
+    function poke() { // any interaction wakes him up and restarts the 20 s idle timer
+      if (idle) { idle = false; renderFace(); }
+      clearTimeout(idleTimer);
+      if (active) idleTimer = setTimeout(function() { if (!dragging) { idle = true; renderFace(); } }, 20000);
+    }
+    function scheduleBlink() {
+      clearTimeout(blinkTimer);
+      if (!active || reduceMotion) return;
+      blinkTimer = setTimeout(function() {
+        if (!frozen && !dragging && !temp) {
+          blinking = true; renderFace();
+          setTimeout(function() { blinking = false; renderFace(); }, 120);
+        }
+        scheduleBlink();
+      }, 3000 + Math.random() * 3000);
+    }
+    function updateHold() { reelHold = active && (overCard || dragging || focusHold); }
+
+    // physics: springs while released, direct manipulation while held
+    function apply() {
+      var sx = S.sc * (1 + 0.1 * S.sq), sy = S.sc * (1 - 0.1 * S.sq);
+      av.style.transform = 'translate3d(' + S.x.toFixed(2) + 'px,' + S.y.toFixed(2) + 'px,0) rotate(' + S.rot.toFixed(2) + 'deg) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
+      canvas.style.setProperty('--px', S.px.toFixed(3));
+      canvas.style.setProperty('--py', S.py.toFixed(3));
+    }
+    function spring(pos, vel, target, k, c, dt) { vel += (-k * (pos - target) - c * vel) * dt; return [pos + vel * dt, vel]; }
+    function step(t) {
+      if (!active || frozen) { running = false; lastFrame = null; return; }
+      var dt = lastFrame === null ? 1 / 60 : Math.min(1 / 30, (t - lastFrame) / 1000), r;
+      lastFrame = t;
+      if (dragging) {
+        S.rot += (drag.rotT - S.rot) * Math.min(1, dt * 14);
+        S.sc += (1.05 - S.sc) * Math.min(1, dt * 14);
+        drag.rotT *= Math.pow(0.03, dt); // ease the tilt back when the pointer stops
+      } else {
+        r = spring(S.x, S.vx, 0, 180, 15, dt); S.x = r[0]; S.vx = r[1];
+        r = spring(S.y, S.vy, 0, 180, 15, dt); S.y = r[0]; S.vy = r[1];
+        if (S.x < B.x0 || S.x > B.x1) { S.x = clamp(S.x, B.x0, B.x1); S.vx *= -0.4; }
+        if (S.y < B.y0 || S.y > B.y1) { S.y = clamp(S.y, B.y0, B.y1); S.vy *= -0.4; }
+        r = spring(S.rot, S.vrot, 0, 160, 12, dt); S.rot = r[0]; S.vrot = r[1];
+        r = spring(S.sc, S.vsc, 1, 260, 18, dt); S.sc = r[0]; S.vsc = r[1];
+      }
+      r = spring(S.sq, S.vsq, 0, 520, 16, dt); S.sq = r[0]; S.vsq = r[1];
+      S.px += (S.tpx - S.px) * Math.min(1, dt * 10); S.py += (S.tpy - S.py) * Math.min(1, dt * 10);
+      apply();
+      var rest = !dragging && Math.abs(S.x) + Math.abs(S.y) < 0.05 && Math.abs(S.vx) + Math.abs(S.vy) < 0.05 &&
+        Math.abs(S.rot) < 0.02 && Math.abs(S.vrot) < 0.05 && Math.abs(S.sc - 1) < 0.0005 && Math.abs(S.vsc) < 0.005 &&
+        Math.abs(S.sq) < 0.001 && Math.abs(S.vsq) < 0.01 && Math.abs(S.tpx - S.px) + Math.abs(S.tpy - S.py) < 0.004;
+      if (rest) {
+        S.x = S.y = S.vx = S.vy = S.rot = S.vrot = S.vsc = S.sq = S.vsq = 0; S.sc = 1; S.px = S.tpx; S.py = S.tpy;
+        apply(); running = false; lastFrame = null; return;
+      }
+      requestAnimationFrame(step);
+    }
+    function kick() { if (!running && active && !frozen) { running = true; lastFrame = null; requestAnimationFrame(step); } }
+    function home() { // reduced motion: fade out, jump home, fade back in
+      av.classList.add('av-fade');
+      setTimeout(function() { S.x = S.y = S.rot = S.sq = 0; S.sc = 1; apply(); av.classList.remove('av-fade'); }, 160);
+    }
+    function squish() {
+      poke(); showTemp('laugh', 'laugh', 700);
+      if (reduceMotion) return;
+      S.sq = 1; S.vsq = 0; kick();
+    }
+
+    // DRAG + GRAB (pointer events; the reel never sees these clicks)
+    av.addEventListener('pointerdown', function(e) {
+      e.stopPropagation();
+      if (!active || frozen || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      e.preventDefault();
+      try { av.setPointerCapture(e.pointerId); } catch (err) {}
+      var sr = av.offsetParent.getBoundingClientRect(), h = hero.getBoundingClientRect();
+      var L = sr.left + av.offsetLeft, T = sr.top + av.offsetTop;
+      B = { x0: h.left - L, x1: h.right - (L + av.offsetWidth), y0: h.top - T, y1: h.bottom - (T + av.offsetHeight) };
+      var now = performance.now();
+      drag = { id: e.pointerId, ox: e.clientX - S.x, oy: e.clientY - S.y, x0: e.clientX, y0: e.clientY, t0: now, moved: false, rotT: S.rot, samples: [[now, e.clientX, e.clientY]] };
+      dragging = true; S.vx = S.vy = 0;
+      av.classList.add('dragging'); hero.classList.add('av-grabbing');
+      poke(); updateHold(); renderFace();
+      if (!reduceMotion) kick(); // reduced motion: the avatar just follows the pointer, no lift or tilt
+    });
+    av.addEventListener('pointermove', function(e) {
+      if (!drag || e.pointerId !== drag.id || frozen) return;
+      var now = performance.now();
+      if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 5) drag.moved = true;
+      S.x = clamp(e.clientX - drag.ox, B.x0, B.x1);
+      S.y = clamp(e.clientY - drag.oy, B.y0, B.y1);
+      drag.samples.push([now, e.clientX, e.clientY]);
+      while (drag.samples.length > 2 && now - drag.samples[0][0] > 100) drag.samples.shift();
+      var prev = drag.samples[drag.samples.length - 2];
+      if (!reduceMotion) drag.rotT = clamp((e.clientX - prev[1]) / Math.max(1, now - prev[0]) * 10, -16, 16);
+      if (reduceMotion) apply(); else kick();
+    });
+    function endDrag(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      if (e) e.stopPropagation();
+      var d = drag, now = performance.now();
+      drag = null; dragging = false;
+      av.classList.remove('dragging'); hero.classList.remove('av-grabbing');
+      try { av.releasePointerCapture(d.id); } catch (err) {}
+      var a = d.samples[0], b = d.samples[d.samples.length - 1], span = Math.max(16, b[0] - a[0]);
+      var fresh = now - b[0] < 80;
+      var vx = fresh ? (b[1] - a[1]) / span * 1000 : 0, vy = fresh ? (b[2] - a[2]) / span * 1000 : 0;
+      if (!d.moved && now - d.t0 < 300) squish();                          // GRAB: a quick click / tap
+      else if (Math.hypot(vx, vy) > 1800) showTemp('angry', 'angry', 1000); // flung hard
+      if (reduceMotion) { if (d.moved) home(); }
+      else { S.vx = clamp(vx, -2600, 2600); S.vy = clamp(vy, -2600, 2600); S.vrot += clamp(vx / 40, -60, 60); kick(); }
+      overCard = card.matches(':hover');
+      updateHold(); renderFace(); poke();
+    }
+    av.addEventListener('pointerup', endDrag);
+    av.addEventListener('pointercancel', endDrag);
+    av.addEventListener('lostpointercapture', endDrag);
+    av.addEventListener('click', function(e) { e.stopPropagation(); });
+    av.addEventListener('pointerenter', function(e) { if (e.pointerType === 'mouse') { hovering = true; poke(); renderFace(); } });
+    av.addEventListener('pointerleave', function() { hovering = false; renderFace(); });
+
+    // the card: hold the reel on this scene, hide the pause/play cursor, swallow clicks
+    card.addEventListener('pointerenter', function() { overCard = true; updateHold(); cursorEl.classList.remove('show'); });
+    card.addEventListener('pointerleave', function() { overCard = false; updateHold(); });
+    card.addEventListener('click', function(e) { e.stopPropagation(); });
+    card.querySelector('.d-grab').addEventListener('click', function() { if (active && !frozen) squish(); });
+    card.querySelector('.d-drag').addEventListener('click', function() {
+      if (!active || frozen) return;
+      poke(); showTemp('squint', 'grin', 600);
+      if (!reduceMotion) { S.vx -= 700; S.vy += 600; S.vrot -= 140; kick(); }
+    });
+
+    // keyboard: Enter / Space squish, arrows nudge (then it springs back)
+    av.addEventListener('keydown', function(e) {
+      if (!active || frozen) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); squish(); return; }
+      var dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!dir) return;
+      e.preventDefault(); poke();
+      if (reduceMotion) { showTemp('happy', 'grin', 400); return; }
+      B = { x0: -1e4, x1: 1e4, y0: -1e4, y1: 1e4 };
+      S.vx += dir[0] * 900; S.vy += dir[1] * 900; S.vrot += dir[0] * 120; kick();
+    });
+    av.addEventListener('focus', function() { focusHold = av.matches(':focus-visible'); updateHold(); });
+    av.addEventListener('blur', function() { focusHold = false; updateHold(); });
+
+    // parallax: features lean toward the pointer (mouse only)
+    hero.addEventListener('pointermove', function(e) {
+      if (!active || frozen || reduceMotion || e.pointerType !== 'mouse') return;
+      var r = av.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), dist = Math.hypot(dx, dy) || 1;
+      var k = Math.min(1, dist / 320);
+      S.tpx = dx / dist * k; S.tpy = dy / dist * k; kick();
+    });
+    hero.addEventListener('pointerleave', function() { S.tpx = S.tpy = 0; kick(); });
+
+    // only run while scene 00 is on screen; reset everything when it leaves
+    function setActive(on) {
+      if (on === active) return;
+      active = on;
+      if (on) { idle = false; renderFace(); scheduleBlink(); poke(); return; }
+      clearTimeout(blinkTimer); clearTimeout(idleTimer); clearTimeout(tempTimer);
+      if (drag) { try { av.releasePointerCapture(drag.id); } catch (err) {} drag = null; }
+      temp = null; blinking = hovering = overCard = dragging = focusHold = idle = false;
+      av.classList.remove('dragging', 'av-fade'); hero.classList.remove('av-grabbing');
+      S = { x: 0, y: 0, vx: 0, vy: 0, rot: 0, vrot: 0, sc: 1, vsc: 0, sq: 0, vsq: 0, px: 0, py: 0, tpx: 0, tpy: 0 };
+      apply(); renderFace(); updateHold();
+    }
+    new MutationObserver(function() { setActive(scene.classList.contains('on')); }).observe(scene, { attributes: true, attributeFilter: ['class'] });
+
+    // ZA WARUDO: the avatar freezes with everything else
+    new MutationObserver(function() {
+      var f = document.body.classList.contains('timestop');
+      if (f === frozen) return;
+      frozen = f;
+      if (!f) { renderFace(); kick(); }
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    apply();
   })();
 
   /* ---------- Stands ---------- */
