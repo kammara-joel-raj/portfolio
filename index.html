@@ -380,7 +380,6 @@ button { font: inherit; }
   position: absolute; pointer-events: none;
   width: calc(100% * 2048 / 1657); height: calc(100% * 2048 / 1768);
   left: calc(-100% * 148 / 1657); top: calc(-100% * 118 / 1768);
-  transform: rotate(-3deg);
   filter: drop-shadow(0 0 1.5px rgba(230,237,243,0.85)) drop-shadow(0 14px 16px rgba(0,0,0,0.45));
 }
 .av-l {
@@ -391,20 +390,27 @@ button { font: inherit; }
     scale(var(--s));
   -webkit-user-drag: none; user-select: none;
 }
+.av-feat { /* eyes, nose and mouth: clipped to the face so they can slide around without spilling */
+  position: absolute; inset: 0;
+  -webkit-mask: url(assets/avatar/face-mask.png) 0 0 / 100% 100% no-repeat;
+  mask: url(assets/avatar/face-mask.png) 0 0 / 100% 100% no-repeat;
+}
 .av-x { opacity: 0; transition: opacity 80ms linear; }
 .av-x.on { opacity: 1; }
 
 /* ===== AVATAR LAYERS — tweak the face here =====
    --tx / --ty: offset in 2048-px canvas units, --s: scale (dst = s·src + t, origin top-left).
-   --d: parallax depth (how far the layer drifts toward the pointer; 1 ≈ 1% of the avatar's height). */
+   --d: how far the layer slides toward the pointer when he looks at it (1 ≈ 1% of the avatar's height).
+   Listed in stacking order. The ears and head sit UNDER hair-back, so its outline frames the face;
+   those four stay put (--d: 0). The eyes, nose and mouth slide the most and are clipped to the face. */
+.av-ear-right  { --tx: 363.1; --ty: 368.8; --s: 0.72; --d: 0;   }
+.av-ear-left   { --tx: 226.8; --ty: 397;   --s: 0.74; --d: 0;   }
+.av-head       { --tx: -290.2; --ty: -262; --s: 1.31; --d: 0;   }
 .av-hair-back  { --tx: 0;     --ty: 0;     --s: 1;    --d: 0;   }
-.av-ear-right  { --tx: 353.6; --ty: 364.3; --s: 0.72; --d: 0.4; }
-.av-ear-left   { --tx: 239.3; --ty: 425;   --s: 0.72; --d: 0.4; }
-.av-head       { --tx: -92.7; --ty: -70.5; --s: 1.15; --d: 0.6; }
-.av-eyes       { --tx: 506.4; --ty: 415;   --s: 0.62; --d: 1.6; }
-.av-nose       { --tx: 437;   --ty: 490;   --s: 0.65; --d: 2;   }
-.av-mouth      { --tx: 433.4; --ty: 504.6; --s: 0.68; --d: 1.6; }
-.av-hair-front { --tx: 0;     --ty: 0;     --s: 1;    --d: 1;   }
+.av-eyes       { --tx: 12;    --ty: -4.5;  --s: 1;    --d: 11;  }
+.av-nose       { --tx: 6;     --ty: -1.5;  --s: 1;    --d: 12.5; }
+.av-mouth      { --tx: 4.5;   --ty: 37.5;  --s: 1.03; --d: 9.5; }
+.av-hair-front { --tx: -30;   --ty: 0;     --s: 1;    --d: 1.2; }
 
 /* DRAG / GRAB doodles */
 .who-doodles { flex-shrink: 0; display: flex; justify-content: center; gap: clamp(28px, 14cqw, 88px); margin-top: 0.8cqh; }
@@ -1102,21 +1108,21 @@ body.timestop { cursor: progress; }
               <span class="who-me" aria-hidden="true">me<svg viewBox="0 0 44 18"><path d="M2 10.5c6.5-2.2 14-3 22.4-1.6 4 .7 8.4 1.1 15.2-.6M31.4 3.2c2.9 1.8 5.6 3.6 8.4 5.6-2.7 2.1-5.6 4.4-8.6 6.6"/></svg></span>
               <div class="av" id="av" tabindex="0" role="img" aria-label="Joel Raj's avatar — drag or grab me">
                 <div class="av-canvas">
-                  <img class="av-l av-hair-back" src="assets/avatar/hair-back.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
                   <img class="av-l av-ear-right" src="assets/avatar/ear-right.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
                   <img class="av-l av-ear-left" src="assets/avatar/ear-left.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
                   <img class="av-l av-head" src="assets/avatar/head.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                  <img class="av-l av-eyes av-x on" data-eyes="squint" src="assets/avatar/eyes-squint.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                  <img class="av-l av-eyes av-x" data-eyes="blink" src="assets/avatar/eyes-blink.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                  <img class="av-l av-eyes av-x" data-eyes="happy" src="assets/avatar/eyes-happy.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                  <img class="av-l av-eyes av-x" data-eyes="laugh" src="assets/avatar/eyes-laugh.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                  <img class="av-l av-eyes av-x" data-eyes="angry" src="assets/avatar/eyes-angry.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                  <img class="av-l av-eyes av-x" data-eyes="idle" src="assets/avatar/eyes-idle.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                  <img class="av-l av-nose" src="assets/avatar/nose.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                  <img class="av-l av-mouth av-x on" data-mouth="grin" src="assets/avatar/mouth-grin.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                  <img class="av-l av-mouth av-x" data-mouth="laugh" src="assets/avatar/mouth-laugh.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                  <img class="av-l av-mouth av-x" data-mouth="angry" src="assets/avatar/mouth-angry.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                  <img class="av-l av-mouth av-x" data-mouth="flat" src="assets/avatar/mouth-flat.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-hair-back" src="assets/avatar/hair-back.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <div class="av-feat">
+                    <img class="av-l av-eyes av-x" data-eyes="blink" src="assets/avatar/eyes-blink.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                    <img class="av-l av-eyes av-x" data-eyes="happy" src="assets/avatar/eyes-happy.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                    <img class="av-l av-eyes av-x" data-eyes="laugh" src="assets/avatar/eyes-laugh.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                    <img class="av-l av-eyes av-x on" data-eyes="idle" src="assets/avatar/eyes-idle.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                    <img class="av-l av-nose" src="assets/avatar/nose.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                    <img class="av-l av-mouth av-x on" data-mouth="grin" src="assets/avatar/mouth-grin.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                    <img class="av-l av-mouth av-x" data-mouth="laugh" src="assets/avatar/mouth-laugh.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                    <img class="av-l av-mouth av-x" data-mouth="flat" src="assets/avatar/mouth-flat.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                    <img class="av-l av-mouth av-x" data-mouth="o" src="assets/avatar/mouth-o.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  </div>
                   <img class="av-l av-hair-front" src="assets/avatar/hair-front.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
                 </div>
               </div>
@@ -1957,10 +1963,11 @@ body.timestop { cursor: progress; }
 
     var active = false, frozen = false, running = false, lastFrame = null;
     var hovering = false, overCard = false, dragging = false, focusHold = false, idle = false, blinking = false;
-    var temp = null, tempUntil = 0, tempTimer = null, blinkTimer = null, idleTimer = null;
+    var temp = null, tempUntil = 0, tempTimer = null, blinkTimer = null, idleTimer = null, hoverAt = 0, hoverTimer = null;
     var S = { x: 0, y: 0, vx: 0, vy: 0, rot: 0, vrot: 0, sc: 1, vsc: 0, sq: 0, vsq: 0, px: 0, py: 0, tpx: 0, tpy: 0 };
     var drag = null, B = { x0: -1e4, x1: 1e4, y0: -1e4, y1: 1e4 };
-    var curEyes = 'squint', curMouth = 'grin';
+    var curEyes = 'idle', curMouth = 'grin';
+    var HELD = 0.82; // size while you're holding him
     function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
     // expressions: one eyes layer + one mouth layer visible at a time
@@ -1970,12 +1977,12 @@ body.timestop { cursor: progress; }
     }
     function renderFace() {
       if (frozen) return;
-      var e = 'squint', m = 'grin', t = temp && Date.now() < tempUntil;
-      if (t) { e = temp[0]; m = temp[1]; }
-      else if (dragging) { e = 'squint'; m = 'grin'; }
-      else if (hovering) { e = 'happy'; m = 'grin'; }
-      else if (idle) { e = 'idle'; m = 'flat'; }
-      if (blinking && !t) e = 'blink';
+      var e = 'idle', m = 'grin', t = temp && Date.now() < tempUntil;
+      if (t) { e = temp[0]; m = temp[1]; }                                     // laugh after a grab / throw
+      else if (dragging) { e = 'happy'; m = 'flat'; }                          // held: screwed-up eyes, tight mouth
+      else if (hovering && Date.now() - hoverAt < 1400) { m = 'o'; }           // pointer moving over him: "ooh"
+      else if (idle) { m = 'flat'; }                                           // 20 s without attention: bored
+      if (blinking && !t && !dragging) e = 'blink';
       setFace(e, m);
     }
     function showTemp(e, m, ms) {
@@ -1991,7 +1998,7 @@ body.timestop { cursor: progress; }
       clearTimeout(blinkTimer);
       if (!active || reduceMotion) return;
       blinkTimer = setTimeout(function() {
-        if (!frozen && !dragging && !temp) {
+        if (!frozen && !dragging && !temp && !reduceMotion) {
           blinking = true; renderFace();
           setTimeout(function() { blinking = false; renderFace(); }, 120);
         }
@@ -2012,17 +2019,17 @@ body.timestop { cursor: progress; }
       if (!active || frozen) { running = false; lastFrame = null; return; }
       var dt = lastFrame === null ? 1 / 60 : Math.min(1 / 30, (t - lastFrame) / 1000), r;
       lastFrame = t;
-      if (dragging) {
+      if (dragging) { // held: he shrinks in your grip and leans the way he's pulled
         S.rot += (drag.rotT - S.rot) * Math.min(1, dt * 14);
-        S.sc += (1.05 - S.sc) * Math.min(1, dt * 14);
+        S.sc += (HELD - S.sc) * Math.min(1, dt * 20);
         drag.rotT *= Math.pow(0.03, dt); // ease the tilt back when the pointer stops
-      } else {
-        r = spring(S.x, S.vx, 0, 180, 15, dt); S.x = r[0]; S.vx = r[1];
-        r = spring(S.y, S.vy, 0, 180, 15, dt); S.y = r[0]; S.vy = r[1];
+      } else {        // let go: he flies home and pops back to full size with a little overshoot
+        r = spring(S.x, S.vx, 0, 240, 17, dt); S.x = r[0]; S.vx = r[1];
+        r = spring(S.y, S.vy, 0, 240, 17, dt); S.y = r[0]; S.vy = r[1];
         if (S.x < B.x0 || S.x > B.x1) { S.x = clamp(S.x, B.x0, B.x1); S.vx *= -0.4; }
         if (S.y < B.y0 || S.y > B.y1) { S.y = clamp(S.y, B.y0, B.y1); S.vy *= -0.4; }
         r = spring(S.rot, S.vrot, 0, 160, 12, dt); S.rot = r[0]; S.vrot = r[1];
-        r = spring(S.sc, S.vsc, 1, 260, 18, dt); S.sc = r[0]; S.vsc = r[1];
+        r = spring(S.sc, S.vsc, 1, 300, 13, dt); S.sc = r[0]; S.vsc = r[1];
       }
       r = spring(S.sq, S.vsq, 0, 520, 16, dt); S.sq = r[0]; S.vsq = r[1];
       S.px += (S.tpx - S.px) * Math.min(1, dt * 10); S.py += (S.tpy - S.py) * Math.min(1, dt * 10);
@@ -2041,10 +2048,10 @@ body.timestop { cursor: progress; }
       av.classList.add('av-fade');
       setTimeout(function() { S.x = S.y = S.rot = S.sq = 0; S.sc = 1; apply(); av.classList.remove('av-fade'); }, 160);
     }
-    function squish() {
-      poke(); showTemp('laugh', 'laugh', 700);
+    function squish() { // a grab / Enter: dip, pop back with a squash, and laugh
+      poke(); showTemp('laugh', 'laugh', 600);
       if (reduceMotion) return;
-      S.sq = 1; S.vsq = 0; kick();
+      S.sc = Math.min(S.sc, 0.86); S.vsc = 0; S.sq = 1; S.vsq = 0; kick();
     }
 
     // DRAG + GRAB (pointer events; the reel never sees these clicks)
@@ -2085,8 +2092,8 @@ body.timestop { cursor: progress; }
       var a = d.samples[0], b = d.samples[d.samples.length - 1], span = Math.max(16, b[0] - a[0]);
       var fresh = now - b[0] < 80;
       var vx = fresh ? (b[1] - a[1]) / span * 1000 : 0, vy = fresh ? (b[2] - a[2]) / span * 1000 : 0;
-      if (!d.moved && now - d.t0 < 300) squish();                          // GRAB: a quick click / tap
-      else if (Math.hypot(vx, vy) > 1800) showTemp('angry', 'angry', 1000); // flung hard
+      if (!d.moved && now - d.t0 < 300) { poke(); showTemp('laugh', 'laugh', 600); if (!reduceMotion) { S.sq = 1; S.vsq = 0; } } // GRAB: quick click / tap
+      else showTemp('laugh', 'laugh', 750);                                 // DRAG: laughs all the way home
       if (reduceMotion) { if (d.moved) home(); }
       else { S.vx = clamp(vx, -2600, 2600); S.vy = clamp(vy, -2600, 2600); S.vrot += clamp(vx / 40, -60, 60); kick(); }
       overCard = card.matches(':hover');
@@ -2096,8 +2103,13 @@ body.timestop { cursor: progress; }
     av.addEventListener('pointercancel', endDrag);
     av.addEventListener('lostpointercapture', endDrag);
     av.addEventListener('click', function(e) { e.stopPropagation(); });
-    av.addEventListener('pointerenter', function(e) { if (e.pointerType === 'mouse') { hovering = true; poke(); renderFace(); } });
-    av.addEventListener('pointerleave', function() { hovering = false; renderFace(); });
+    function hoverMove() { // the "o" face lasts while the pointer keeps moving over him
+      hoverAt = Date.now(); renderFace();
+      clearTimeout(hoverTimer); hoverTimer = setTimeout(renderFace, 1450);
+    }
+    av.addEventListener('pointerenter', function(e) { if (e.pointerType === 'mouse') { hovering = true; poke(); hoverMove(); } });
+    av.addEventListener('pointermove', function(e) { if (hovering && !drag && e.pointerType === 'mouse' && Date.now() - hoverAt > 120) hoverMove(); });
+    av.addEventListener('pointerleave', function() { hovering = false; clearTimeout(hoverTimer); renderFace(); });
 
     // the card: hold the reel on this scene, hide the pause/play cursor, swallow clicks
     card.addEventListener('pointerenter', function() { overCard = true; updateHold(); cursorEl.classList.remove('show'); });
@@ -2106,8 +2118,9 @@ body.timestop { cursor: progress; }
     card.querySelector('.d-grab').addEventListener('click', function() { if (active && !frozen) squish(); });
     card.querySelector('.d-drag').addEventListener('click', function() {
       if (!active || frozen) return;
-      poke(); showTemp('squint', 'grin', 600);
-      if (!reduceMotion) { S.vx -= 700; S.vy += 600; S.vrot -= 140; kick(); }
+      poke(); showTemp('happy', 'flat', 450);
+      setTimeout(function() { if (active && !frozen && !dragging) showTemp('laugh', 'laugh', 500); }, 450);
+      if (!reduceMotion) { S.vx -= 700; S.vy += 600; S.vrot -= 140; S.sc = Math.min(S.sc, 0.9); kick(); }
     });
 
     // keyboard: Enter / Space squish, arrows nudge (then it springs back)
@@ -2117,20 +2130,22 @@ body.timestop { cursor: progress; }
       var dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
       if (!dir) return;
       e.preventDefault(); poke();
-      if (reduceMotion) { showTemp('happy', 'grin', 400); return; }
+      showTemp('laugh', 'laugh', 450);
+      if (reduceMotion) return;
       B = { x0: -1e4, x1: 1e4, y0: -1e4, y1: 1e4 };
       S.vx += dir[0] * 900; S.vy += dir[1] * 900; S.vrot += dir[0] * 120; kick();
     });
     av.addEventListener('focus', function() { focusHold = av.matches(':focus-visible'); updateHold(); });
     av.addEventListener('blur', function() { focusHold = false; updateHold(); });
 
-    // parallax: features lean toward the pointer (mouse only)
+    // he looks at the pointer: eyes, nose and mouth slide toward it (less up/down, so they stay below the hairline)
     hero.addEventListener('pointermove', function(e) {
       if (!active || frozen || reduceMotion || e.pointerType !== 'mouse') return;
       var r = av.getBoundingClientRect();
       var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), dist = Math.hypot(dx, dy) || 1;
-      var k = Math.min(1, dist / 320);
-      S.tpx = dx / dist * k; S.tpy = dy / dist * k; kick();
+      var k = Math.min(1, dist / 300);
+      // the face is narrower on his left (the hair covers it) and short above the eyes, so those ways travel less
+      S.tpx = dx / dist * k * (dx < 0 ? 0.5 : 1); S.tpy = dy / dist * k * (dy < 0 ? 0.35 : 0.6); kick();
     });
     hero.addEventListener('pointerleave', function() { S.tpx = S.tpy = 0; kick(); });
 
@@ -2139,7 +2154,7 @@ body.timestop { cursor: progress; }
       if (on === active) return;
       active = on;
       if (on) { idle = false; renderFace(); scheduleBlink(); poke(); return; }
-      clearTimeout(blinkTimer); clearTimeout(idleTimer); clearTimeout(tempTimer);
+      clearTimeout(blinkTimer); clearTimeout(idleTimer); clearTimeout(tempTimer); clearTimeout(hoverTimer);
       if (drag) { try { av.releasePointerCapture(drag.id); } catch (err) {} drag = null; }
       temp = null; blinking = hovering = overCard = dragging = focusHold = idle = false;
       av.classList.remove('dragging', 'av-fade'); hero.classList.remove('av-grabbing');
