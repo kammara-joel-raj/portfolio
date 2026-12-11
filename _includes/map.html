@@ -1,0 +1,32 @@
+<!-- ATTACK MAP (opt-in, from the "owned" badge or "View attack map"): the site as the hero's network.
+     Every host is a page and a real link; pages you've visited are stamped OWNED.
+     Under 640px the map becomes a vertical attack chain. -->
+<section class="map-panel" id="map-panel" aria-labelledby="map-title">
+  <div class="mp-head">
+    <p class="mm-head"><span id="map-title">Attack map</span><span class="owned-count"></span></p>
+    <button class="mp-back" type="button" data-open-menu>← Menu</button>
+    <button class="mp-close" type="button" data-close-map aria-label="Close the attack map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+  <p class="mp-note">Every page is a host on the network. Pick one to pivot there; pages you've visited are owned.</p>
+  <nav class="mm" id="mm" aria-label="Attack map">
+    <svg class="mm-edges" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      {%- for link in site.data.map -%}
+      {%- assign a = site.data.pages | where: "id", link[0] | first -%}
+      {%- assign b = site.data.pages | where: "id", link[1] | first %}
+      <line data-a="{{ a.id }}" data-b="{{ b.id }}" x1="{{ a.x }}" y1="{{ a.y }}" x2="{{ b.x }}" y2="{{ b.y }}"/>
+      {%- endfor %}
+    </svg>
+    <svg class="mm-pivot" id="mm-pivot" aria-hidden="true" focusable="false"></svg>
+    <ul class="mm-list">
+      {%- for p in site.data.pages %}
+      <li class="mm-item" style="--x:{{ p.x }};--y:{{ p.y }}">
+        <a class="mm-node{% if p.kind %} mm-{{ p.kind }}{% endif %}" href="{{ p.url | relative_url }}" data-page="{{ p.id }}"{% if p.id == page.id %} aria-current="page"{% endif %}>
+          <span class="mm-dot" aria-hidden="true"></span>
+          <span class="mm-txt"><b>{{ p.label }}</b><small aria-hidden="true">{{ p.host }}</small></span>
+          <em class="mm-own"><span aria-hidden="true">owned</span><span class="sr-only">(visited)</span></em>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </nav>
+</section>

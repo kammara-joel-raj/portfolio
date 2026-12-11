@@ -60,28 +60,73 @@
     io.observe(el);
   });
 
-  /* ---------- Burger menu toggle ---------- */
-  var burgerBtn = document.getElementById('burger-btn');
-  var menuPanel = document.getElementById('menu-panel');
-  var menuOpen = false;
-  function setMenu(open) {
-    if (!burgerBtn || !menuPanel) return;
-    menuOpen = open;
-    burgerBtn.classList.toggle('open', open);
-    menuPanel.classList.toggle('open', open);
-    burgerBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    burgerBtn.setAttribute('aria-expanded', String(open));
+  /* ---------- Menu (below 1024px), the attack map (opt-in) and the nav's "More" ---------- */
+  var burgerBtn = byId('burger-btn'), menuPanel = byId('menu-panel'), mapPanel = byId('map-panel');
+  var openPanel = null, panelOpener = null;
+  function panelEl(name) { return name === 'menu' ? menuPanel : name === 'map' ? mapPanel : null; }
+  // name: 'menu', 'map' or null (close). focusFirst: move focus into the panel (when opened from the keyboard)
+  function setPanel(name, opener, focusFirst) {
+    if (name && !panelEl(name)) name = null;
+    if (name === openPanel) return;
+    var was = openPanel;
+    openPanel = name;
+    if (menuPanel) menuPanel.classList.toggle('open', name === 'menu');
+    if (mapPanel) mapPanel.classList.toggle('open', name === 'map');
+    if (burgerBtn) {
+      burgerBtn.classList.toggle('open', !!name);
+      burgerBtn.setAttribute('aria-label', name ? 'Close menu' : 'Open menu');
+      burgerBtn.setAttribute('aria-expanded', String(name === 'menu'));
+    }
+    document.querySelectorAll('[data-open-map]').forEach(function(b) { b.setAttribute('aria-expanded', String(name === 'map')); });
+    if (name && !was) panelOpener = opener || document.activeElement;
+    if (name && focusFirst) {
+      var first = panelEl(name).querySelector('a[aria-current]') || panelEl(name).querySelector('a');
+      if (first) first.focus({ preventScroll: true });
+    }
   }
-  if (burgerBtn && menuPanel) {
-    burgerBtn.addEventListener('click', function() { setMenu(!menuOpen); });
-    menuPanel.querySelectorAll('[data-close-menu]').forEach(function(a) {
-      a.addEventListener('click', function() { setMenu(false); });
-    });
-    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && menuOpen) { setMenu(false); burgerBtn.focus(); } });
-    document.addEventListener('click', function(e) {
-      if (menuOpen && !menuPanel.contains(e.target) && !burgerBtn.contains(e.target)) setMenu(false);
-    });
+  function setMenu(open) { setPanel(open ? 'menu' : null); }
+  function closePanels(restoreFocus) {
+    var o = panelOpener;
+    setPanel(null);
+    if (restoreFocus && o && o.focus && document.contains(o) && o.offsetParent !== null) o.focus({ preventScroll: true });
+    else if (restoreFocus && burgerBtn && burgerBtn.offsetParent !== null) burgerBtn.focus({ preventScroll: true });
   }
+  if (burgerBtn) burgerBtn.addEventListener('click', function(e) {
+    if (openPanel) closePanels(false); else setPanel('menu', burgerBtn, e.detail === 0); // detail 0: Enter / Space
+  });
+  document.querySelectorAll('[data-open-map]').forEach(function(b) {
+    b.addEventListener('click', function(e) {
+      if (openPanel === 'map') return closePanels(false);
+      setPanel('map', openPanel === 'menu' ? burgerBtn : b, e.detail === 0);
+    });
+  });
+  document.querySelectorAll('[data-open-menu]').forEach(function(b) {
+    b.addEventListener('click', function(e) { setPanel('menu', burgerBtn, e.detail === 0); });
+  });
+  document.querySelectorAll('[data-close-map]').forEach(function(b) {
+    b.addEventListener('click', function() { closePanels(true); });
+  });
+  // a link to this same page (Contact on the home page) closes the menu as it scrolls
+  if (menuPanel) menuPanel.addEventListener('click', function(e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (a && a.pathname === location.pathname) setPanel(null);
+  });
+  var more = document.querySelector('.sn-more'); // the nav's "More" (a <details>)
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Escape') return;
+    if (more && more.open) { more.open = false; more.querySelector('summary').focus(); return; }
+    if (openPanel) closePanels(true);
+  });
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+    if (more && more.open && !more.contains(t)) more.open = false;
+    if (openPanel && !panelEl(openPanel).contains(t) && !(t.closest && t.closest('#burger-btn, [data-open-map], [data-open-menu]'))) setPanel(null);
+  });
+  document.addEventListener('focusin', function(e) { // tabbing away closes whatever is open
+    var t = e.target;
+    if (more && more.open && !more.contains(t)) more.open = false;
+    if (openPanel && !panelEl(openPanel).contains(t) && !(t.closest && t.closest('#burger-btn, [data-open-map], [data-open-menu]'))) setPanel(null);
+  });
 
   /* ---------- Going to another page: time stops for a split second (freeze + invert), then the page turns ---------- */
   function go(href, plain) {
@@ -123,8 +168,11 @@
     mm.querySelectorAll('.mm-edges line').forEach(function(l) {
       l.classList.toggle('pwn', owned.indexOf(l.getAttribute('data-a')) > -1 && owned.indexOf(l.getAttribute('data-b')) > -1);
     });
-    var c = byId('mm-count');
-    if (c) c.textContent = n === nodes.length ? '· domain owned' : '· ' + n + ' / ' + nodes.length + ' owned';
+    var label = n + '/' + nodes.length;
+    document.querySelectorAll('.owned-count').forEach(function(c) { c.innerHTML = label + '<span class="ow-word"> owned</span>'; });
+    document.querySelectorAll('.owned-badge').forEach(function(b) {
+      b.setAttribute('aria-label', 'Attack map: ' + n + ' of ' + nodes.length + ' pages owned. Open the map');
+    });
   }
   function own(id) {
     if (!id || owned.indexOf(id) > -1) return;
@@ -788,7 +836,7 @@
   document.addEventListener('click', function(e) {
     if (reduceMotion || !e.isTrusted) return;
     var t = e.target;
-    if (!t.closest || t.closest('a, button, input, textarea, select, label, dialog, .hero, .term, #menu-panel, .burger-wrapper, .logo-wrapper, .stand-tabs, .chip, .pill')) return;
+    if (!t.closest || t.closest('a, button, input, textarea, select, label, summary, dialog, .hero, .term, #menu-panel, #map-panel, .site-nav, .burger-wrapper, .logo-wrapper, .stand-tabs, .chip, .pill')) return;
     var sel = window.getSelection && window.getSelection();
     if (sel && String(sel).length) return;
     if (!oraLayer || oraLayer.childElementCount > 80) return;
@@ -872,6 +920,7 @@
           '  <span class="c">whoami</span>          who runs this box\n' +
           '  <span class="c">ls</span> [-a]         list pages and files\n' +
           '  <span class="c">cd</span> &lt;page&gt;       open a page  (<span class="c">cd ~</span> for home)\n' +
+          '  <span class="c">map</span>             the attack map: pages you\'ve owned\n' +
           '  <span class="c">cat</span> &lt;file&gt;      read a file\n' +
           '  <span class="c">nmap</span> joel       scan me\n' +
           '  <span class="c">base64 -d</span> &lt;file&gt; decode a file\n' +
@@ -974,6 +1023,7 @@
       date: function() { print(new Date().toString()); },
       echo: function(args) { print(esc(args.join(' '))); },
       pwd: function() { print('/home/guest'); },
+      map: function() { print('<span class="m">opening the attack map …</span>'); input.blur(); setPanel('map', input); },
       cd: function(args) {
         if (!args.length) return print('usage: cd &lt;page&gt;  — try <span class="c">ls</span>, or <span class="c">cd ~</span> for the home page', 'm');
         var raw = args[0], t = raw.toLowerCase().replace(/^(\.\/|~\/)/, '').replace(/\/+$/, '');

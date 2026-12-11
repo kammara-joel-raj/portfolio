@@ -102,25 +102,8 @@ html.splash-on .splash { display: block; }
 @media (min-width: 768px) { .cta-btn-circle { width: 54px; height: 54px; } }
 .cta-btn:hover .cta-btn-circle { transform: translateX(-7px); }
 
-/* ===== MENU CTA (smaller) ===== */
-.menu-cta-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; border: none; background: none; cursor: pointer; border-radius: 9999px; padding: 6px; gap: 8px; text-decoration: none; }
-.menu-cta-bg {
-  position: absolute; top: 5px; bottom: 5px; left: 8px;
-  width: calc(100% - 8px - 8px - 38px - 8px);
-  border-radius: 9999px; background: white; z-index: 0;
-  transition: width 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
-}
-.menu-cta-btn:hover .menu-cta-bg { width: calc(100% - 12px); }
-.menu-cta-text { position: relative; z-index: 1; color: #0d0c0f; font-weight: 500; font-size: 14px; padding: 8px 40px; white-space: nowrap; }
-.menu-cta-circle {
-  position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;
-  width: 38px; height: 38px; border-radius: 50%; background: #cc4a40; flex-shrink: 0;
-  transition: transform 0.3s ease;
-}
-.menu-cta-btn:hover .menu-cta-circle { transform: translateX(-4px); }
-
-
-/* ===== NAVIGATION ===== */
+/* ===== HEADER: logo; a nav of plain links from 1024px; the burger and its menu below that ===== */
+:root { --nav-left: 176px; } /* where the nav starts, just right of the logo */
 .logo-wrapper {
   position: fixed; top: 30px; left: 0; width: 50%; z-index: 13;
   display: flex; justify-content: flex-start; align-items: center; mix-blend-mode: difference;
@@ -158,37 +141,120 @@ html.splash-on .splash { display: block; }
 .burger-btn.open .bar { background: #e6e7e3; }
 .burger-btn.open .bar:first-child { transform: rotate(45deg) translate(2px, 2px); }
 .burger-btn.open .bar:last-child { transform: rotate(-45deg) translate(2px, -2px); }
+@media (min-width: 1024px) { .burger-wrapper { display: none; } }
 
-/* ===== MENU PANEL ===== */
-.menu-panel {
-  position: fixed; z-index: 12; /* above the contact bar (11), under the logo and burger (13) */
+/* main navigation (1024px and up): a pill of plain links that stays on screen.
+   Under 1280px, Credentials, Wins and Lab fold into "More" (a <details>, so it works without JavaScript). */
+.site-nav { display: none; }
+@media (min-width: 1024px) {
+  .site-nav {
+    position: fixed; top: 34px; left: var(--nav-left); z-index: 13;
+    display: flex; align-items: center; height: 44px; padding: 4px;
+    border-radius: 9999px; background: rgba(13,12,15,0.82);
+    box-shadow: inset 0 0 0 1px rgba(230,231,227,0.14), 0 10px 30px rgba(13,12,15,0.16);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+}
+.sn-list { list-style: none; display: flex; align-items: center; gap: 2px; }
+.sn-link, .sn-more > summary {
+  display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 9999px;
+  font-size: 14px; font-weight: 500; color: #e6e7e3; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+@media (max-width: 1279px) { .sn-link, .sn-more > summary { padding: 0 12px; } }
+.sn-link:hover, .sn-more > summary:hover, .sn-more[open] > summary { background: rgba(230,231,227,0.12); }
+.sn-link[aria-current="page"], .sn-more.has-current > summary { background: #f6b780; color: #0d0c0f; }
+.sn-link:focus-visible, .sn-more > summary:focus-visible { outline: 2px solid #f6b780; outline-offset: 2px; border-radius: 9999px; }
+.sn-wide { display: none; }
+@media (min-width: 1280px) { .sn-wide { display: block; } .sn-more-item { display: none; } }
+.sn-more { position: relative; }
+.sn-more > summary { list-style: none; }
+.sn-more > summary::-webkit-details-marker { display: none; }
+.sn-more > summary svg { width: 12px; height: 12px; transition: transform 0.25s ease; }
+.sn-more[open] > summary svg { transform: rotate(180deg); }
+.sn-drop {
+  list-style: none; position: absolute; top: calc(100% + 12px); left: -4px; min-width: 190px; padding: 6px;
+  display: flex; flex-direction: column; gap: 2px; border-radius: 18px; background: rgba(13,12,15,0.97);
+  box-shadow: inset 0 0 0 1px rgba(230,231,227,0.14), 0 18px 40px rgba(13,12,15,0.3);
+}
+.sn-drop .sn-link { height: 42px; padding: 0 14px; border-radius: 12px; }
+.sn-drop .sn-link:focus-visible { border-radius: 12px; }
+
+/* "3/8 owned": progress on the attack map; opens the map */
+.owned-badge {
+  display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px 0 10px; margin: 0 3px 0 6px;
+  border-radius: 9999px; border: 1px solid rgba(246,183,128,0.35); background: none; color: #f6b780; cursor: pointer;
+  font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.owned-badge:hover, .owned-badge[aria-expanded="true"] { background: rgba(246,183,128,0.14); border-color: #f6b780; }
+.owned-badge:focus-visible { outline: 2px solid #f6b780; outline-offset: 2px; border-radius: 9999px; }
+.owned-badge svg { width: 14px; height: 14px; flex-shrink: 0; }
+.owned-badge svg circle:not([fill]) { fill: #0d0c0f; stroke: currentColor; stroke-width: 1.3; }
+@media (max-width: 1279px) { .owned-badge .ow-word { display: none; } }
+
+/* ===== PANELS: the menu (below 1024px) and the attack map (opt-in) ===== */
+.menu-panel, .map-panel {
+  position: fixed; z-index: 12; /* above the contact bar (11), under the logo, nav and burger (13) */
   left: 8px; right: 8px;
   border-radius: 20px;
   background: rgba(13,12,15,0.95);
+  box-shadow: inset 0 0 0 1px rgba(230,231,227,0.12), 0 24px 60px rgba(13,12,15,0.35); /* an edge, even over dark sections */
   backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
-  padding: 90px 32px 32px 32px;
-  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 84px 24px 24px;
+  display: flex; flex-direction: column;
   transition: top 0.5s cubic-bezier(0.25,0.46,0.45,0.94), opacity 0.4s ease, visibility 0.5s;
-  top: -600px; opacity: 0; pointer-events: none; visibility: hidden;
+  top: -640px; opacity: 0; pointer-events: none; visibility: hidden;
   max-height: calc(100vh - 16px); overflow-y: auto;
 }
-@media (min-width: 768px) {
-  .menu-panel { left: auto; right: 7px; width: min(720px, calc(100vw - 14px)); padding: 56px 48px 36px; }
-}
 /* .open is set by the script; :target opens the menu from the plain link when JavaScript is off */
-.menu-panel.open, .menu-panel:target { top: 0; opacity: 1; pointer-events: auto; visibility: visible; transition: top 0.5s cubic-bezier(0.25,0.46,0.45,0.94), opacity 0.4s ease, visibility 0s; }
-@media (min-width: 768px) { .menu-panel.open, .menu-panel:target { top: 7px; } }
-@media (max-width: 639px) { .menu-panel { padding: 84px 24px 24px; } }
+.menu-panel.open, .menu-panel:target, .map-panel.open { top: 0; opacity: 1; pointer-events: auto; visibility: visible; transition: top 0.5s cubic-bezier(0.25,0.46,0.45,0.94), opacity 0.4s ease, visibility 0s; }
+@media (min-width: 640px) {
+  .menu-panel { left: auto; right: 7px; width: 420px; padding: 96px 40px 32px; }
+  .map-panel { left: auto; right: 7px; width: min(720px, calc(100vw - 14px)); padding: 96px 40px 32px; }
+  .menu-panel.open, .menu-panel:target, .map-panel.open { top: 7px; }
+}
+@media (min-width: 1024px) {
+  .menu-panel { display: none; }
+  .map-panel { left: var(--nav-left); right: auto; width: min(720px, calc(100vw - var(--nav-left) - 16px)); padding: 22px 36px 32px; max-height: calc(100vh - 100px); }
+  .map-panel.open { top: 90px; }
+}
 .burger-nojs { text-decoration: none; }
 .js .burger-nojs { display: none; }
 html:not(.js) .burger-js { display: none; }
 .menu-x { display: none; }
 html:not(.js) .menu-x { display: inline-block; align-self: flex-start; margin-top: 20px; color: #858583; font-size: 14px; text-underline-offset: 3px; }
+html:not(.js) .owned-badge, html:not(.js) .mn-foot, html:not(.js) .lab-map { display: none; }
+
+/* the menu: one link per page, in a vertical chain; the current page is lit */
+.mn-list { list-style: none; position: relative; display: flex; flex-direction: column; }
+.mn-list::before { content: ""; position: absolute; left: 8px; top: 26px; bottom: 26px; width: 1.5px; background: rgba(230,231,227,0.16); }
+.mn-link { display: flex; align-items: center; gap: 18px; min-height: 52px; color: #e6e7e3; text-decoration: none; font-size: 26px; font-weight: 500; letter-spacing: -0.02em; border-radius: 10px; transition: color 0.25s ease; }
+.mn-dot { position: relative; width: 18px; height: 18px; flex-shrink: 0; border-radius: 50%; background: #0d0c0f; border: 1.5px solid rgba(230,231,227,0.4); transition: transform 0.3s var(--ease), border-color 0.3s ease, background 0.3s ease; }
+.mn-link:hover, .mn-link:focus-visible { color: #f6b780; }
+.mn-link:hover .mn-dot, .mn-link:focus-visible .mn-dot { transform: scale(1.2); border-color: #f6b780; }
+.mn-link[aria-current="page"] { color: #f6b780; }
+.mn-link[aria-current="page"] .mn-dot { background: #f6b780; border-color: #f6b780; box-shadow: 0 0 0 5px rgba(246,183,128,0.18); }
+.mn-foot { margin-top: 20px; padding-top: 10px; border-top: 1px solid rgba(230,231,227,0.12); }
+.mn-map { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0; border: none; background: none; color: #858583; font-size: 15px; cursor: pointer; transition: color 0.25s ease; }
+.mn-map:hover, .mn-map[aria-expanded="true"] { color: #e6e7e3; }
+.owned-pill { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #f6b780; border: 1px solid rgba(246,183,128,0.35); border-radius: 9999px; padding: 4px 10px; }
+.owned-pill:empty { display: none; }
 
 /* ATTACK MAP — the site as the hero's network: every host is a page, visited pages are OWNED.
    Nodes are real links laid over an SVG of the network; under 640px the map becomes a vertical chain. */
-.mm-head { display: flex; gap: 14px; align-items: baseline; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #858583; margin-bottom: 10px; }
-.mm-count { color: #f6b780; }
+.mp-head { display: flex; align-items: center; gap: 12px; }
+.mm-head { display: flex; gap: 10px; align-items: baseline; margin: 0 auto 0 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #858583; }
+.mm-head .owned-count { color: #f6b780; }
+.mm-head .owned-count:not(:empty)::before { content: "· "; }
+.mp-note { font-size: 14px; line-height: 150%; color: #858583; max-width: 520px; margin: 6px 0 18px; }
+.mp-back { min-height: 44px; padding: 0 4px; border: none; background: none; color: #858583; font-size: 14px; cursor: pointer; }
+.mp-back:hover { color: #e6e7e3; }
+.mp-close { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: none; background: rgba(230,231,227,0.08); color: #e6e7e3; display: grid; place-items: center; cursor: pointer; transition: background 0.25s ease, color 0.25s ease; }
+.mp-close svg { width: 16px; height: 16px; }
+.mp-close:hover { background: #e6e7e3; color: #0d0c0f; }
+@media (max-width: 1023px) { .mp-close { display: none; } } /* there the burger shows a cross and closes it */
+@media (min-width: 1024px) { .mp-back { display: none; } }
 .mm { position: relative; width: 100%; max-width: calc((100vh - 290px) * 1.5); aspect-ratio: 3 / 2; margin: 0 auto; }
 .mm-edges, .mm-pivot { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .mm-edges line { stroke: rgba(230,231,227,0.16); stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: stroke 0.4s ease; }
@@ -226,19 +292,6 @@ html:not(.js) .menu-x { display: inline-block; align-self: flex-start; margin-to
   .mm-txt b { font-size: 24px; }
   .mm-own { position: static; margin-left: auto; transform: rotate(-4deg); }
 }
-.menu-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 32px; margin-top: 28px; }
-.menu-foot .menu-contact { margin-top: 0; gap: 12px; }
-
-.menu-contact { display: flex; flex-direction: column; gap: 20px; margin-top: 32px; }
-.menu-email { color: #858583; font-size: 18px; text-decoration: none; transition: color 0.3s ease; }
-@media (min-width: 768px) { .menu-email { font-size: 20px; } }
-.menu-email:hover { color: #e6e7e3; }
-.menu-socials { display: flex; gap: 24px; flex-wrap: wrap; }
-.menu-socials a {
-  color: #858583; font-size: 14px; text-decoration: underline;
-  text-underline-offset: 2px; transition: color 0.3s ease;
-}
-.menu-socials a:hover { color: #e6e7e3; }
 
 /* ===== HERO — a looping "showreel" of the job, inspired by reel-first
    portfolios: full-bleed dark stage, scene words, a custom play/pause
@@ -1009,13 +1062,16 @@ body.timestop { cursor: progress; }
 .hc svg { width: 16px; height: 16px; flex-shrink: 0; }
 .hc-cv { background: #f6b780; color: #0d0c0f; box-shadow: none; }
 .hc-cv:hover { background: #e6e7e3; }
-@media (max-width: 1099px) { .hc:not(.hc-cv) span { display: none; } .hc:not(.hc-cv) { width: 44px; padding: 0; justify-content: center; } }
+/* email and phone shrink to icons until there's room beside the nav (1600px) */
+@media (max-width: 1599px) { .hc:not(.hc-cv) span { display: none; } .hc:not(.hc-cv) { width: 44px; padding: 0; justify-content: center; } }
+/* 1024px and up the nav takes the middle of the header, so the contact links move to the right */
+@media (min-width: 1024px) { .hero-contact { top: 34px; left: auto; right: 40px; transform: none; } }
 @media (max-width: 767px) { .hero-contact { top: 22px; gap: 6px; } .hc { height: 40px; } .hc:not(.hc-cv) { width: 40px; } .hc-cv { padding: 0 14px; font-size: 13px; } }
 @media (max-width: 360px) { .hc-cv span { display: none; } .hc-cv { width: 40px; padding: 0; justify-content: center; } }
 .cv-btn { text-decoration: none; color: #e6e7e3; }
 
 /* ===== SHARED PAGE PARTS ===== */
-.page-main { position: relative; }
+.page-main { position: relative; display: flow-root; } /* flow-root: a first section's top margin stays inside, so the header lines up on every page */
 .page-main > .hero-contact + .section-dark { margin-top: 8px; }
 /* the contact bar on pages that open on a light section */
 .hc-light .hc { color: #0d0c0f; background: rgba(13,12,15,0.05); box-shadow: inset 0 0 0 1px rgba(13,12,15,0.14); }
@@ -1102,6 +1158,9 @@ html.leaving body { visibility: hidden; } /* an old /#section link is on its way
 .hl-lab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin-top: 32px; font-size: 18px; color: #2e2e30; }
 
 /* ===== INNER PAGES ===== */
+.lab-map { font-size: 15px; line-height: 170%; color: #3d3d3e; }
+.lab-map .text-btn { font-size: 15px; }
+.lab-map .owned-pill { margin-left: 4px; white-space: nowrap; color: #cc4a40; border-color: rgba(204,74,64,0.4); }
 .nojs-note { font-size: 15px; line-height: 150%; color: #858583; padding: 8px 0 16px; }
 /* about */
 .page-about .about-grid { margin-top: 0; }

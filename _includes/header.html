@@ -1,3 +1,4 @@
+{%- assign this_page = site.data.pages | where: "id", page.id | first -%}
 <!-- LOGO -->
 <div class="logo-wrapper">
   <div class="inner">
@@ -13,7 +14,30 @@
   </div>
 </div>
 
-<!-- BURGER (a plain link opens the menu when JavaScript is off) -->
+<!-- NAVIGATION, 1024px and up: plain links, always on screen.
+     Below 1280px, the pages marked "more" in _data/pages.yml fold into a small "More" menu. -->
+<nav class="site-nav" aria-label="Main">
+  <ul class="sn-list">
+    {%- for p in site.data.pages %}
+    {%- if p.id == 'contact' %}
+    <li class="sn-more-item">
+      <details class="sn-more{% if this_page.more %} has-current{% endif %}">
+        <summary>More <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <ul class="sn-drop">
+          {%- for q in site.data.pages %}{% if q.more %}
+          <li><a class="sn-link" href="{{ q.url | relative_url }}"{% if q.id == page.id %} aria-current="page"{% endif %}>{{ q.label }}</a></li>
+          {%- endif %}{% endfor %}
+        </ul>
+      </details>
+    </li>
+    {%- endif %}
+    <li{% if p.more %} class="sn-wide"{% endif %}><a class="sn-link" href="{{ p.url | relative_url }}"{% if p.id == page.id %} aria-current="page"{% endif %}>{{ p.label }}</a></li>
+    {%- endfor %}
+  </ul>
+  {% include owned-badge.html %}
+</nav>
+
+<!-- BURGER, below 1024px (a plain link opens the menu when JavaScript is off) -->
 <div class="burger-wrapper">
   <div class="inner">
     <button class="burger-btn burger-js" id="burger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel">
@@ -28,3 +52,4 @@
 </div>
 
 {% include menu.html %}
+{% include map.html %}
