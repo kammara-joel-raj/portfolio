@@ -1,48 +1,14 @@
-<!-- MENU PANEL — the site as an attack map: every host is a page.
-     Each node is a real link; on phones the map becomes a vertical attack chain. -->
+<!-- MENU, below 1024px: the same links as a vertical list. Navigation only. -->
 <div class="menu-panel" id="menu-panel">
-  <p class="mm-head"><span>Attack map</span><span class="mm-count" id="mm-count"></span></p>
-  <nav class="mm" id="mm" aria-label="Main">
-    <svg class="mm-edges" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      {%- for link in site.data.map -%}
-      {%- assign a = site.data.pages | where: "id", link[0] | first -%}
-      {%- assign b = site.data.pages | where: "id", link[1] | first %}
-      <line data-a="{{ a.id }}" data-b="{{ b.id }}" x1="{{ a.x }}" y1="{{ a.y }}" x2="{{ b.x }}" y2="{{ b.y }}"/>
-      {%- endfor %}
-    </svg>
-    <svg class="mm-pivot" id="mm-pivot" aria-hidden="true" focusable="false"></svg>
-    <ul class="mm-list">
+  <nav class="mn" aria-label="Main">
+    <ul class="mn-list">
       {%- for p in site.data.pages %}
-      <li class="mm-item" style="--x:{{ p.x }};--y:{{ p.y }}">
-        <a class="mm-node{% if p.kind %} mm-{{ p.kind }}{% endif %}" href="{{ p.url | relative_url }}" data-page="{{ p.id }}"{% if p.id == page.id %} aria-current="page"{% endif %}>
-          <span class="mm-dot" aria-hidden="true"></span>
-          <span class="mm-txt"><b>{{ p.label }}</b><small aria-hidden="true">{{ p.host }}</small></span>
-          <em class="mm-own"><span aria-hidden="true">owned</span><span class="sr-only">(visited)</span></em>
-        </a>
-      </li>
+      <li><a class="mn-link" href="{{ p.url | relative_url }}"{% if p.id == page.id %} aria-current="page"{% endif %}><span class="mn-dot" aria-hidden="true"></span>{{ p.label }}</a></li>
       {%- endfor %}
     </ul>
   </nav>
-  <div class="menu-foot">
-    <div class="menu-contact">
-      <a href="mailto:kammarajoelraj@gmail.com" class="menu-email">kammarajoelraj@gmail.com</a>
-      <a href="tel:+917013049874" class="menu-email">+91 70130 49874</a>
-      <div class="menu-socials">
-        <a href="https://github.com/kammara-joel-raj" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/joel-raj-kammara-71b091284" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://tryhackme.com/p/kammarajoelraj" target="_blank" rel="noopener">TryHackMe</a>
-        <a href="{{ '/assets/Kammara_Joel_Raj_Resume.pdf' | relative_url }}" download="Kammara_Joel_Raj_Resume.pdf">Résumé (PDF)</a>
-      </div>
-    </div>
-    <a class="menu-cta-btn" href="{{ '/#contact' | relative_url }}" data-close-menu>
-      <span class="menu-cta-bg"></span>
-      <span class="menu-cta-text">Let's talk</span>
-      <span class="menu-cta-circle">
-        <svg width="14" height="14" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </span>
-    </a>
+  <div class="mn-foot">
+    <button class="mn-map" type="button" data-open-map aria-controls="map-panel" aria-expanded="false">View attack map <span class="owned-count owned-pill"></span></button>
   </div>
   <a class="menu-x" href="#top">Close menu</a>
 </div>

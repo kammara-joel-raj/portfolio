@@ -1,5 +1,6 @@
 # Every page, in reading order. This one list drives the attack-map menu,
 # the plain page list in the footer and the "To Be Continued" next-page arrows.
+#   more: on desktops narrower than 1280px this link folds into the nav's "More" menu
 #   host: the machine the page plays on the attack map
 #   x, y: where its node sits on the map (a 600 x 400 grid)
 - id: home
@@ -23,6 +24,7 @@
 - id: credentials
   label: Credentials
   url: /credentials/
+  more: true
   host: FILE01
   x: 440
   y: 290
@@ -35,12 +37,14 @@
 - id: wins
   label: Wins
   url: /wins/
+  more: true
   host: CTF01
   x: 300
   y: 330
 - id: lab
   label: Lab
   url: /lab/
+  more: true
   host: KALI
   kind: attacker
   x: 45
