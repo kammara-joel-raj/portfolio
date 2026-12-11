@@ -1041,6 +1041,60 @@ a.tbc { text-decoration: none; }
 .foot-nav a:hover { color: #e6e7e3; }
 .foot-nav a[aria-current="page"] { color: #e6e7e3; text-decoration: none; }
 
+/* ===== HOME — short teasers that link to the full pages ===== */
+html.leaving body { visibility: hidden; } /* an old /#section link is on its way to its page */
+@media (min-width: 768px) {
+  .home-sec { padding-top: 96px; padding-bottom: 96px; }
+  .page-home .contact { padding-top: 112px; }
+  .page-home .contact .prophecy { margin-top: 64px; }
+  .page-home .contact .tbc { margin-top: 56px; }
+  .page-home .contact .foot { margin-top: 72px; }
+}
+.home-sec .stat { min-height: 168px; }
+.home-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 24px; margin-bottom: 32px; }
+.home-head .eyebrow { margin-bottom: 0; }
+.home-more { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 36px; }
+.home-sec .stats { margin-top: 64px; }
+@media (min-width: 640px) { .stats-3 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 639px) { .stats-3 .stat:last-child { grid-column: 1 / -1; min-height: 0; gap: 24px; } }
+.now-lite .now-top { margin-bottom: 16px; }
+.now-lines { list-style: none; }
+.now-lines li { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 16px 0 4px; border-top: 1px solid rgba(230,231,227,0.12); }
+@media (min-width: 768px) { .now-lines li { grid-template-columns: 160px 1fr; gap: 24px; align-items: baseline; } }
+.now-lines .k { font-size: 13px; color: #858583; display: flex; align-items: center; gap: 8px; }
+.now-lines .k::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #cc4a40; }
+.now-lines p { font-size: 17px; line-height: 150%; color: rgba(230,231,227,0.86); }
+.now-lines a { color: #f6b780; text-underline-offset: 3px; white-space: nowrap; }
+.xp-mini .xp-head { text-decoration: none; color: inherit; padding: 26px 0; }
+.xp-mini .xp-head:hover .arrow { transform: rotate(45deg); }
+/* highlight cards: same spotlight as the project cards */
+.hl-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 640px) { .hl-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .hl-grid { grid-template-columns: repeat(4, 1fr); } }
+.hl-card {
+  --cx: 50%; --cy: 50%;
+  position: relative; overflow: hidden; isolation: isolate; border-radius: 20px; background: #0d0c0f; color: #e6e7e3;
+  padding: 26px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; text-decoration: none;
+}
+.hl-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 0.5s ease;
+  background: radial-gradient(320px circle at var(--cx) var(--cy), rgba(36,117,184,0.4), rgba(36,117,184,0) 70%);
+}
+.hl-card:hover::before { opacity: 1; }
+@media (max-width: 639px) { .hl-card { min-height: 0; } }
+.hl-card.light { background: var(--surface); color: #0d0c0f; }
+.hl-k { font-family: var(--mono); font-size: 13px; color: #858583; }
+.hl-card h3 { font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 10px; }
+.hl-card p { font-size: 15px; line-height: 150%; color: rgba(230,231,227,0.72); }
+.hl-card.light p { color: #3d3d3e; }
+.hl-place { display: block; margin-bottom: 14px; font-size: clamp(64px, 7vw, 96px); font-weight: 500; letter-spacing: -0.06em; line-height: 0.85; color: #f6b780; }
+.hl-place sup { font-size: 0.35em; letter-spacing: -0.02em; vertical-align: top; position: relative; top: 0.25em; margin-left: 3px; }
+.hl-go { display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; }
+.hl-go .arrow { width: 36px; height: 36px; }
+.hl-go .arrow svg { width: 14px; height: 14px; }
+.hl-card:hover .arrow { transform: rotate(45deg); }
+.hl-lab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin-top: 32px; font-size: 18px; color: #2e2e30; }
+
 /* ===== INNER PAGES ===== */
 .nojs-note { font-size: 15px; line-height: 150%; color: #858583; padding: 8px 0 16px; }
 /* about */

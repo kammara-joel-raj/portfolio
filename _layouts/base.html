@@ -24,7 +24,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Gochi+Hand&display=swap" rel="stylesheet"/>
-<script>document.documentElement.className += ' js';</script>
+<script>
+(function(d) {
+  d.className += ' js';
+{%- if page.id == 'home' %}
+  // links from the old one-page site (/#projects …) go to the page that section became
+  var R = { about: 'about/', experience: 'experience/', credentials: 'credentials/', skills: 'about/#skills', projects: 'projects/', achievements: 'wins/', lab: 'lab/' };
+  var h = location.hash.slice(1);
+  if (R.hasOwnProperty(h)) { d.className += ' leaving'; location.replace('{{ '/' | relative_url }}' + R[h]); }
+{%- endif %}
+})(document.documentElement);
+</script>
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}"/>
 </head>
 <body data-page="{{ page.id }}" data-base="{{ '/' | relative_url }}">

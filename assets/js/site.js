@@ -609,7 +609,7 @@
   window.addEventListener('hashchange', openRoleFromHash);
 
   /* ---------- Project card spotlight ---------- */
-  document.querySelectorAll('.proj').forEach(function(card) {
+  document.querySelectorAll('.proj, .hl-card').forEach(function(card) {
     card.addEventListener('pointermove', function(e) {
       var r = card.getBoundingClientRect();
       card.style.setProperty('--cx', (e.clientX - r.left) + 'px');

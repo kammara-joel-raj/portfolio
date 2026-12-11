@@ -181,435 +181,91 @@ og_description: "CRTA-certified. Top 3% on TryHackMe. I break into web apps and 
 </section>
 <div class="reel-cursor" id="reel-cursor" aria-hidden="true">pause</div>
 
-<!-- ABOUT -->
-<section class="section" id="about">
+<!-- ABOUT — the short version; the rest is on /about/ -->
+<section class="section home-sec" id="about">
   <div class="wrap">
     <span class="eyebrow">About</span>
     <p class="about-statement split" data-split>I'm Joel — a CRTA-certified offensive security engineer. I break into web apps and Active Directory networks, then write the report that helps teams close the door behind me.</p>
+    <p class="home-more reveal"><a class="text-btn" href="{{ '/about/' | relative_url }}">More about me</a><a class="text-btn" id="skills" href="{{ '/about/#skills' | relative_url }}">Skill ratings</a></p>
 
-    <div class="about-grid">
-      <div class="about-copy reveal">
-        <p>I graduated in 2026 with a B.Tech in Computer Science Engineering from Andhra University — First Class with Distinction — and I've spent the time since doing the thing I actually care about: thinking like the adversary.</p>
-        <p>Across two security internships I've documented 40+ web vulnerabilities, escalated to Domain Admin in isolated AD labs, and walked clients through penetration testing reports until the risk and the fix were both obvious. Before that, a UI/UX internship taught me that if people can't understand it, it's a vulnerability too.</p>
-        <p>I also build — custom tooling and full-stack apps in Python, Rust and PHP, with AI where it helps. The goal hasn't changed: red team operator.</p>
-      </div>
-      <ul class="facts reveal">
-        <li><span>Based in</span>India / Kuwait</li>
-        <li><span>Focus</span>Red teaming · Web app pentesting · Active Directory · AI integration</li>
-        <li><span>Education</span>B.Tech CSE, Andhra University — First Class with Distinction, 2026 (CGPA 7.75/10)</li>
-        <li><span>Certified</span>CRTA · TryHackMe Jr Penetration Tester</li>
-        <li><span>Strongest skill</span>Active Directory &amp; red teaming — <a href="#skills" style="text-underline-offset:3px">see skill ratings</a></li>
-        <li><span>Status</span><span style="color:#0d0c0f;padding:0;font-size:16px"><span class="pill live" style="font-size:14px"><i class="dot"></i>Open to full-time offensive security roles</span></span></li>
-      </ul>
-    </div>
-
-    <div class="stats">
+    <div class="stats stats-3">
       <div class="stat reveal"><b><span data-count="3">0</span>%</b><span>Top 3% globally on TryHackMe</span></div>
       <div class="stat reveal"><b><span data-count="100">0</span>+</b><span>Offensive rooms completed — AD, web, privesc</span></div>
       <div class="stat reveal"><b><span data-count="40">0</span>+</b><span>Web vulnerabilities identified &amp; documented</span></div>
-      <div class="stat reveal"><b><span data-count="2">0</span><sup style="font-size:.4em;vertical-align:top;position:relative;top:.3em">nd</sup></b><span>Place, AI &amp; Cybersecurity GCC Forum 2026 CTF</span></div>
     </div>
 
-    <div class="now reveal" id="now">
+    <div class="now now-lite reveal" id="now">
       <div class="now-top">
         <h3>Right now — December 2026</h3>
         <span class="pill live"><i class="dot"></i>Available for work</span>
       </div>
-      <div class="now-grid">
-        <div class="now-card">
-          <span class="k">Studying</span>
-          <ul>
-            <li>CRTP<small>Certified Red Team Professional · Altered Security</small><div class="prog" aria-hidden="true"></div></li>
-            <li>CRTO<small>Certified Red Team Operator · Zero-Point Security</small><div class="prog" aria-hidden="true"></div></li>
-          </ul>
-        </div>
-        <div class="now-card">
-          <span class="k">Just wrapped</span>
-          <h4>Ethical Hacking Intern at CyberXchange</h4>
-          <p>Sep – Nov 2026 · Remote. Vulnerability assessments with a remote security team and client-facing report walkthroughs.</p>
-        </div>
-        <div class="now-card">
-          <span class="k">Recent wins</span>
-          <ul>
-            <li>Top 50 — Kuwait Cyber League 2026<small>Oct 2026 · 3rd edition hackathon</small></li>
-            <li>2nd place — GCC Forum CTF<small>Advanced category · AIU Kuwait</small></li>
-            <li>CRTA certified<small>Aug 2026 · CyberWarFare Labs</small></li>
-          </ul>
-        </div>
-        <div class="now-card">
-          <span class="k">Looking for</span>
-          <h4>A red team or penetration testing role</h4>
-          <p>Where I can keep chaining small weaknesses into real attack paths — and help fix them.</p>
-          <a class="text-btn" href="#contact" style="color:#e6e7e3;margin-top:auto">Get in touch</a>
-        </div>
-      </div>
+      <ul class="now-lines">
+        <li><span class="k">Studying</span><p>CRTP (Certified Red Team Professional, Altered Security) and CRTO (Certified Red Team Operator, Zero-Point Security). <a href="{{ '/credentials/' | relative_url }}">See credentials</a></p></li>
+        <li><span class="k">Looking for</span><p>A red team or penetration testing role, where I can keep chaining small weaknesses into real attack paths — and help fix them. <a href="#contact">Get in touch</a></p></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section class="section-dark" id="experience">
+<!-- EXPERIENCE — one line per role; the details are on /experience/ -->
+<section class="section-dark home-sec" id="experience">
   <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow">Experience <em>/ 03 roles</em></span>
-        <h2 class="sec-title split" data-split>Where I've worked</h2>
-      </div>
-      <p class="sec-lead reveal">Two offensive security internships and one in design — each one changed how I write a finding.</p>
+    <div class="home-head">
+      <span class="eyebrow">Experience <em>/ 03 roles</em></span>
+      <a class="text-btn" href="{{ '/experience/' | relative_url }}">All roles &amp; details</a>
     </div>
-
-    <div class="xp-list">
-      <article class="xp open">
-        <button class="xp-head" aria-expanded="true">
-          <span class="xp-when">Sep 2026 — Nov 2026</span>
-          <span class="xp-role">Ethical Hacking Intern</span>
-          <span class="xp-org"><b>CyberXchange</b>Delhi, India · Remote</span>
-          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <div class="xp-body"><div><div class="xp-inner"><div>
-          <ul>
-            <li>Performed ethical hacking and vulnerability assessment work as part of a remote security team.</li>
-            <li>Researched web application vulnerabilities and attack techniques to support security assessments.</li>
-            <li>Walked clients through penetration testing reports, explaining findings, risk and remediation clearly.</li>
-            <li>Strengthened public speaking and presentation skills through client-facing report discussions.</li>
-          </ul>
-          <div class="xp-tags"><span class="pill">Vulnerability assessment</span><span class="pill">Web app security</span><span class="pill">Client reporting</span></div>
-        </div></div></div></div>
-      </article>
-
-      <article class="xp">
-        <button class="xp-head" aria-expanded="false">
-          <span class="xp-when">May 2026 — Aug 2026</span>
-          <span class="xp-role">Information Security Associate Intern</span>
-          <span class="xp-org"><b>Vatins Systems</b>Hyderabad, India</span>
-          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <div class="xp-body"><div><div class="xp-inner"><div>
-          <ul>
-            <li>Identified and documented 40+ web application vulnerabilities — including SQL Injection, XSS and IDOR — mapping each finding to the OWASP Top 10.</li>
-            <li>Conducted Active Directory enumeration with Nmap to identify misconfigurations and viable attack paths.</li>
-            <li>Achieved Domain Administrator escalation in isolated lab environments via Windows privilege escalation and lateral movement.</li>
-            <li>Authored formal penetration testing reports detailing attack chains and actionable remediation for technical and non-technical stakeholders.</li>
-          </ul>
-          <div class="xp-tags"><span class="pill">OWASP Top 10</span><span class="pill">Active Directory</span><span class="pill">Privilege escalation</span><span class="pill">Pentest reports</span>
-            <button class="text-btn" data-cert="vatins-internship" data-caption="Certificate of Internship — Vatins Systems, 27 May – 26 Aug 2026" style="margin-left:8px">View certificate</button></div>
-        </div></div></div></div>
-      </article>
-
-      <article class="xp">
-        <button class="xp-head" aria-expanded="false">
-          <span class="xp-when">May 2025 — Aug 2025</span>
-          <span class="xp-role">UI/UX Intern</span>
-          <span class="xp-org"><b>Combined Group</b>Kuwait</span>
-          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <div class="xp-body"><div><div class="xp-inner"><div>
-          <ul>
-            <li>Designed and optimized user workflows for the iCards iOS app, improving accessibility and user retention.</li>
-            <li>Worked with cross-functional teams under professional mentorship to align designs with user needs.</li>
-          </ul>
-          <div class="xp-tags"><span class="pill">iOS</span><span class="pill">User research</span><span class="pill">Accessibility</span></div>
-        </div></div></div></div>
-      </article>
-    </div>
-
-    <div class="edu">
-      <div class="edu-card reveal">
-        <span class="k">Education · 2022 — 2026</span>
-        <h4>Bachelor of Technology, Computer Science Engineering</h4>
-        <p>Andhra University, Visakhapatnam · CGPA 7.75/10</p>
-        <span class="pill accent">First Class with Distinction</span>
-      </div>
-      <div class="edu-card reveal">
-        <span class="k">School · 2020 — 2022</span>
-        <h4>High School (10th &amp; 12th)</h4>
-        <p>India International School, Mangaf, Kuwait</p>
-      </div>
+    <div class="xp-list xp-mini">
+      <div class="xp"><a class="xp-head" href="{{ '/experience/#cyberxchange' | relative_url }}">
+        <span class="xp-when">Sep 2026 — Nov 2026</span>
+        <span class="xp-role">Ethical Hacking Intern</span>
+        <span class="xp-org"><b>CyberXchange</b>Delhi, India · Remote</span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a></div>
+      <div class="xp"><a class="xp-head" href="{{ '/experience/#vatins' | relative_url }}">
+        <span class="xp-when">May 2026 — Aug 2026</span>
+        <span class="xp-role">Information Security Associate Intern</span>
+        <span class="xp-org"><b>Vatins Systems</b>Hyderabad, India</span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a></div>
+      <div class="xp"><a class="xp-head" href="{{ '/experience/#combined-group' | relative_url }}">
+        <span class="xp-when">May 2025 — Aug 2025</span>
+        <span class="xp-role">UI/UX Intern</span>
+        <span class="xp-org"><b>Combined Group</b>Kuwait</span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a></div>
     </div>
   </div>
 </section>
 
-<!-- CREDENTIALS -->
-<section class="section" id="credentials">
+<!-- HIGHLIGHTS — a taste of the other pages -->
+<section class="section home-sec" id="highlights">
   <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow">Credentials <em>/ 2 earned · 2 in progress</em></span>
-        <h2 class="sec-title split" data-split>Certified, and still climbing</h2>
-      </div>
-      <p class="sec-lead reveal">Click any certificate to view it. The next two are already underway.</p>
+    <div class="home-head">
+      <span class="eyebrow">Highlights <em>/ the short version</em></span>
     </div>
-
-    <div class="cert-grid">
-      <article class="cert reveal">
-        <button class="cert-thumb" data-cert="crta" data-caption="CRTA — Certified Red Team Analyst · CyberWarFare Labs · 22 Aug 2026" aria-label="View CRTA certificate">
-          <img src="{{ site.baseurl }}/assets/certs/crta-thumb.webp" alt="CRTA certificate" loading="lazy" width="640" height="457"/>
-          <span class="zoom"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d0c0f" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-        </button>
-        <div class="cert-body">
-          <h3>CRTA — Certified Red Team Analyst</h3>
-          <p>CyberWarFare Labs. Adversary emulation, Active Directory attacks and red team operations.</p>
-        </div>
-        <div class="cert-foot"><span class="pill accent">Certified</span><span class="when">Aug 2026</span></div>
-      </article>
-
-      <article class="cert reveal">
-        <button class="cert-thumb" data-cert="thm-jr-pentester" data-caption="Jr Penetration Tester Learning Path — TryHackMe · 25 Aug 2026 · 95h 25m" aria-label="View TryHackMe Jr Penetration Tester certificate">
-          <img src="{{ site.baseurl }}/assets/certs/thm-jr-pentester-thumb.webp" alt="TryHackMe Jr Penetration Tester certificate" loading="lazy" width="640" height="453"/>
-          <span class="zoom"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d0c0f" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-        </button>
-        <div class="cert-body">
-          <h3>Jr Penetration Tester</h3>
-          <p>TryHackMe learning path — 95 hours of web, network and privilege escalation work.</p>
-        </div>
-        <div class="cert-foot"><span class="pill accent">Completed</span><span class="when">Aug 2026</span></div>
-      </article>
-
-      <article class="cert reveal">
-        <div class="cert-thumb pending">
-          <span class="term-line">$ studying --path crtp</span>
-          <span class="code">CRTP</span>
-        </div>
-        <div class="cert-body">
-          <h3>CRTP — Certified Red Team Professional</h3>
-          <p>Altered Security. Enterprise Active Directory attacks, trust abuse and persistence.</p>
-        </div>
-        <div class="cert-foot"><span class="pill live"><i class="dot"></i>In progress</span></div>
-      </article>
-
-      <article class="cert reveal">
-        <div class="cert-thumb pending">
-          <span class="term-line">$ studying --path crto</span>
-          <span class="code">CRTO</span>
-        </div>
-        <div class="cert-body">
-          <h3>CRTO — Certified Red Team Operator</h3>
-          <p>Zero-Point Security. Command &amp; control, OPSEC and full red team engagements.</p>
-        </div>
-        <div class="cert-foot"><span class="pill live"><i class="dot"></i>In progress</span></div>
-      </article>
-    </div>
-
-    <div class="toolkit">
-      <div class="tk-row reveal"><h4>Offensive security</h4><div class="tk-chips"><span class="chip">Red teaming</span><span class="chip">Penetration testing</span><span class="chip">Vulnerability assessment</span><span class="chip">Active Directory</span><span class="chip">MITRE ATT&amp;CK</span><span class="chip">OWASP Top 10</span><span class="chip">Burp Suite</span><span class="chip">Nmap</span><span class="chip">Metasploit</span><span class="chip">C2 frameworks</span><span class="chip">Gobuster</span><span class="chip">Nikto</span><span class="chip">LinPEAS / WinPEAS</span><span class="chip">Wireshark</span></div></div>
-      <div class="tk-row reveal"><h4>Languages</h4><div class="tk-chips"><span class="chip">Python</span><span class="chip">Rust</span><span class="chip">PHP</span><span class="chip">C</span><span class="chip">JavaScript</span></div></div>
-      <div class="tk-row reveal"><h4>Data &amp; AI</h4><div class="tk-chips"><span class="chip">Machine learning</span><span class="chip">TensorFlow</span><span class="chip">PyTorch</span><span class="chip">scikit-learn</span><span class="chip">Prompt engineering</span></div></div>
-      <div class="tk-row reveal"><h4>People skills</h4><div class="tk-chips"><span class="chip">Technical report writing</span><span class="chip">Client presentations</span><span class="chip">Team collaboration</span><span class="chip">User research</span><span class="chip">Public relations</span></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS (JoJo Stand-style ratings) -->
-<section class="section-dark stands" id="skills">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow">Skills <em>/ rated A–E</em></span>
-        <h2 class="sec-title split" data-split>Core skills</h2>
-      </div>
-      <p class="sec-lead reveal">The four areas I work in, each rated A to E across six stats — the way JoJo's Bizarre Adventure rates its Stands. Pick one to see the details.</p>
-    </div>
-
-    <div class="stand-wrap reveal">
-      <div class="stand-tabs" role="tablist" aria-label="Skill areas" id="stand-tabs"></div>
-      <div class="stand-card" role="tabpanel" id="stand-panel">
-        <svg class="radar" id="radar" viewBox="-70 -40 500 440" role="img" aria-label="Skill rating chart"></svg>
-        <div class="stand-info" id="stand-info"></div>
-        <span class="stand-wm" aria-hidden="true">SKILLS</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section class="section" id="projects">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow">Projects <em>/ 04</em></span>
-        <h2 class="sec-title split" data-split>Selected work</h2>
-      </div>
-      <p class="sec-lead reveal">Labs I attacked, platforms I built. Hover a card — the spotlight follows you here too.</p>
-    </div>
-
-    <div class="proj-grid">
-      <a class="proj reveal" href="https://tryhackme.com/p/kammarajoelraj" target="_blank" rel="noopener">
-        <div class="proj-top"><span class="proj-num">01 — Offensive security</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-        <div>
-          <h3>TryHackMe offensive portfolio</h3>
-          <p>Top 3% globally across 100+ rooms. Compromised multi-tiered Active Directory labs via Kerberoasting, AS-REP Roasting and ACL abuse to reach Domain Admin, and exploited the OWASP Top 10 in deliberately vulnerable apps through manual testing and Burp Suite.</p>
-          <div class="xp-tags"><span class="pill">Kerberoasting</span><span class="pill">AS-REP Roasting</span><span class="pill">ACL abuse</span><span class="pill">Burp Suite</span></div>
-        </div>
-        <span class="sfx sfx-type" aria-hidden="true">DODODO!!</span>
-        <span class="big" aria-hidden="true">3%</span>
+    <div class="hl-grid">
+      <a class="hl-card reveal" id="credentials" href="{{ '/credentials/' | relative_url }}">
+        <span class="hl-k">Credential</span>
+        <div><h3>CRTA — Certified Red Team Analyst</h3><p>CyberWarFare Labs · Aug 2026</p></div>
+        <span class="hl-go">All credentials <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
       </a>
-
-      <article class="proj light reveal">
-        <div class="proj-top"><span class="proj-num">02 — Security lab</span></div>
-        <div>
-          <h3>Active Directory attack lab</h3>
-          <p>A virtualized enterprise network — domain controller and multiple clients — attacked end to end, from initial foothold to Domain Admin through SMB weaknesses and local privilege escalation. Every step written up as a formal pentest report.</p>
-          <div class="xp-tags"><span class="pill">Active Directory</span><span class="pill">SMB</span><span class="pill">Privesc</span><span class="pill">Reporting</span></div>
-        </div>
-        <span class="sfx sfx-type" aria-hidden="true">MENACING</span>
-        <span class="big" aria-hidden="true">DA</span>
-      </article>
-
-      <article class="proj light reveal">
-        <div class="proj-top"><span class="proj-num">03 — Full-stack &amp; AI</span></div>
-        <div>
-          <h3>AI-powered university store</h3>
-          <p>A complete e-commerce platform for Andhra University, with PHP handling the backend logic and database management, and AI/ML driving personalized shopping.</p>
-          <div class="xp-tags"><span class="pill">PHP</span><span class="pill">AI/ML</span><span class="pill">E-commerce</span></div>
-        </div>
-        <span class="sfx sfx-type" aria-hidden="true">BAAN!!</span>
-        <span class="big" aria-hidden="true">AU</span>
-      </article>
-
-      <a class="proj reveal" href="https://github.com/kammara-joel-raj" target="_blank" rel="noopener">
-        <div class="proj-top"><span class="proj-num">04 — Systems</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-        <div>
-          <h3>Blockchain &amp; Bitcoin viewer in Rust</h3>
-          <p>A blockchain built from scratch — SHA-256 hashing and immutable block linking — plus a command-line tool that fetches, parses and visualizes real-time Bitcoin transaction data.</p>
-          <div class="xp-tags"><span class="pill">Rust</span><span class="pill">SHA-256</span><span class="pill">CLI</span></div>
-        </div>
-        <span class="sfx sfx-type" aria-hidden="true">DON!!</span>
-        <span class="big" aria-hidden="true">rs</span>
+      <a class="hl-card light reveal" id="projects" href="{{ '/projects/' | relative_url }}">
+        <span class="hl-k">Project · Offensive security</span>
+        <div><h3>TryHackMe offensive portfolio</h3><p>Top 3% globally across 100+ rooms.</p></div>
+        <span class="hl-go">All projects <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </a>
+      <a class="hl-card light reveal" href="{{ '/projects/' | relative_url }}">
+        <span class="hl-k">Project · Security lab</span>
+        <div><h3>Active Directory attack lab</h3><p>Attacked end to end, from initial foothold to Domain Admin. Every step written up as a formal pentest report.</p></div>
+        <span class="hl-go">All projects <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </a>
+      <a class="hl-card reveal" id="achievements" href="{{ '/wins/' | relative_url }}">
+        <span class="hl-k">Win</span>
+        <div><span class="hl-place">2<sup>nd</sup></span><h3>AI &amp; Cybersecurity GCC Forum 2026</h3><p>Advanced category, CyberLab CTF challenges — American International University, Kuwait.</p></div>
+        <span class="hl-go">All wins <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
       </a>
     </div>
-  </div>
-</section>
-
-<!-- ACHIEVEMENTS -->
-<section class="section-dark" id="achievements">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow">Wins <em>/ CTFs &amp; hackathons</em></span>
-        <h2 class="sec-title split" data-split>On the scoreboard</h2>
-      </div>
-      <p class="sec-lead reveal">Competitions where I had to perform live, against the clock.</p>
-    </div>
-
-    <div class="feature">
-      <figure class="feature-photo reveal">
-        <img src="{{ site.baseurl }}/assets/gcc-forum-award.webp" alt="Joel Raj on stage receiving second place in the advanced category at the AI and Cybersecurity GCC Forum 2026, American International University, Kuwait" loading="lazy" width="1600" height="1067"/>
-        <figcaption><span class="pill">“Second in Advanced Category is Joel Raj Kammara!”</span></figcaption>
-      </figure>
-      <div class="feature-copy reveal">
-        <div class="place">2<sup>nd</sup></div>
-        <div>
-          <h3>AI &amp; Cybersecurity GCC Forum 2026</h3>
-          <p>Advanced category, CyberLab CTF challenges — American International University, Kuwait.</p>
-        </div>
-        <button class="text-btn" data-cert="gcc-forum" data-caption="AI & Cybersecurity GCC Forum 2026 — American International University, Kuwait" style="color:#e6e7e3;align-self:flex-start">View certificate</button>
-      </div>
-    </div>
-
-    <div class="ach-list">
-      <div class="ach reveal">
-        <span class="rank">Top 50</span>
-        <h4>Kuwait Cyber League 2026</h4>
-        <p>3rd edition hackathon by Dawrat · Grand Hyatt Arena, Kuwait</p>
-        <span class="yr">Oct 2026 <button class="view" data-cert="kuwait-cyber-league" data-caption="Kuwait Cyber League Hackathon, 3rd Edition — 16 Oct 2026" aria-label="View Kuwait Cyber League certificate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></span>
-      </div>
-      <div class="ach reveal">
-        <span class="rank">Participant</span>
-        <h4>Trivarna CTF</h4>
-        <p>24-hour capture the flag competition organized by ASTITWAM</p>
-        <span class="yr">2026 <button class="view" data-cert="trivarna-ctf" data-caption="Trivarna CTF — 24-hour Capture The Flag by ASTITWAM" aria-label="View Trivarna CTF certificate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></span>
-      </div>
-      <div class="ach reveal">
-        <span class="rank">Top 3 finalist</span>
-        <h4>SIH Internal Hackathon</h4>
-        <p>Museum Management System</p>
-        <span class="yr">2025</span>
-      </div>
-      <div class="ach reveal">
-        <span class="rank">Top 3 finalist</span>
-        <h4>Build Bharat Through AI</h4>
-        <p>Image processing solution</p>
-        <span class="yr">2025</span>
-      </div>
-      <div class="ach reveal">
-        <span class="rank">Top 3 finalist</span>
-        <h4>HACKAP'ART</h4>
-        <p>AI chatbot</p>
-        <span class="yr">2025</span>
-      </div>
-    </div>
-
-    <div class="beyond">
-      <div class="beyond-head">
-        <div>
-          <span class="eyebrow">Beyond the keyboard <em>/ allies</em></span>
-          <h3 class="split" data-split>No hacker is only a hacker.</h3>
-        </div>
-        <p class="reveal">Between engagements there's a life, and it's loud.</p>
-      </div>
-      <div class="allies">
-        <article class="ally reveal">
-          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-          <span class="role">PR Head · CodeIAM Club</span>
-          <h4>The loudest ally</h4>
-          <p>I run public relations and outreach for the largest technical club at Andhra University: community engagement, event marketing, and making sure the room is never, ever empty. Social engineering, but the friendly kind.</p>
-          <span class="stamp">Ally status — verified by the Speedwagon Foundation</span>
-        </article>
-        <article class="ally reveal">
-          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
-          <span class="role">Co-founder &amp; producer · Cross Roads Podcast</span>
-          <h4>Tech, trends and student life</h4>
-          <p>I co-founded and produce a podcast on technology trends and international student life, handling the whole pipeline: recording, editing and distribution. Yes, the intro music slaps.</p>
-          <span class="stamp">Ally status — verified by the Speedwagon Foundation</span>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LAB -->
-<section class="section" id="lab">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow">Playground <em>/ mini CTF</em></span>
-        <h2 class="sec-title split" data-split>Hack this site</h2>
-      </div>
-      <p class="sec-lead reveal">Three flags are hidden on this page. Find them with the terminal, your browser and a little curiosity — then submit them below.</p>
-    </div>
-
-    <div class="lab-grid">
-      <aside class="lab-side reveal">
-        <div>
-          <h3>Flags captured: <span id="flag-count">0</span>/3</h3>
-          <p style="margin-top:10px">Stuck? Type <b>hint</b>. Everything here is harmless — it's a recruiting page, not a target.</p>
-        </div>
-        <ul class="flags" id="flag-list">
-          <li data-flag="0"><span class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Recon<small>Where does every page begin?</small></span></li>
-          <li data-flag="1"><span class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Tooling<small>Developers talk to themselves</small></span></li>
-          <li data-flag="2"><span class="fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Hidden files<small>Not everything shows up in ls</small></span></li>
-        </ul>
-        <div>
-          <p style="margin-bottom:12px;font-size:13px;color:#5f5f5f">Try a command</p>
-          <div class="lab-quick">
-            <button data-cmd="help">help</button>
-            <button data-cmd="whoami">whoami</button>
-            <button data-cmd="nmap joel">nmap joel</button>
-            <button data-cmd="ls -a">ls -a</button>
-            <button data-cmd="hint">hint</button>
-          </div>
-        </div>
-      </aside>
-
-      <div class="term reveal" id="term">
-        <div class="term-bar"><i></i><i></i><i></i><span>joel@redteam: ~</span></div>
-        <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
-        <form class="term-in" id="term-form" autocomplete="off">
-          <label for="term-input">guest@joel:~$</label>
-          <input id="term-input" type="text" spellcheck="false" autocapitalize="off" placeholder="type 'help' and press enter"/>
-        </form>
-      </div>
-    </div>
+    <p class="hl-lab reveal" id="lab"><span>Three flags are hidden around this site.</span><a class="text-btn" href="{{ '/lab/' | relative_url }}">Hack this site</a></p>
   </div>
 </section>
 
