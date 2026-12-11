@@ -201,12 +201,7 @@
     ];
     var logHtml = RECON_LOG.join('\n');
     document.getElementById('v-log').innerHTML = logHtml + '\n' + logHtml;
-    var STAR = '<svg class="star" viewBox="0 0 24 24"><path d="M12 0c.8 6.4 4.8 10.6 12 12-7.2 1.4-11.2 5.6-12 12-.8-6.4-4.8-10.6-12-12C7.2 10.6 11.2 6.4 12 0z"/></svg>';
-    var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
-    var stripItems = ['<span class="nm">joel raj</span>', '<span class="loc">' + PIN + 'india / kuwait</span>', '<span>red team</span>', '<span class="nm">crta certified</span>', '<span>top 3% on tryhackme</span>', '<span class="nm">global rank #69,670</span>', '<span class="loc">' + PIN + 'open to roles</span>'];
-    var setEl = document.getElementById('strip-set');
-    setEl.innerHTML = stripItems.map(function(t) { return t + STAR; }).join('');
-    setEl.parentNode.appendChild(setEl.cloneNode(true)).removeAttribute('id');
+    // (the name / location strip is plain HTML in index.html, so it scrolls even without JavaScript)
 
     // attack-path line lengths for the draw-on animation
     document.querySelectorAll('.v-graph .p').forEach(function(l) {
@@ -654,6 +649,10 @@
     lb.addEventListener('click', function(e) { if (e.target === lb) closeLb(); });
     document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && lb.hasAttribute('open')) closeLb(); });
   }
+
+  /* ---------- 404: show the address that wasn't found ---------- */
+  var nfLine = byId('nf-line');
+  if (nfLine) nfLine.textContent = '$ curl -I ' + decodeURI(location.pathname) + ' → 404 Not Found';
 
   /* ---------- Copy email ---------- */
   var copyBtn = document.getElementById('copy-email');

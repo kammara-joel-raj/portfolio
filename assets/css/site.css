@@ -1119,6 +1119,20 @@ html.leaving body { visibility: hidden; } /* an old /#section link is on its way
 /* experience: every role readable without JavaScript */
 html:not(.js) .xp-body { grid-template-rows: 1fr; }
 
+/* ===== WITHOUT JAVASCRIPT — scene 00 of the reel stands still, and controls that need the script step aside ===== */
+html:not(.js) .hero { cursor: auto; }
+html:not(.js) .scene-who { visibility: visible; }
+html:not(.js) .scene-who .scene-n, html:not(.js) .scene-who .scene-cap, html:not(.js) .scene-who .scene-vis { opacity: 1; transform: none; }
+html:not(.js) .scene-who .scene-word .ln > span { transform: none; }
+html:not(.js) .reel-ctl, html:not(.js) .prophecy, html:not(.js) #copy-email,
+html:not(.js) .stand-wrap, html:not(.js) .term, html:not(.js) .lab-try { display: none; }
+
+/* ===== 404 ===== */
+.notfound { min-height: calc(100vh - 16px); display: flex; flex-direction: column; justify-content: center; }
+.notfound .wrap { width: 100%; }
+.nf-line { font-family: var(--mono); font-size: 14px; color: #f6b780; margin-bottom: 24px; word-break: break-all; }
+.notfound p.nf-copy { font-size: 20px; line-height: 150%; color: rgba(230,231,227,0.72); max-width: 560px; margin: 32px 0 40px; }
+
 /* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
   html, body { scroll-behavior: auto; }

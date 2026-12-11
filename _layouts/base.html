@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>{{ page.title | escape }}</title>
 <meta name="description" content="{{ page.description | escape }}"/>
+{%- if page.robots %}
+<meta name="robots" content="{{ page.robots }}"/>
+{%- endif %}
 <meta name="theme-color" content="#e6e7e3"/>
 <meta property="og:title" content="{{ page.og_title | default: page.title | escape }}"/>
 <meta property="og:description" content="{{ page.og_description | default: page.description | escape }}"/>
