@@ -1,0 +1,30 @@
+<!-- LOGO -->
+<div class="logo-wrapper">
+  <div class="inner">
+    <a href="{{ '/' | relative_url }}" aria-label="Kammara Joel Raj — home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" stroke="#FFFFFF" stroke-width="2.4"/>
+        <circle cx="16" cy="16" r="6.5" stroke="#FFFFFF" stroke-width="2.4"/>
+        <circle cx="16" cy="16" r="2" fill="#FFFFFF"/>
+        <path d="M16 0v6M16 26v6M0 16h6M26 16h6" stroke="#FFFFFF" stroke-width="2.4"/>
+      </svg>
+      <span class="logo-name">Joel Raj</span>
+    </a>
+  </div>
+</div>
+
+<!-- BURGER (a plain link opens the menu when JavaScript is off) -->
+<div class="burger-wrapper">
+  <div class="inner">
+    <button class="burger-btn burger-js" id="burger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel">
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    <a class="burger-btn burger-nojs" href="#menu-panel" aria-label="Open menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </a>
+  </div>
+</div>
+
+{% include menu.html %}

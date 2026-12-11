@@ -1,0 +1,13 @@
+# Links between hosts on the attack-map menu (page ids from pages.yml).
+# A link lights up once you've visited the pages at both ends.
+- [lab, home]
+- [lab, projects]
+- [home, about]
+- [home, experience]
+- [about, experience]
+- [about, projects]
+- [about, credentials]
+- [experience, contact]
+- [credentials, contact]
+- [projects, wins]
+- [wins, credentials]

@@ -1,0 +1,55 @@
+# Every page, in reading order. This one list drives the attack-map menu,
+# the plain page list in the footer and the "To Be Continued" next-page arrows.
+#   host: the machine the page plays on the attack map
+#   x, y: where its node sits on the map (a 600 x 400 grid)
+- id: home
+  label: Home
+  url: /
+  host: WEB01
+  x: 160
+  y: 70
+- id: about
+  label: About
+  url: /about/
+  host: WS-014
+  x: 300
+  y: 180
+- id: experience
+  label: Experience
+  url: /experience/
+  host: SQL01
+  x: 440
+  y: 70
+- id: credentials
+  label: Credentials
+  url: /credentials/
+  host: FILE01
+  x: 440
+  y: 290
+- id: projects
+  label: Projects
+  url: /projects/
+  host: FW-EDGE
+  x: 160
+  y: 290
+- id: wins
+  label: Wins
+  url: /wins/
+  host: CTF01
+  x: 300
+  y: 330
+- id: lab
+  label: Lab
+  url: /lab/
+  host: KALI
+  kind: attacker
+  x: 45
+  y: 180
+- id: contact
+  label: Contact
+  url: /#contact
+  host: DC01
+  kind: dc
+  x: 555
+  y: 190
+

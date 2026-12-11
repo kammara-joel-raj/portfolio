@@ -4,6 +4,8 @@
   var BASE = document.body.getAttribute('data-base') || '/';   // "/portfolio/" on GitHub Pages
   var PAGE = document.body.getAttribute('data-page') || '';
   function byId(id) { return document.getElementById(id); }
+  var root = document.documentElement;
+  function plainClick(e) { return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey; }
 
   /* ---------- Word reveal (sections, on scroll) ---------- */
   document.querySelectorAll('[data-split]').forEach(function(el) {
@@ -72,7 +74,7 @@
   }
   if (burgerBtn && menuPanel) {
     burgerBtn.addEventListener('click', function() { setMenu(!menuOpen); });
-    menuPanel.querySelectorAll('nav a, [data-close-menu]').forEach(function(a) {
+    menuPanel.querySelectorAll('[data-close-menu]').forEach(function(a) {
       a.addEventListener('click', function() { setMenu(false); });
     });
     document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && menuOpen) { setMenu(false); burgerBtn.focus(); } });
@@ -80,6 +82,76 @@
       if (menuOpen && !menuPanel.contains(e.target) && !burgerBtn.contains(e.target)) setMenu(false);
     });
   }
+
+  /* ---------- Going to another page ---------- */
+  function go(href) {
+    var url = new URL(href, location.href);
+    if (url.pathname === location.pathname) { // same page (e.g. /#contact from the home page): just scroll there
+      setMenu(false); root.classList.remove('freeze');
+      var t = url.hash && document.getElementById(url.hash.slice(1));
+      if (t) { t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); history.replaceState(null, '', url.hash); }
+      else window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      return;
+    }
+    location.href = url.href;
+  }
+
+  /* ---------- Attack-map menu: pivot to a page, mark visited pages OWNED ---------- */
+  var mm = byId('mm'), pivotSvg = byId('mm-pivot'), owned = [];
+  try { owned = JSON.parse(localStorage.getItem('jr-owned') || '[]'); } catch (e) {}
+  if (!Array.isArray(owned)) owned = [];
+  function renderOwned() {
+    if (!mm) return;
+    var nodes = mm.querySelectorAll('.mm-node'), n = 0;
+    nodes.forEach(function(a) {
+      var on = owned.indexOf(a.getAttribute('data-page')) > -1;
+      a.classList.toggle('owned', on); if (on) n++;
+    });
+    mm.querySelectorAll('.mm-edges line').forEach(function(l) {
+      l.classList.toggle('pwn', owned.indexOf(l.getAttribute('data-a')) > -1 && owned.indexOf(l.getAttribute('data-b')) > -1);
+    });
+    var c = byId('mm-count');
+    if (c) c.textContent = n === nodes.length ? '· domain owned' : '· ' + n + ' / ' + nodes.length + ' owned';
+  }
+  function own(id) {
+    if (!id || owned.indexOf(id) > -1) return;
+    owned.push(id);
+    try { localStorage.setItem('jr-owned', JSON.stringify(owned)); } catch (e) {}
+    renderOwned();
+  }
+  if (mm && mm.querySelector('.mm-node[data-page="' + PAGE + '"]')) own(PAGE);
+  renderOwned();
+  var contactSec = byId('contact'); // the contact section on the home page counts once you've seen it
+  if (contactSec && 'IntersectionObserver' in window) {
+    var contactIO = new IntersectionObserver(function(en) { if (en[0].isIntersecting) { own('contact'); contactIO.disconnect(); } }, { threshold: 0.2 });
+    contactIO.observe(contactSec);
+  }
+  function pivot(target, done) { // a short line from the host you're on to the one you picked
+    var from = mm.querySelector('.mm-node[aria-current] .mm-dot') || mm.querySelector('.mm-attacker .mm-dot');
+    var to = target.querySelector('.mm-dot');
+    if (reduceMotion || !pivotSvg || !from || !to || from === to) return done();
+    var box = mm.getBoundingClientRect(), a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    var x1 = a.left + a.width / 2 - box.left, y1 = a.top + a.height / 2 - box.top;
+    var x2 = b.left + b.width / 2 - box.left, y2 = b.top + b.height / 2 - box.top;
+    pivotSvg.innerHTML = '<line class="pv" x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) +
+      '" style="--len:' + Math.hypot(x2 - x1, y2 - y1).toFixed(1) + '"/>';
+    target.classList.add('pivoting');
+    setTimeout(done, 300);
+  }
+  if (mm) mm.addEventListener('click', function(e) {
+    var a = e.target.closest && e.target.closest('.mm-node');
+    if (!a || !plainClick(e)) return;
+    e.preventDefault();
+    pivot(a, function() { go(a.href); });
+  });
+  // coming back with the browser's back button: close the menu and clear the effects
+  window.addEventListener('pageshow', function(e) {
+    if (!e.persisted) return;
+    root.classList.remove('freeze');
+    setMenu(false);
+    if (pivotSvg) pivotSvg.innerHTML = '';
+    document.querySelectorAll('.mm-node.pivoting').forEach(function(a) { a.classList.remove('pivoting'); });
+  });
 
   /* ---------- Hero showreel (home page only) ---------- */
   var hero = document.querySelector('.hero');
@@ -501,15 +573,20 @@
     STANDS[0].stats.split('').forEach(function(g, i) { document.getElementById('rg' + i).textContent = g; });
   })();
 
-  /* ---------- To Be Continued ---------- */
-  var tbcBtn = byId('tbc');
-  if (tbcBtn) tbcBtn.addEventListener('click', function() {
-    var root = document.documentElement;
-    if (reduceMotion) { window.scrollTo(0, 0); return; }
-    root.classList.add('freeze');
-    setTimeout(function() { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 900);
-    setTimeout(function() { root.classList.remove('freeze'); }, 1700);
+  /* ---------- To Be Continued: the next-page arrow freezes the frame, then turns the page ---------- */
+  document.querySelectorAll('[data-tbc]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      if (!plainClick(e)) return;
+      e.preventDefault();
+      if (reduceMotion) return go(a.href);
+      root.classList.add('freeze');
+      setTimeout(function() { go(a.href); }, 360);
+    });
   });
+  var tbcIO = new IntersectionObserver(function(en) {
+    en.forEach(function(x) { if (x.isIntersecting) { x.target.classList.add('in'); tbcIO.unobserve(x.target); } });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.tbc-next').forEach(function(a) { tbcIO.observe(a); });
 
   /* ---------- Experience accordion ---------- */
   document.querySelectorAll('.xp-head').forEach(function(btn) {

@@ -29,8 +29,28 @@
 </head>
 <body data-page="{{ page.id }}" data-base="{{ '/' | relative_url }}">
 {% include recon.html %}
+{%- if page.id == 'home' %}
 {% include splash.html %}
+{%- endif %}
+{% include header.html %}
+
+<main id="top" class="page-main page-{{ page.id }}">
+{%- unless page.id == 'home' %}
+{% include contact-bar.html light=page.light %}
+{%- endunless %}
 {{ content }}
+</main>
+{%- unless page.id == 'home' %}
+
+<div class="section-dark page-end">
+  <div class="wrap">
+    {% include next.html %}
+    {% include foot.html %}
+  </div>
+</div>
+{%- endunless %}
+<div class="after-foot"></div>
+
 {% include widgets.html %}
 
 <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
