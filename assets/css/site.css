@@ -910,6 +910,8 @@ section[id] { scroll-margin-top: 0; }
 .tbc:hover .tbc-arrow { fill: #f6b780; }
 @media (max-width: 520px) { .tbc { flex-direction: column; align-items: flex-start; } .tbc svg { height: 42px; } }
 html.freeze { filter: sepia(0.85) contrast(1.05) saturate(0.9); }
+a.text-btn, a.view { text-decoration-thickness: from-font; }
+a.view, a.cert-thumb { text-decoration: none; }
 
 /* Crazy Diamond can fix a broken terminal */
 .term.broken .term-out { filter: blur(0.6px); transform: skewX(-3deg); color: #cc4a40; }
@@ -1047,6 +1049,9 @@ a.tbc { text-decoration: none; }
 .section .edu-card .k, .section .edu-card p { color: #5f5f5f; }
 .toolkit-sec .toolkit { margin-top: 8px; }
 .beyond-sec .beyond { margin-top: 0; }
+
+/* experience: every role readable without JavaScript */
+html:not(.js) .xp-body { grid-template-rows: 1fr; }
 
 /* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {

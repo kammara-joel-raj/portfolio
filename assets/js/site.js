@@ -598,6 +598,16 @@
     });
   });
 
+  // a link like /experience/#vatins opens that role
+  function openRoleFromHash() {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (!t || !t.classList.contains('xp') || t.classList.contains('open')) return;
+    t.classList.add('open');
+    var h = t.querySelector('.xp-head'); if (h) h.setAttribute('aria-expanded', 'true');
+  }
+  openRoleFromHash();
+  window.addEventListener('hashchange', openRoleFromHash);
+
   /* ---------- Project card spotlight ---------- */
   document.querySelectorAll('.proj').forEach(function(card) {
     card.addEventListener('pointermove', function(e) {
@@ -619,7 +629,11 @@
     if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
   }
   document.querySelectorAll('[data-cert]').forEach(function(b) {
-    b.addEventListener('click', function() { openCert(b.getAttribute('data-cert'), b.getAttribute('data-caption')); });
+    b.addEventListener('click', function(e) { // these are links to the image: ctrl/cmd-click still opens it in a new tab
+      if (!lb || (b.tagName === 'A' && !plainClick(e))) return;
+      e.preventDefault();
+      openCert(b.getAttribute('data-cert'), b.getAttribute('data-caption'));
+    });
   });
   function closeLb() { if (typeof lb.close === 'function') lb.close(); else lb.removeAttribute('open'); }
   if (lb) {
