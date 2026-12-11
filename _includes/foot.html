@@ -1,0 +1,10 @@
+<footer class="foot">
+  <nav class="foot-nav" aria-label="All pages">
+    {%- for p in site.data.pages %}
+    <a href="{{ p.url | relative_url }}"{% if p.id == page.id %} aria-current="page"{% endif %}>{{ p.label }}</a>
+    {%- endfor %}
+  </nav>
+  <span>© 2026 Kammara Joel Raj</span>
+  <span>India / Kuwait — and, spiritually, Morioh-cho · Built by hand, no trackers</span>
+  <a href="#top">Back to top ↑</a>
+</footer>

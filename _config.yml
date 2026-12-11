@@ -1,0 +1,11 @@
+# Built by GitHub Pages' own Jekyll. Every page shares _layouts/base.html.
+title: Kammara Joel Raj
+url: https://kammara-joel-raj.github.io
+baseurl: /portfolio
+permalink: pretty
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - reference
+  - vendor
