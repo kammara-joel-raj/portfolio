@@ -83,8 +83,8 @@
     });
   }
 
-  /* ---------- Going to another page ---------- */
-  function go(href) {
+  /* ---------- Going to another page: time stops for a split second (freeze + invert), then the page turns ---------- */
+  function go(href, plain) {
     var url = new URL(href, location.href);
     if (url.pathname === location.pathname) { // same page (e.g. /#contact from the home page): just scroll there
       setMenu(false); root.classList.remove('freeze');
@@ -93,8 +93,21 @@
       else window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
       return;
     }
-    location.href = url.href;
+    if (reduceMotion || plain) { location.href = url.href; return; }
+    root.classList.add('tstop');
+    setTimeout(function() { location.href = url.href; }, 220);
   }
+  // every link to another page of the site turns the page this way (new tabs, downloads and files open as usual)
+  document.addEventListener('click', function(e) {
+    if (e.defaultPrevented || !plainClick(e)) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    var url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || url.pathname === location.pathname || url.pathname.indexOf(BASE) !== 0) return;
+    if (!/(\/|\.html)$/.test(url.pathname)) return;
+    e.preventDefault();
+    go(url.href);
+  });
 
   /* ---------- Attack-map menu: pivot to a page, mark visited pages OWNED ---------- */
   var mm = byId('mm'), pivotSvg = byId('mm-pivot'), owned = [];
@@ -147,7 +160,7 @@
   // coming back with the browser's back button: close the menu and clear the effects
   window.addEventListener('pageshow', function(e) {
     if (!e.persisted) return;
-    root.classList.remove('freeze');
+    root.classList.remove('freeze', 'tstop');
     setMenu(false);
     if (pivotSvg) pivotSvg.innerHTML = '';
     document.querySelectorAll('.mm-node.pivoting').forEach(function(a) { a.classList.remove('pivoting'); });
@@ -580,7 +593,7 @@
       e.preventDefault();
       if (reduceMotion) return go(a.href);
       root.classList.add('freeze');
-      setTimeout(function() { go(a.href); }, 360);
+      setTimeout(function() { go(a.href, true); }, 360);
     });
   });
   var tbcIO = new IntersectionObserver(function(en) {
@@ -817,6 +830,9 @@
     var got = [false, false, false];
     try { var saved = JSON.parse(localStorage.getItem('jr-flags') || '[]'); if (saved.length === 3) got = saved; } catch (e) {}
     var hintIdx = 0, broken = false;
+    var PAGES = {}; // page id -> URL, from the menu (one list for the whole site: _data/pages.yml)
+    document.querySelectorAll('.mm-node').forEach(function(a) { PAGES[a.getAttribute('data-page')] = a.href; });
+    var DIRS = Object.keys(PAGES).filter(function(p) { return p !== 'home'; });
     var history = [], hIdx = 0;
 
     var FILES = {
@@ -855,7 +871,8 @@
       help: function() {
         print('<span class="w">available commands</span>\n' +
           '  <span class="c">whoami</span>          who runs this box\n' +
-          '  <span class="c">ls</span> [-a]         list files\n' +
+          '  <span class="c">ls</span> [-a]         list pages and files\n' +
+          '  <span class="c">cd</span> &lt;page&gt;       open a page  (<span class="c">cd ~</span> for home)\n' +
           '  <span class="c">cat</span> &lt;file&gt;      read a file\n' +
           '  <span class="c">nmap</span> joel       scan me\n' +
           '  <span class="c">base64 -d</span> &lt;file&gt; decode a file\n' +
@@ -870,7 +887,8 @@
       ls: function(args) {
         var all = args.indexOf('-a') > -1 || args.indexOf('-la') > -1 || args.indexOf('-al') > -1;
         var names = Object.keys(FILES).filter(function(f) { return all || f.charAt(0) !== '.'; });
-        print((all ? '<span class="m">.  ..</span>  ' : '') + names.map(function(f) { return f.charAt(0) === '.' ? '<span class="c">' + f + '</span>' : f; }).join('  '));
+        print((all ? '<span class="m">.  ..</span>  ' : '') + DIRS.map(function(d) { return '<span class="w">' + d + '/</span>'; }).join('  ') + '\n' +
+          names.map(function(f) { return f.charAt(0) === '.' ? '<span class="c">' + f + '</span>' : f; }).join('  '));
       },
       cat: function(args) {
         var f = args[0];
@@ -957,8 +975,18 @@
       date: function() { print(new Date().toString()); },
       echo: function(args) { print(esc(args.join(' '))); },
       pwd: function() { print('/home/guest'); },
-      cd: function() { print('you can check out any time you like, but you can never leave.', 'm'); },
-      exit: function() { print('logout — just kidding. type contact to get in touch.', 'm'); },
+      cd: function(args) {
+        if (!args.length) return print('usage: cd &lt;page&gt;  — try <span class="c">ls</span>, or <span class="c">cd ~</span> for the home page', 'm');
+        var raw = args[0], t = raw.toLowerCase().replace(/^(\.\/|~\/)/, '').replace(/\/+$/, '');
+        if (t === '' || t === '~' || t === '..' || t === 'home') t = 'home';
+        if (t === '.' || t === 'lab') return print('you\'re already in the lab. you can check out any time you like, but you can never leave.', 'm');
+        if (raw in FILES) return print('cd: ' + esc(raw) + ': Not a directory', 'err');
+        if (!PAGES[t]) return print('cd: ' + esc(raw) + ': No such file or directory  <span class="m">(try ls)</span>', 'err');
+        print('<span class="m">opening</span> ' + (t === 'home' ? '~' : t + '/') + ' <span class="m">…</span>');
+        input.blur();
+        setTimeout(function() { go(PAGES[t]); }, reduceMotion ? 0 : 300);
+      },
+      exit: function() { print('logout — just kidding. <span class="c">cd contact</span> to get in touch.', 'm'); },
       history: function() { print(history.map(function(h, i) { return '  ' + (i + 1) + '  ' + esc(h); }).join('\n') || ' '); }
     };
     CMDS.dir = CMDS.ls;
@@ -989,7 +1017,7 @@
         e.preventDefault();
         var parts = input.value.split(' ');
         var last = parts[parts.length - 1];
-        var pool = parts.length === 1 ? Object.keys(CMDS) : Object.keys(FILES);
+        var pool = parts.length === 1 ? Object.keys(CMDS) : parts[0] === 'cd' ? DIRS.concat(['~']) : Object.keys(FILES);
         var m = pool.filter(function(p) { return p.indexOf(last) === 0; });
         if (m.length === 1) { parts[parts.length - 1] = m[0]; input.value = parts.join(' ') + (parts.length === 1 ? ' ' : ''); }
         else if (m.length > 1) print(m.join('  '), 'm');
