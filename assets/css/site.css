@@ -29,25 +29,28 @@ button { font: inherit; }
 :focus-visible { outline: 2px solid #2475b8; outline-offset: 3px; border-radius: 6px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ===== SPLASH ===== */
+/* ===== SPLASH — first visit to the home page only, gone in under half a second.
+   The head script adds .splash-on; never shown without JavaScript or with reduced motion. ===== */
 .splash {
+  display: none;
   position: fixed; inset: 0;
   width: 100vw; height: 100vh;
   z-index: 9999;
   pointer-events: none;
   overflow: hidden;
-  animation: splashHide 0.3s ease forwards;
-  animation-delay: 1.35s;
+  animation: splashHide 0.06s linear forwards;
+  animation-delay: 0.31s;
 }
+html.splash-on .splash { display: block; }
 .splash-row { display: flex; width: 100%; height: 50%; }
 .splash-box { width: 20%; height: 100%; background: #cc4a40; }
-.splash-row-top .splash-box { animation: splashTop 1s cubic-bezier(0.96,-0.02,0.38,1.01) forwards; }
-.splash-row-bottom .splash-box { animation: splashBottom 1s cubic-bezier(0.96,-0.02,0.38,1.01) forwards; }
+.splash-row-top .splash-box { animation: splashTop 0.26s cubic-bezier(0.96,-0.02,0.38,1.01) forwards; }
+.splash-row-bottom .splash-box { animation: splashBottom 0.26s cubic-bezier(0.96,-0.02,0.38,1.01) forwards; }
 .splash-box:nth-child(1) { animation-delay: 0s; }
-.splash-box:nth-child(2) { animation-delay: 0.05s; }
-.splash-box:nth-child(3) { animation-delay: 0.1s; }
-.splash-box:nth-child(4) { animation-delay: 0.15s; }
-.splash-box:nth-child(5) { animation-delay: 0.2s; }
+.splash-box:nth-child(2) { animation-delay: 0.012s; }
+.splash-box:nth-child(3) { animation-delay: 0.025s; }
+.splash-box:nth-child(4) { animation-delay: 0.037s; }
+.splash-box:nth-child(5) { animation-delay: 0.05s; }
 
 @keyframes splashTop { from { transform: translateY(0%); } to { transform: translateY(-100%); } }
 @keyframes splashBottom { from { transform: translateY(0%); } to { transform: translateY(100%); } }
@@ -1116,8 +1119,7 @@ html:not(.js) .xp-body { grid-template-rows: 1fr; }
 /* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
   html, body { scroll-behavior: auto; }
-  .splash { animation: splashHide 0.01s linear forwards; }
-  .splash-box { animation: none !important; }
+  .splash { display: none !important; }
   .word-reveal, .cta-animate {
     animation: none !important; opacity: 1 !important;
     transform: none !important; filter: none !important; visibility: visible !important;

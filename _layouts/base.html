@@ -31,7 +31,13 @@
   // links from the old one-page site (/#projects …) go to the page that section became
   var R = { about: 'about/', experience: 'experience/', credentials: 'credentials/', skills: 'about/#skills', projects: 'projects/', achievements: 'wins/', lab: 'lab/' };
   var h = location.hash.slice(1);
-  if (R.hasOwnProperty(h)) { d.className += ' leaving'; location.replace('{{ '/' | relative_url }}' + R[h]); }
+  if (R.hasOwnProperty(h)) { d.className += ' leaving'; location.replace('{{ '/' | relative_url }}' + R[h]); return; }
+  // the red splash: first visit only, never with reduced motion or when arriving at a section
+  try {
+    if (!h && !matchMedia('(prefers-reduced-motion: reduce)').matches && !localStorage.getItem('jr-splash')) {
+      localStorage.setItem('jr-splash', '1'); d.className += ' splash-on';
+    }
+  } catch (e) {}
 {%- endif %}
 })(document.documentElement);
 </script>

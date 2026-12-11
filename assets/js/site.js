@@ -230,8 +230,8 @@
       }
       requestAnimationFrame(reelTick);
     }
-    // start after the splash clears
-    setTimeout(function() { goScene(0); setPlaying(!reduceMotion); requestAnimationFrame(reelTick); }, reduceMotion ? 0 : 1300);
+    // start right away, or as the splash boxes slide off on a first visit
+    setTimeout(function() { goScene(0); setPlaying(!reduceMotion); requestAnimationFrame(reelTick); }, root.classList.contains('splash-on') ? 250 : 0);
 
     segs.forEach(function(g) { g.addEventListener('click', function(e) { e.stopPropagation(); goScene(+g.getAttribute('data-i')); }); });
     pp.addEventListener('click', function(e) { e.stopPropagation(); setPlaying(!reelPlaying); });
