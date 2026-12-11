@@ -827,8 +827,8 @@
       '.secret': 'ZmxhZ3tiNHMzNjRfMXNfbjB0XzNuY3J5cHQxMG59'
     };
     var HINTS = [
-      'Flag 1 — recon starts with the page itself. View the source (Ctrl+U / Cmd+Opt+U) and read the comments.',
-      'Flag 2 — developers leave messages in the browser console. Open DevTools (F12) → Console.',
+      'Flag 1 — recon starts with the target. Open the About page, view its source (Ctrl+U / Cmd+Opt+U) and read the comments.',
+      'Flag 2 — developers leave messages in the browser console. Open DevTools (F12) → Console on the Projects page, where the dev work lives.',
       'Flag 3 — hidden files start with a dot. Try `ls -a`, then look closely at what `cat` gives you. Encoding is not encryption.'
     ];
 
@@ -944,7 +944,7 @@
       stand: function() {
         print('<span class="w">Stand user:</span> Kammara Joel Raj\n' + STANDS.map(function(st) {
           return st.role + new Array(Math.max(2, 34 - st.role.length)).join(' ') + st.stats.split('').map(function(g, i) { return AX[i][0].slice(0, 3).toLowerCase() + ':' + g; }).join(' ');
-        }).join('\n') + '\n<span class="m">full ratings in the Core skills section above.</span>');
+        }).join('\n') + '\n<span class="m">full ratings on the About page →</span> <a href="' + BASE + 'about/#skills">about/#skills</a>');
       },
       kira: function() {
         print('<span class="m">"My name is Yoshikage Kira… I just want to live a quiet life."</span>');
@@ -958,7 +958,7 @@
       echo: function(args) { print(esc(args.join(' '))); },
       pwd: function() { print('/home/guest'); },
       cd: function() { print('you can check out any time you like, but you can never leave.', 'm'); },
-      exit: function() { print('logout — just kidding. scroll down to get in touch.', 'm'); },
+      exit: function() { print('logout — just kidding. type contact to get in touch.', 'm'); },
       history: function() { print(history.map(function(h, i) { return '  ' + (i + 1) + '  ' + esc(h); }).join('\n') || ' '); }
     };
     CMDS.dir = CMDS.ls;
@@ -1002,7 +1002,7 @@
 
     function greet() {
       print('<span class="w">joel-os 1.0</span> <span class="m">— a harmless sandbox in Morioh-cho</span>');
-      print('Three flags are hidden on this page. Type <span class="c">help</span> to start, or <span class="c">hint</span> if you want a nudge.\n ');
+      print('Three flags are hidden around this site. Type <span class="c">help</span> to start, or <span class="c">hint</span> if you want a nudge.\n ');
     }
     greet();
     var n0 = renderFlags();
