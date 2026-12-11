@@ -1009,8 +1009,10 @@
     if (n0) print('<span class="m">welcome back — ' + n0 + '/3 flags already captured.</span>');
   })();
 
-  /* flag 2 lives in the console */
-  var f2 = [102,108,97,103,123,100,51,118,116,48,48,108,115,95,52,114,51,95,52,95,119,51,52,112,48,110,125];
-  console.log('%cMenacing… DevTools open? Good instinct.', 'font: 600 16px Inter, sans-serif; color: #f6b780;');
-  console.log('%cHere is flag 2: ' + String.fromCharCode.apply(null, f2) + '\nSubmit it in the terminal at #lab.', 'font: 13px ui-monospace, monospace; color: #858583;');
+  /* flag 2 lives in the console, on the Projects page (where the dev work is) */
+  if (PAGE === 'projects') {
+    var f2 = [102,108,97,103,123,100,51,118,116,48,48,108,115,95,52,114,51,95,52,95,119,51,52,112,48,110,125];
+    console.log('%cMenacing… DevTools open? Good instinct.', 'font: 600 16px Inter, sans-serif; color: #f6b780;');
+    console.log('%cHere is flag 2: ' + String.fromCharCode.apply(null, f2) + '\nSubmit it in the terminal on the Lab page: ' + location.origin + BASE + 'lab/', 'font: 13px ui-monospace, monospace; color: #858583;');
+  }
 })();
