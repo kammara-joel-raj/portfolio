@@ -1050,6 +1050,12 @@ a.tbc { text-decoration: none; }
 .toolkit-sec .toolkit { margin-top: 8px; }
 .beyond-sec .beyond { margin-top: 0; }
 
+/* credentials: two columns, each certificate shown whole */
+@media (min-width: 700px) { .cert-grid.cert-full { grid-template-columns: repeat(2, 1fr); } }
+.cert-full .cert-thumb { aspect-ratio: 1.4; }
+.cert-full .cert-thumb.pending .code { font-size: clamp(56px, 8vw, 120px); }
+.cert-full .cert-thumb.pending .term-line { font-size: 13px; }
+
 /* experience: every role readable without JavaScript */
 html:not(.js) .xp-body { grid-template-rows: 1fr; }
 
