@@ -1167,6 +1167,14 @@ html.leaving body { visibility: hidden; } /* an old /#section link is on its way
 .section .edu-card { background: var(--surface); }
 .section .edu-card .k, .section .edu-card p { color: #5f5f5f; }
 .toolkit-sec .toolkit { margin-top: 8px; }
+/* toolkit groups: Offensive Active Directory (from the CRTP labs), then the general toolkit */
+.tk-group + .tk-group { margin-top: 96px; }
+.tk-group-head { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 28px; align-items: end; }
+@media (min-width: 900px) { .tk-group-head { grid-template-columns: 1fr minmax(280px, 460px); gap: 40px; } }
+.tk-group-head h3 { font-size: clamp(32px, 4vw, 56px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+.tk-group-head h3 .word-reveal { margin-right: 0.22em; }
+.tk-group-head p { font-size: 16px; line-height: 155%; color: #5f5f5f; margin-bottom: 14px; }
+.tk-group .tk-row h4 { align-self: start; padding-top: 10px; }
 .beyond-sec .beyond { margin-top: 0; }
 
 /* credentials: two columns, each certificate shown whole */
