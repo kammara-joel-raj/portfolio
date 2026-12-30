@@ -1182,6 +1182,28 @@ html.leaving body { visibility: hidden; } /* an old /#section link is on its way
 .cert-full .cert-thumb { aspect-ratio: 1.4; }
 .cert-full .cert-thumb.pending .code { font-size: clamp(56px, 8vw, 120px); }
 .cert-full .cert-thumb.pending .term-line { font-size: 13px; }
+@media (min-width: 1100px) { .cert-grid.cert-full.cert-3 { grid-template-columns: repeat(3, 1fr); } }
+/* CRTP: featured on top, the certificate beside its details, then the techniques and tools from its labs */
+.crtp { background: var(--surface); border-radius: 20px; padding: 12px 12px 40px; margin-bottom: 8px; }
+.crtp-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; }
+@media (min-width: 1024px) { .crtp-top { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 44px; } }
+.crtp-img { aspect-ratio: 1330 / 1028; }
+.crtp-img:hover img { transform: scale(1.03); }
+.crtp-img:hover .zoom, .crtp-img:focus-visible .zoom { transform: scale(1); opacity: 1; }
+.crtp-info { display: flex; flex-direction: column; gap: 14px; padding: 0 12px; }
+.crtp-info .cert-foot { padding: 0; justify-content: flex-start; gap: 12px; }
+.crtp-info h2 { font-size: clamp(28px, 3.2vw, 46px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; }
+.crtp-info p { font-size: 16px; line-height: 155%; color: #3d3d3e; }
+.crtp-info .crtp-lab { font-size: 14px; color: #5f5f5f; }
+.crtp-info .xp-tags { margin-top: 6px; }
+.crtp .tk-group { margin-top: 56px; padding: 0 12px; }
+.tk-group .toolkit { margin-top: 0; }
+.crtp .tk-group-head p { margin-bottom: 0; }
+.crtp .chip { background: #e6e7e3; } /* the card is already the surface colour */
+.crtp .xp-tags .pill { background: rgba(13,12,15,0.07); }
+@media (max-width: 767px) { .crtp { padding-bottom: 28px; } .crtp .tk-group { margin-top: 40px; } }
+.tk-note { font-size: 16px; line-height: 155%; color: #3d3d3e; max-width: 640px; margin: -8px 0 24px; }
+.tk-note a { color: #0d0c0f; text-underline-offset: 3px; text-decoration-color: #cc4a40; }
 
 /* experience: every role readable without JavaScript */
 html:not(.js) .xp-body { grid-template-rows: 1fr; }
