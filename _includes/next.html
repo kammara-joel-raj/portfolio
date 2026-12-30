@@ -5,6 +5,7 @@
 {%- for p in site.data.pages -%}{%- if p.id == pid -%}{%- assign next_i = forloop.index -%}{%- endif -%}{%- endfor -%}
 {%- if next_i -%}{%- assign next_p = site.data.pages[next_i] -%}{%- endif -%}
 {%- if next_p %}
+<nav aria-label="Next page">
 <a class="tbc tbc-next" href="{{ next_p.url | relative_url }}" data-tbc aria-label="To be continued — next page: {{ next_p.label }}">
   <svg viewBox="0 0 380 56" aria-hidden="true">
     <path class="tbc-arrow" d="M0 28 L40 0 L40 13 L372 13 Q380 13 380 21 L380 35 Q380 43 372 43 L40 43 L40 56 Z"/>
@@ -12,4 +13,5 @@
   </svg>
   <span class="tbc-label">Next page<b>{{ next_p.label }}</b></span>
 </a>
+</nav>
 {%- endif %}
