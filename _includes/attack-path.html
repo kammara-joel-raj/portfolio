@@ -1,0 +1,37 @@
+{%- comment -%} The AD attack lab as a small network you can step through (text in _data/attack_path.yml).
+"Attack" shows the path so far; "Fix" cuts the chosen link, and everything after it stays safe.
+Without JavaScript the finished path is shown, with every step and its fix listed underneath. {%- endcomment -%}
+<div class="ap reveal" id="attack-path" data-ap data-mode="attack">
+  <div class="ap-copy">
+    <span class="ap-k">{{ include.kicker }}</span>
+    <h2>{{ include.title }}</h2>
+    <p class="ap-lead">{{ include.lead }}</p>
+    <div class="ap-mode" role="group" aria-label="Show the attack or the fix">
+      <button type="button" data-ap-mode="attack" aria-pressed="true">Attack</button>
+      <button type="button" data-ap-mode="fix" aria-pressed="false">Fix</button>
+    </div>
+    <div class="ap-say" aria-live="polite"></div>
+  </div>
+  <div class="ap-map" role="img" aria-label="Simplified network diagram: from the attacker to a first client machine, on to a second one, up to administrator there, and then to the domain controller.">
+    <svg viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
+      <rect class="ap-zone" x="156" y="18" width="474" height="324" rx="22"/>
+      <g class="ap-wires"><path d="M74 232 232 98"/><path d="M232 98 414 250"/><path d="M414 250 566 110"/></g>
+      <g class="ap-edges"><path class="on" data-link="1" pathLength="1" d="M74 232 232 98"/><path class="on" data-link="2" pathLength="1" d="M232 98 414 250"/><path class="on" data-link="4" pathLength="1" d="M414 250 566 110"/></g>
+    </svg>
+    <span class="ap-zone-t" aria-hidden="true">Lab domain, simplified</span>
+    {%- assign PC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16v4"/></svg>' %}
+    <span class="ap-node ap-you" aria-hidden="true" style="--x:11.6%;--y:64.4%"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 4 4-4 4M12 17h7"/></svg></i><b>Attacker</b></span>
+    <span class="ap-node user" aria-hidden="true" data-node="c1" style="--x:36.3%;--y:27.2%"><i>{{ PC }}</i><b>Client 1</b><small>foothold</small></span>
+    <span class="ap-node admin" aria-hidden="true" data-node="c2" style="--x:64.7%;--y:69.4%"><i>{{ PC }}</i><b>Client 2</b><small>local admin</small></span>
+    <span class="ap-node ap-dc admin" aria-hidden="true" data-node="dc" style="--x:88.4%;--y:30.5%"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 4 4 4-7 4 7 4-4-1.6 10H5.6z"/></svg></i><b>Domain controller</b><small>Domain Admin</small></span>
+    <span class="ap-chip on" aria-hidden="true" data-chip="1" style="--x:23.9%;--y:45.8%">1</span>
+    <span class="ap-chip on" aria-hidden="true" data-chip="2" style="--x:50.5%;--y:48.3%">2</span>
+    <span class="ap-chip ap-chip-3 on" aria-hidden="true" data-chip="3" style="--x:64.7%;--y:69.4%">3</span>
+    <span class="ap-chip on" aria-hidden="true" data-chip="4" style="--x:76.6%;--y:50%">4</span>
+  </div>
+  <ol class="ap-steps">
+    {%- for s in site.data.attack_path %}
+    <li><h3><button type="button" class="ap-step" data-step="{{ forloop.index }}"><i>{{ forloop.index }}</i>{{ s.name }}</button></h3><p class="ap-a"><b>Attack</b> {{ s.attack }}</p><p class="ap-f"><b>Fix</b> {{ s.fix }}</p></li>
+    {%- endfor %}
+  </ol>
+</div>

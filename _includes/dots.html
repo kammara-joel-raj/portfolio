@@ -1,0 +1,3 @@
+<svg class="dots" viewBox="0 0 200 50" aria-hidden="true">
+  {%- for y in (0..4) %}{% for x in (0..19) %}{% assign n = y | times: 20 | plus: x %}<circle cx="{{ x | times: 10 | plus: 5 }}" cy="{{ y | times: 10 | plus: 5 }}" r="3"{% if n < 3 %} class="lit"{% endif %}/>{% endfor %}{% endfor %}
+</svg>

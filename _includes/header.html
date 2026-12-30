@@ -1,6 +1,6 @@
 {%- assign this_page = site.data.pages | where: "id", pid | first -%}
 <!-- LOGO -->
-<div class="logo-wrapper">
+<header class="logo-wrapper">
   <div class="inner">
     <a href="{{ '/' | relative_url }}" aria-label="Kammara Joel Raj — home">
       <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -12,7 +12,7 @@
       <span class="logo-name">Joel Raj</span>
     </a>
   </div>
-</div>
+</header>
 
 <!-- NAVIGATION, 1024px and up: plain links, always on screen.
      Below 1280px, the pages marked "more" in _data/pages.yml fold into a small "More" menu. -->

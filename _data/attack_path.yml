@@ -1,0 +1,17 @@
+# The interactive attack path (home and Projects), drawn from the Active Directory attack lab.
+# attack: what happened at that step. fix: how to close it. Shown by _includes/attack-path.html.
+- name: Foothold
+  attack: It starts on one ordinary client machine. That is enough to look around the network from the inside.
+  fix: Patch client machines quickly and alert on anything unusual running on them. Stop the path here and the attacker never gets inside.
+- name: SMB weakness
+  attack: Weaknesses in SMB, the protocol behind Windows file sharing, open the way from the first machine to the next.
+  fix: Require SMB signing, switch off SMBv1 and block file sharing between client machines. The first machine becomes a dead end.
+- name: Privilege escalation
+  attack: On that machine, local privilege escalation turns an ordinary user into an administrator.
+  fix: Fix weak service and file permissions, and give every machine its own local admin password with LAPS. The attacker stays an ordinary user.
+- name: Domain Admin
+  attack: From there the path reaches the domain controller. Domain Admin means control of every machine on the network.
+  fix: Never sign in to ordinary machines with Domain Admin accounts. With nothing to steal there, the domain stays safe.
+- name: Report
+  attack: "The part a client keeps: every step written up as a formal pentest report."
+  fix: All four links are closed. Cutting even one of them is enough to stop this path, which is why the report covers each one.

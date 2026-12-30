@@ -78,28 +78,44 @@ og_description: "CRTP and CRTA certified. Top 3% on TryHackMe. I break into web 
   </div>
 </section>
 
-<!-- ABOUT — the short version; the rest is on /about/ -->
+<!-- EVIDENCE — the proof first: a win, two certificates, two numbers, and what I'm looking for -->
 <section class="section home-sec" id="about">
   <div class="wrap">
-    <span class="eyebrow">About</span>
-    <p class="about-statement split" data-split>I'm Joel — a CRTP- and CRTA-certified offensive security engineer. I break into web apps and Active Directory networks, then write the report that helps teams close the door behind me.</p>
-    <p class="home-more reveal"><a class="text-btn" href="{{ '/about/' | relative_url }}">More about me</a><a class="text-btn" id="skills" href="{{ '/about/#skills' | relative_url }}">Skill ratings</a></p>
-
-    <div class="stats stats-3">
-      <div class="stat reveal"><b><span data-count="3">0</span>%</b><span>Top 3% globally on TryHackMe</span></div>
-      <div class="stat reveal"><b><span data-count="100">0</span>+</b><span>Offensive rooms completed — AD, web, privesc</span></div>
-      <div class="stat reveal"><b><span data-count="40">0</span>+</b><span>Web vulnerabilities identified &amp; documented</span></div>
+    <div class="home-head">
+      <h2 class="home-h" id="skills">The evidence</h2>
+      <a class="text-btn" href="{{ '/about/' | relative_url }}">More about me</a>
     </div>
-
-    <div class="now now-lite reveal" id="now">
-      <div class="now-top">
-        <h3>Right now — December 2026</h3>
+    <div class="ev-grid">
+      <a class="ev ev-win reveal" id="achievements" href="{{ '/wins/' | relative_url }}">
+        <img src="{{ site.baseurl }}/assets/gcc-forum-award-960.webp" alt="Joel Raj on stage with the second-place award at the AI and Cybersecurity GCC Forum 2026" width="960" height="640" loading="lazy" decoding="async"/>
+        <span class="ev-place">2<sup>nd</sup></span>
+        <h3>AI &amp; Cybersecurity GCC Forum 2026</h3>
+        <p>Advanced category, CyberLab CTF challenges — American International University, Kuwait.</p>
+      </a>
+      {%- assign ids = 'crtp,crta' | split: ',' %}
+      {%- for id in ids %}
+      {%- assign c = site.data.certs | where: "id", id | first %}
+      <a class="ev ev-cert ev-{{ c.id }} reveal"{% if forloop.first %} id="credentials"{% endif %} href="{{ '/credentials/' | relative_url }}#{{ c.id }}" style="--tint:{{ c.tint }}">
+        <img src="{{ site.baseurl }}/assets/certs/{{ c.image }}-badge.webp" alt="" width="240" height="240" loading="lazy" decoding="async"/>
+        <div><h3>{{ c.code }}</h3><p>{{ c.title | split: ' — ' | last }}</p><small>{{ c.issuer }} · {{ c.when }}</small></div>
+      </a>
+      {%- endfor %}
+      <a class="ev ev-num light reveal" href="{{ '/projects/#tryhackme' | relative_url }}">
+        <b>Top <span data-count="3">3</span>%</b>
+        <p>globally on TryHackMe, with 100+ offensive rooms completed</p>
+        {% include dots.html %}
+      </a>
+      <a class="ev ev-num light reveal" href="{{ '/experience/#vatins' | relative_url }}">
+        <b><span data-count="40">40</span>+</b>
+        <p>web application vulnerabilities identified and documented, each mapped to the OWASP Top 10</p>
+        <span class="ev-tags"><span class="pill">SQL injection</span><span class="pill">XSS</span><span class="pill">IDOR</span></span>
+      </a>
+      <div class="ev ev-now light reveal" id="now">
+        <h3>Right now <small>December 2026</small></h3>
+        <p><b>Studying</b> CRTO (Certified Red Team Operator, Zero-Point Security). <a href="{{ '/credentials/#crto' | relative_url }}">See credentials</a></p>
+        <p><b>Looking for</b> A red team or penetration testing role, where I can keep chaining small weaknesses into real attack paths — and help fix them. <a href="#contact">Get in touch</a></p>
         <span class="pill live"><i class="dot"></i>Available for work</span>
       </div>
-      <ul class="now-lines">
-        <li><span class="k">Studying</span><p>CRTO (Certified Red Team Operator, Zero-Point Security). <a href="{{ '/credentials/' | relative_url }}">See credentials</a></p></li>
-        <li><span class="k">Looking for</span><p>A red team or penetration testing role, where I can keep chaining small weaknesses into real attack paths — and help fix them. <a href="#contact">Get in touch</a></p></li>
-      </ul>
     </div>
   </div>
 </section>
@@ -108,25 +124,25 @@ og_description: "CRTP and CRTA certified. Top 3% on TryHackMe. I break into web 
 <section class="section-dark home-sec" id="experience">
   <div class="wrap">
     <div class="home-head">
-      <span class="eyebrow">Experience <em>/ 03 roles</em></span>
+      <h2 class="home-h">Experience</h2>
       <a class="text-btn" href="{{ '/experience/' | relative_url }}">All roles &amp; details</a>
     </div>
     <div class="xp-list xp-mini">
       <div class="xp"><a class="xp-head" href="{{ '/experience/#cyberxchange' | relative_url }}">
         <span class="xp-when">Sep 2026 — Nov 2026</span>
-        <span class="xp-role">Ethical Hacking Intern</span>
+        <span class="xp-role">Ethical Hacking Intern<small>Vulnerability assessment and web application research, then walking clients through the report.</small></span>
         <span class="xp-org"><b>CyberXchange</b>Delhi, India · Remote</span>
         <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a></div>
       <div class="xp"><a class="xp-head" href="{{ '/experience/#vatins' | relative_url }}">
         <span class="xp-when">May 2026 — Aug 2026</span>
-        <span class="xp-role">Information Security Associate Intern</span>
+        <span class="xp-role">Information Security Associate Intern<small>40+ web vulnerabilities documented, and Domain Administrator reached in isolated labs.</small></span>
         <span class="xp-org"><b>Vatins Systems</b>Hyderabad, India</span>
         <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a></div>
       <div class="xp"><a class="xp-head" href="{{ '/experience/#combined-group' | relative_url }}">
         <span class="xp-when">May 2025 — Aug 2025</span>
-        <span class="xp-role">UI/UX Intern</span>
+        <span class="xp-role">UI/UX Intern<small>User workflows for the iCards iOS app, improving accessibility and user retention.</small></span>
         <span class="xp-org"><b>Combined Group</b>Kuwait</span>
         <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a></div>
@@ -134,42 +150,17 @@ og_description: "CRTP and CRTA certified. Top 3% on TryHackMe. I break into web 
   </div>
 </section>
 
-<!-- HIGHLIGHTS — a taste of the other pages -->
-<section class="section home-sec" id="highlights">
+<!-- ATTACK PATH — the lab, as something you can click through -->
+<section class="section home-sec ap-sec" id="highlights">
   <div class="wrap">
-    <div class="home-head">
-      <span class="eyebrow">Highlights <em>/ the short version</em></span>
-    </div>
-    <div class="hl-grid">
-      <a class="hl-card reveal" id="credentials" href="{{ '/credentials/#crtp' | relative_url }}">
-        <span class="hl-k">Credential</span>
-        <div><h3>CRTP — Certified Red Team Professional</h3><p>Altered Security · Dec 2026</p></div>
-        <span class="hl-go">All credentials <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-      </a>
-      <a class="hl-card light reveal" id="projects" href="{{ '/projects/' | relative_url }}">
-        <span class="hl-k">Project · Offensive security</span>
-        <div><h3>TryHackMe offensive portfolio</h3><p>Top 3% globally across 100+ rooms.</p></div>
-        <span class="hl-go">All projects <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-      </a>
-      <a class="hl-card light reveal" href="{{ '/projects/' | relative_url }}">
-        <span class="hl-k">Project · Security lab</span>
-        <div><h3>Active Directory attack lab</h3><p>Attacked end to end, from initial foothold to Domain Admin. Every step written up as a formal pentest report.</p></div>
-        <span class="hl-go">All projects <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-      </a>
-      <a class="hl-card reveal" id="achievements" href="{{ '/wins/' | relative_url }}">
-        <span class="hl-k">Win</span>
-        <div><span class="hl-place">2<sup>nd</sup></span><h3>AI &amp; Cybersecurity GCC Forum 2026</h3><p>Advanced category, CyberLab CTF challenges — American International University, Kuwait.</p></div>
-        <span class="hl-go">All wins <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-      </a>
-    </div>
-    <p class="hl-lab reveal" id="lab"><span>Three flags are hidden around this site.</span><a class="text-btn" href="{{ '/lab/' | relative_url }}">Hack this site</a></p>
+    {% include attack-path.html kicker="How I work" title="From foothold to Domain Admin" lead="My Active Directory lab: a domain controller and multiple clients, attacked end to end. Step through the path, then switch to Fix." %}
+    <p class="hl-lab reveal"><a class="text-btn" id="projects" href="{{ '/projects/' | relative_url }}">All projects</a><span id="lab">Three flags are hidden around this site. <a class="text-btn" href="{{ '/lab/' | relative_url }}">Hack this site</a></span></p>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section class="section-dark contact" id="contact">
   <div class="wrap">
-    <span class="eyebrow">Contact</span>
     <h2 class="contact-big split" data-split>Let's talk.</h2>
     <div class="contact-row">
       <div>
@@ -190,20 +181,20 @@ og_description: "CRTP and CRTA certified. Top 3% on TryHackMe. I break into web 
           </button>
           <a class="copy-btn cv-btn" href="{{ site.baseurl }}/assets/Kammara_Joel_Raj_Resume.pdf" download="Kammara_Joel_Raj_Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span>Download résumé</span></a>
         </div>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/joel-raj-kammara-71b091284" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/kammara-joel-raj" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://tryhackme.com/p/kammarajoelraj" target="_blank" rel="noopener">TryHackMe</a>
+          <a href="tel:+917013049874">+91 70130 49874</a>
+        </div>
       </div>
-      <div class="contact-links">
-        <a href="https://www.linkedin.com/in/joel-raj-kammara-71b091284" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/kammara-joel-raj" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://tryhackme.com/p/kammarajoelraj" target="_blank" rel="noopener">TryHackMe</a>
-        <a href="tel:+917013049874">+91 70130 49874</a>
+      <div class="prophecy reveal" id="prophecy" aria-live="polite">
+        <div class="pr-head"><span>Prophecy mode — your next line is…</span><span id="pr-count">01 / 03</span></div>
+        <div class="bub j"><b>Joel</b>Your next line is: <span class="pr-line" id="pr-line"></span></div>
+        <div class="bub u hide" id="pr-you"><b>You</b><span id="pr-reply"></span></div>
+        <div class="bub j hide" id="pr-joel"><b>Joel</b><span id="pr-react"></span></div>
+        <button class="pr-btn" id="pr-btn" type="button"><span id="pr-btn-t">Say the line</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
-    </div>
-    <div class="prophecy reveal" id="prophecy" aria-live="polite">
-      <div class="pr-head"><span>Prophecy mode — your next line is…</span><span id="pr-count">01 / 03</span></div>
-      <div class="bub j"><b>Joel</b>Your next line is: <span class="pr-line" id="pr-line"></span></div>
-      <div class="bub u hide" id="pr-you"><b>You</b><span id="pr-reply"></span></div>
-      <div class="bub j hide" id="pr-joel"><b>Joel</b><span id="pr-react"></span></div>
-      <button class="pr-btn" id="pr-btn" type="button"><span id="pr-btn-t">Say the line</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
     </div>
     {% include next.html %}
     {% include foot.html %}

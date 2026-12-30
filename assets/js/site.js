@@ -544,28 +544,81 @@
   }, { threshold: 0.4 });
   document.querySelectorAll('.tbc-next').forEach(function(a) { tbcIO.observe(a); });
 
-  /* ---------- Experience accordion ---------- */
-  document.querySelectorAll('.xp-head').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var item = btn.closest('.xp');
-      var open = !item.classList.contains('open');
-      item.classList.toggle('open', open);
-      btn.setAttribute('aria-expanded', String(open));
-    });
+  /* ---------- The attack path: step through the lab, or cut a link and see what stays safe ---------- */
+  document.querySelectorAll('[data-ap]').forEach(function(ap) {
+    var say = ap.querySelector('.ap-say'), steps = ap.querySelectorAll('.ap-step'), modes = ap.querySelectorAll('[data-ap-mode]');
+    var mode = 'attack', at = 4;
+    function cls(el, on, name) { el.classList.toggle(name, on); }
+    function show(first) {
+      var fix = mode === 'fix', reach = fix ? (at === 5 ? 0 : at - 1) : Math.min(at, 4); // how many steps the attacker still gets
+      ap.setAttribute('data-mode', mode);
+      function isCut(n) { return fix && (at === 5 || n === at); }
+      ap.querySelectorAll('[data-link]').forEach(function(e) { var n = +e.getAttribute('data-link'); cls(e, n <= reach, 'on'); cls(e, isCut(n), 'cut'); });
+      ap.querySelectorAll('[data-chip]').forEach(function(e) { var n = +e.getAttribute('data-chip'); cls(e, n <= reach, 'on'); cls(e, isCut(n), 'cut'); cls(e, !first && n === at, 'now'); });
+      var state = { c1: reach >= 1 ? 'user' : '', c2: reach >= 3 ? 'admin' : reach >= 2 ? 'user' : '', dc: reach >= 4 ? 'admin' : '' };
+      var words = { c1: { user: 'foothold' }, c2: { user: 'user access', admin: 'local admin' }, dc: { admin: 'Domain Admin' } };
+      ap.querySelectorAll('[data-node]').forEach(function(e) {
+        var k = e.getAttribute('data-node'), st = state[k] || (fix ? 'safe' : '');
+        ['user', 'admin', 'safe'].forEach(function(c) { cls(e, c === st, c); });
+        e.querySelector('small').textContent = st === 'safe' ? 'safe' : (words[k][st] || '');
+      });
+      steps.forEach(function(b, i) { b.setAttribute('aria-pressed', String(i + 1 === at)); });
+      modes.forEach(function(b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ap-mode') === mode)); });
+      var li = steps[at - 1].closest('li'), p = li.querySelector(fix ? '.ap-f' : '.ap-a'), t = document.createElement('b');
+      t.textContent = steps[at - 1].lastChild.textContent.trim();
+      var out = document.createElement('p'); out.appendChild(t); out.appendChild(document.createTextNode(p.lastChild.textContent.trim()));
+      say.textContent = ''; say.appendChild(out);
+      if (!first) ap.classList.add('touched');
+    }
+    steps.forEach(function(b) { b.setAttribute('aria-label', 'Step ' + b.getAttribute('data-step') + ': ' + b.lastChild.textContent.trim()); b.addEventListener('click', function() { at = +b.getAttribute('data-step'); show(); }); });
+    modes.forEach(function(b) { b.addEventListener('click', function() { mode = b.getAttribute('data-ap-mode'); show(); }); });
+    show(true);
   });
 
-  // a link like /experience/#vatins opens that role
-  function openRoleFromHash() {
-    var t = location.hash && document.getElementById(location.hash.slice(1));
-    if (!t || !t.classList.contains('xp') || t.classList.contains('open')) return;
-    t.classList.add('open');
-    var h = t.querySelector('.xp-head'); if (h) h.setAttribute('aria-expanded', 'true');
-  }
-  openRoleFromHash();
-  window.addEventListener('hashchange', openRoleFromHash);
+  /* ---------- Projects: a three-block chain with real SHA-256 hashes ---------- */
+  (function() {
+    var box = byId('mini-chain'); if (!box || !window.crypto || !crypto.subtle || !window.TextEncoder) return;
+    var list = box.querySelector('.mc-list'), msg = box.querySelector('[role="status"]'), mineBtn = byId('mc-mine'), turn = 0;
+    var chain = ['Genesis block', 'Joel pays Josuke 5', 'Josuke pays Okuyasu 2'].map(function(d) { return { data: d, prev: '', nonce: 0, hash: '' }; });
+    var ZERO = new Array(65).join('0');
+    function hashOf(b, i) {
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode([i, b.prev, b.nonce, b.data].join('|'))).then(function(buf) {
+        return Array.prototype.map.call(new Uint8Array(buf), function(x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+      });
+    }
+    function good(h) { return h.slice(0, 2) === '00'; } // the "work": a hash has to start with 00
+    function mine(i, id) { // try nonces until the hash fits, then go on to the next block
+      if (id !== turn) return Promise.resolve();
+      if (i === chain.length) { draw(); return Promise.resolve(); }
+      var b = chain[i]; b.prev = i ? chain[i - 1].hash : ZERO; b.nonce = 0;
+      return (function next() { return hashOf(b, i).then(function(h) { if (id !== turn) return; if (good(h)) { b.hash = h; return mine(i + 1, id); } b.nonce++; return next(); }); })();
+    }
+    chain.forEach(function(b, i) {
+      var li = document.createElement('li'); li.className = 'mc-block';
+      li.innerHTML = '<b>Block ' + i + '</b><input type="text" maxlength="60" spellcheck="false" aria-label="Data in block ' + i + '"/><p class="mc-hash">hash <code></code></p>';
+      var inp = li.querySelector('input'); inp.value = b.data;
+      inp.addEventListener('input', function() { b.data = inp.value; var id = ++turn; hashOf(b, i).then(function(h) { if (id === turn) { b.hash = h; draw(); } }); });
+      list.appendChild(li);
+    });
+    function draw() {
+      var broken = -1;
+      chain.forEach(function(b, i) {
+        var linked = i === 0 || b.prev === chain[i - 1].hash, li = list.children[i];
+        if (broken < 0 && (!good(b.hash) || !linked)) broken = i;
+        li.classList.toggle('bad', broken >= 0); li.classList.toggle('cut', !linked);
+        li.querySelector('code').textContent = b.hash;
+      });
+      mineBtn.disabled = broken < 0;
+      msg.textContent = broken < 0 ? 'The chain is valid: every block carries the hash of the one before it.'
+        : broken === chain.length - 1 ? 'Block ' + broken + ' was changed, so its hash no longer fits.'
+        : 'Block ' + broken + ' was changed. Its hash no longer fits, so nothing after it can be trusted either.';
+    }
+    mineBtn.addEventListener('click', function() { mine(0, ++turn).then(function() { if (document.activeElement === document.body) list.querySelector('input').focus({ preventScroll: true }); }); });
+    mine(0, ++turn).then(function() { box.hidden = false; });
+  })();
 
   /* ---------- Project card spotlight ---------- */
-  document.querySelectorAll('.proj, .hl-card').forEach(function(card) {
+  document.querySelectorAll('.proj').forEach(function(card) {
     card.addEventListener('pointermove', function(e) {
       var r = card.getBoundingClientRect();
       card.style.setProperty('--cx', (e.clientX - r.left) + 'px');
@@ -781,7 +834,7 @@
   document.addEventListener('click', function(e) {
     if (reduceMotion || !e.isTrusted) return;
     var t = e.target;
-    if (!t.closest || t.closest('a, button, input, textarea, select, label, summary, dialog, .hero, .term, .prose, .post-list, #menu-panel, #map-panel, .site-nav, .burger-wrapper, .logo-wrapper, .stand-tabs, .chip, .pill')) return;
+    if (!t.closest || t.closest('a, button, input, textarea, select, label, summary, dialog, .hero, .ap, .mc, .term, .prose, .post-list, #menu-panel, #map-panel, .site-nav, .burger-wrapper, .logo-wrapper, .stand-tabs, .chip, .pill')) return;
     var sel = window.getSelection && window.getSelection();
     if (sel && String(sel).length) return;
     if (!oraLayer || oraLayer.childElementCount > 80) return;
