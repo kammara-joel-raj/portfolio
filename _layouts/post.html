@@ -9,10 +9,10 @@ layout: base
     <a class="post-back text-btn" href="{{ '/blog/' | relative_url }}">← All posts</a>
     <span class="eyebrow">Blog <em>/ <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></em></span>
     <h1 class="post-title">{{ page.title }}</h1>
-    {%- if page.description %}
+    {%- if page.description and page.lead != false %}
     <p class="post-lead">{{ page.description }}</p>
     {%- endif %}
-    <p class="post-meta"><span>{{ mins }} min read</span>{% for t in page.tags %}<span class="pill">{{ t }}</span>{% endfor %}</p>
+    <p class="post-meta"><span>{% if page.byline %}{{ page.byline }} · {% endif %}{{ mins }} min read</span>{% for t in page.tags %}<span class="pill">{{ t }}</span>{% endfor %}</p>
     <div class="prose">
 {{ content }}
     </div>

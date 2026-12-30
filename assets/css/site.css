@@ -1218,6 +1218,7 @@ html:not(.js) .ap-steps p { margin-top: 6px; font-size: 14px; line-height: 150%;
 .pi-body h2 { font-size: clamp(24px, 2.6vw, 36px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; transition: transform 0.4s var(--ease); }
 .pi-body p { margin-top: 10px; max-width: 640px; font-size: 16px; line-height: 155%; color: #3d3d3e; }
 .pi-meta { display: block; margin-top: 12px; font-size: 13px; color: #5f5f5f; }
+.post-item h2 { text-wrap: balance; }
 .post-item:hover h2 { transform: translateX(8px); }
 .post-item:hover .arrow { transform: rotate(45deg); }
 .blog-empty { display: grid; gap: 14px; max-width: 760px; padding: 40px; border-radius: 20px; background: #0d0c0f; color: #e6e7e3; }
@@ -1231,7 +1232,7 @@ html:not(.js) .ap-steps p { margin-top: 6px; font-size: 14px; line-height: 150%;
 .section > .wrap.post-wrap { max-width: 760px; }
 .post-back { margin-bottom: 36px; }
 .post .eyebrow { display: flex; }
-.post-title { font-size: clamp(40px, 6vw, 84px); font-weight: 500; letter-spacing: -0.045em; line-height: 0.98; }
+.post-title { font-size: clamp(34px, 4.2vw, 58px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.04; text-wrap: balance; }
 .post-lead { margin-top: 22px; font-size: 21px; line-height: 150%; color: #3d3d3e; }
 .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 26px 0 48px; padding-bottom: 28px; border-bottom: 1px solid rgba(13,12,15,0.15); font-size: 14px; color: #5f5f5f; }
 .post-meta > span:first-child { margin-right: 6px; }
