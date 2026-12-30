@@ -1,0 +1,150 @@
+# Certificates on /credentials/, in the order they are shown. The first one is open when the page loads,
+# and /credentials/#<id> opens any other. To add one: copy a block, put its image in assets/certs/ as
+# <image>.webp plus a small <image>-thumb.webp, and set state to "earned" (or "progress" while studying).
+- id: crtp
+  code: "CRTP"
+  title: "CRTP — Certified Red Team Professional"
+  issuer: "Altered Security"
+  when: "Dec 2026"
+  state: "earned"
+  status: "Certified"
+  image: "crtp"
+  width: 1330
+  height: 1028
+  caption: "CRTP — Certified Red Team Professional · Altered Security · 30 Dec 2026"
+  desc: "Altered Security. Enterprise Active Directory attacks, trust abuse and persistence."
+  detail: "Attacking & Defending Active Directory Lab · exam passed 30 December 2026"
+  verify: "https://www.credential.net/e9bd6c04-ce45-47cd-8d34-4784495935cf"
+  verify_label: "Verify with Altered Security"
+  tags: ["Enterprise security", "Active Directory penetration testing", "Active Directory", "Red team", "Windows security", "Cybersecurity", "Infosec", "Penetration testing", "Network security", "Information security", "PowerShell", "Blue team", "Active Directory security"]
+  group:
+    id: ad-skills
+    title: "Offensive Active Directory"
+    intro: "Developed through hands-on exploitation of a multi-domain, multi-forest Active Directory lab as part of the CRTP (Certified Red Team Professional) curriculum, Altered Security."
+    rows:
+      - name: "Techniques"
+        items:
+          - "Active Directory enumeration"
+          - "ACL / DACL abuse (GenericAll, WriteDACL, GenericWrite)"
+          - "Kerberoasting"
+          - "OverPass-the-Hash"
+          - "Pass-the-Hash"
+          - "DCSync"
+          - "Golden / Silver / Diamond ticket forgery"
+          - "Unconstrained / constrained / resource-based (RBCD) delegation abuse"
+          - "SID-History injection"
+          - "GPO hijacking"
+          - "NTLM relay and authentication coercion"
+          - "Domain and forest trust abuse (child-to-parent, cross-forest)"
+          - "Persistence (DSRM, security-descriptor backdoors)"
+          - "AMSI / ETW evasion"
+          - "AppLocker and Constrained Language Mode bypass"
+      - name: "Tools & frameworks"
+        items:
+          - "PowerView"
+          - "PowerUp"
+          - "Rubeus"
+          - "Mimikatz / SafetyKatz"
+          - "Impacket (ntlmrelayx)"
+          - "GPOddity"
+          - "RACE"
+          - "Nishang"
+          - "John the Ripper"
+          - "InviShell"
+          - "MS-RPRN / PrinterBug"
+          - "DFSCoerce"
+      - name: "Native Windows tooling"
+        items:
+          - "WinRM / WinRS"
+          - "netsh port-proxy"
+          - "reg"
+
+- id: crta
+  code: "CRTA"
+  title: "CRTA — Certified Red Team Analyst"
+  issuer: "CyberWarFare Labs"
+  when: "Aug 2026"
+  state: "earned"
+  status: "Certified"
+  image: "crta"
+  width: 1330
+  height: 950
+  caption: "CRTA — Certified Red Team Analyst · CyberWarFare Labs · 22 Aug 2026"
+  desc: "CyberWarFare Labs. Adversary emulation, Active Directory attacks and red team operations."
+  detail: "Red Team Analyst course and a 6-hour practical exam · issued 22 August 2026"
+  verify: "https://labs.cyberwarfare.live/credential/achievement/6a89791bce6365c3b479fa0c"
+  verify_label: "Verify with CyberWarFare Labs"
+  tags: ["Red teaming", "Pentesting", "MITRE ATT&CK", "Web & network attacks", "Enterprise tech", "Windows security", "Adversary simulation", "Red team methodologies"]
+  group:
+    id: crta-skills
+    title: "Red team operations"
+    intro: "The capabilities CyberWarFare Labs certifies a CRTA holder for, earned through the course, 30 days of practice labs and a 6-hour practical exam."
+    rows:
+      - name: "Methodology & recon"
+        items:
+          - "MITRE ATT&CK red team TTPs"
+          - "Finding the weakest link in a target's chain"
+          - "Internal and external enterprise recon"
+      - name: "Attacks & movement"
+        items:
+          - "Kerberos attacks on fully patched Active Directory"
+          - "Bypassing segregated networks (Linux and Windows)"
+          - "Stealth network pivoting"
+          - "Lateral movement across operating systems"
+
+- id: jr-pentester
+  code: "Jr Pentester"
+  title: "Jr Penetration Tester"
+  issuer: "TryHackMe"
+  when: "Aug 2026"
+  state: "earned"
+  status: "Completed"
+  image: "thm-jr-pentester"
+  width: 1329
+  height: 941
+  caption: "Jr Penetration Tester Learning Path — TryHackMe · 25 Aug 2026 · 95h 25m"
+  desc: "TryHackMe learning path — 95 hours of web, network and privilege escalation work."
+  detail: "Certificate THM-VSXKTIX4GF · completed 25 August 2026"
+  verify: "https://tryhackme.com/certificate/THM-VSXKTIX4GF"
+  verify_label: "Verify on TryHackMe"
+  tags: ["Penetration testing", "Web application security", "Network security", "Privilege escalation", "Active Directory", "Pentest methodology"]
+  group:
+    id: thm-skills
+    title: "Web, network & privilege escalation"
+    intro: "What the Jr Penetration Tester path covers, from recon to reporting, in hands-on rooms that end in full attack-chain challenges."
+    rows:
+      - name: "Web hacking"
+        items:
+          - "SQL injection"
+          - "Cross-site scripting (XSS)"
+          - "CSRF"
+          - "SSRF"
+          - "IDOR"
+          - "Broken authentication"
+          - "Directory traversal"
+          - "Command injection"
+          - "API testing"
+      - name: "Network & systems"
+        items:
+          - "Password attacks"
+          - "Shells and payload delivery"
+          - "Linux privilege escalation"
+          - "Windows privilege escalation"
+          - "Active Directory enumeration"
+          - "Credential harvesting"
+          - "Lateral movement"
+      - name: "Tools"
+        items:
+          - "Burp Suite"
+          - "Nmap"
+          - "Metasploit"
+
+- id: crto
+  code: "CRTO"
+  title: "CRTO — Certified Red Team Operator"
+  issuer: "Zero-Point Security"
+  when: "In progress"
+  state: "progress"
+  status: "In progress"
+  desc: "Zero-Point Security. Command & control, OPSEC and full red team engagements."
+  term: "$ studying --path crto"
