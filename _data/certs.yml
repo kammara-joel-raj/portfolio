@@ -1,7 +1,9 @@
 # Certificates on /credentials/, in the order they are shown. The first one is open when the page loads,
 # and /credentials/#<id> opens any other. To add one: copy a block, put its image in assets/certs/ as
-# <image>.webp plus a small <image>-thumb.webp, and set state to "earned" (or "progress" while studying).
+# <image>.webp plus a square <image>-badge.webp (240px), and set state to "earned" (or "progress" while
+# studying). tint is the glow behind the panel, as red green blue.
 - id: crtp
+  tint: "200 38 34"
   code: "CRTP"
   title: "CRTP — Certified Red Team Professional"
   issuer: "Altered Security"
@@ -23,6 +25,7 @@
     intro: "Developed through hands-on exploitation of a multi-domain, multi-forest Active Directory lab as part of the CRTP (Certified Red Team Professional) curriculum, Altered Security."
     rows:
       - name: "Techniques"
+        wide: true
         items:
           - "Active Directory enumeration"
           - "ACL / DACL abuse (GenericAll, WriteDACL, GenericWrite)"
@@ -60,6 +63,7 @@
           - "reg"
 
 - id: crta
+  tint: "226 28 54"
   code: "CRTA"
   title: "CRTA — Certified Red Team Analyst"
   issuer: "CyberWarFare Labs"
@@ -93,6 +97,7 @@
           - "Lateral movement across operating systems"
 
 - id: jr-pentester
+  tint: "112 190 36"
   code: "Jr Pentester"
   title: "Jr Penetration Tester"
   issuer: "TryHackMe"
@@ -140,6 +145,7 @@
           - "Metasploit"
 
 - id: crto
+  tint: "36 117 184"
   code: "CRTO"
   title: "CRTO — Certified Red Team Operator"
   issuer: "Zero-Point Security"
