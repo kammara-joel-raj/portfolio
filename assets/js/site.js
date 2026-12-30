@@ -634,8 +634,8 @@
       el.scrollIntoView({ behavior: 'instant', block: 'start' });
       return true;
     }
-    // jumping to a certificate leaves the row of tabs in view above it, clear of the nav
-    function leaveRoom() { panels.forEach(function(p) { p.style.scrollMarginTop = 112 + bar.offsetHeight + 'px'; }); }
+    // jumping to a certificate stays clear of the nav, and of the list where that sits above the panel
+    function leaveRoom() { var above = bar.getBoundingClientRect().width > window.innerWidth * 0.6; panels.forEach(function(p) { p.style.scrollMarginTop = (above ? 112 + bar.offsetHeight : 96) + 'px'; }); }
     leaveRoom(); window.addEventListener('resize', leaveRoom);
     pick(0, false);
     if (fromHash()) window.addEventListener('load', fromHash); // again once the images have settled the layout

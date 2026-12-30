@@ -54,7 +54,7 @@
 {%- endif %}
 })(document.documentElement);
 </script>
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}"/>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}"/>
 </head>
 <body data-page="{{ pid }}" data-base="{{ '/' | relative_url }}">
 {%- if pid == 'about' %}
@@ -84,6 +84,7 @@
 
 {% include widgets.html %}
 
-<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+{%- comment -%} ?v= changes on every build: browsers keep these files for 10 minutes, and would pair a new page with an old design {%- endcomment %}
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>
