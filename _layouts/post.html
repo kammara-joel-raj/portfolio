@@ -1,0 +1,30 @@
+---
+layout: base
+---
+{%- comment -%} One blog post. Posts are Markdown files in _posts/; see _drafts/ for a starting point. {%- endcomment -%}
+{%- assign words = content | number_of_words -%}
+{%- assign mins = words | divided_by: 220 | plus: 1 -%}
+<article class="section post" id="post">
+  <div class="wrap post-wrap">
+    <a class="post-back text-btn" href="{{ '/blog/' | relative_url }}">← All posts</a>
+    <span class="eyebrow">Blog <em>/ <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></em></span>
+    <h1 class="post-title">{{ page.title }}</h1>
+    {%- if page.description %}
+    <p class="post-lead">{{ page.description }}</p>
+    {%- endif %}
+    <p class="post-meta"><span>{{ mins }} min read</span>{% for t in page.tags %}<span class="pill">{{ t }}</span>{% endfor %}</p>
+    <div class="prose">
+{{ content }}
+    </div>
+    {%- if page.previous or page.next %}
+    <nav class="post-nav" aria-label="More posts">
+      {%- if page.previous %}
+      <a class="pn pn-prev" href="{{ page.previous.url | relative_url }}"><small>← Older</small>{{ page.previous.title }}</a>
+      {%- endif %}
+      {%- if page.next %}
+      <a class="pn pn-next" href="{{ page.next.url | relative_url }}"><small>Newer →</small>{{ page.next.title }}</a>
+      {%- endif %}
+    </nav>
+    {%- endif %}
+  </div>
+</article>

@@ -1,0 +1,46 @@
+---
+layout: base
+id: "blog"
+light: true
+title: "Blog — Kammara Joel Raj"
+description: "Thoughts and experience from Kammara Joel Raj: labs, certifications and offensive security work."
+og_description: "Thoughts and experience from breaking things responsibly."
+---
+<!-- BLOG: every Markdown file in _posts/ shows up here, newest first -->
+<section class="section" id="blog">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Blog <em>/ thoughts &amp; experience</em></span>
+        <h1 class="sec-title split" data-split>Notes from the lab</h1>
+      </div>
+      <p class="sec-lead reveal">Thoughts and experience from breaking things responsibly: labs, certifications and what they taught me.</p>
+    </div>
+    {%- if site.posts.size > 0 %}
+    <ol class="post-list">
+      {%- for post in site.posts %}
+      {%- assign words = post.content | number_of_words -%}
+      {%- assign mins = words | divided_by: 220 | plus: 1 %}
+      <li class="reveal">
+        <a class="post-item" href="{{ post.url | relative_url }}">
+          <time class="pi-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
+          <div class="pi-body">
+            <h2>{{ post.title }}</h2>
+            <p>{% if post.description %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | normalize_whitespace | truncate: 180 }}{% endif %}</p>
+            <span class="pi-meta">{{ mins }} min read{% if post.tags.size > 0 %} · {{ post.tags | join: " · " }}{% endif %}</span>
+          </div>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+    {%- else %}
+    <div class="blog-empty reveal">
+      <p class="nf-line">$ ls ~/blog<br/>total 0</p>
+      <h2>First post incoming.</h2>
+      <p>Write-ups on labs, certifications and what breaking things responsibly has taught me are on the way. To be continued…</p>
+    </div>
+    {%- endif %}
+    <p class="blog-feed reveal">Follow along with the <a href="{{ '/blog/feed.xml' | relative_url }}">RSS / Atom feed</a>.</p>
+  </div>
+</section>

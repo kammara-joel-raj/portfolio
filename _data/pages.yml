@@ -49,6 +49,13 @@
   kind: attacker
   x: 45
   y: 180
+- id: blog
+  label: Blog
+  url: /blog/
+  more: true
+  host: WIKI01
+  x: 300
+  y: 40
 - id: contact
   label: Contact
   url: /#contact

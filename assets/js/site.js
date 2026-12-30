@@ -698,6 +698,9 @@
     document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && lb.hasAttribute('open')) closeLb(); });
   }
 
+  // the Offensive Active Directory list moved from /about/ to the CRTP certificate on /credentials/
+  if (PAGE === 'about' && location.hash === '#ad-skills') location.replace(BASE + 'credentials/#ad-skills');
+
   /* ---------- 404: show the address that wasn't found ---------- */
   var nfLine = byId('nf-line');
   if (nfLine) nfLine.textContent = '$ curl -I ' + decodeURI(location.pathname) + ' → 404 Not Found';
@@ -836,7 +839,7 @@
   document.addEventListener('click', function(e) {
     if (reduceMotion || !e.isTrusted) return;
     var t = e.target;
-    if (!t.closest || t.closest('a, button, input, textarea, select, label, summary, dialog, .hero, .term, #menu-panel, #map-panel, .site-nav, .burger-wrapper, .logo-wrapper, .stand-tabs, .chip, .pill')) return;
+    if (!t.closest || t.closest('a, button, input, textarea, select, label, summary, dialog, .hero, .term, .prose, .post-list, #menu-panel, #map-panel, .site-nav, .burger-wrapper, .logo-wrapper, .stand-tabs, .chip, .pill')) return;
     var sel = window.getSelection && window.getSelection();
     if (sel && String(sel).length) return;
     if (!oraLayer || oraLayer.childElementCount > 80) return;
@@ -883,9 +886,9 @@
     var history = [], hIdx = 0;
 
     var FILES = {
-      'about.txt': 'Kammara Joel Raj — offensive security engineer.\nB.Tech CSE, Andhra University (2026), First Class with Distinction.\nCRTA certified. Top 3% on TryHackMe. Based in India / Kuwait.\nGoal: red team operator.',
+      'about.txt': 'Kammara Joel Raj — offensive security engineer.\nB.Tech CSE, Andhra University (2026), First Class with Distinction.\nCRTP and CRTA certified. Top 3% on TryHackMe. Based in India / Kuwait.\nGoal: red team operator.',
       'experience.txt': '2026-09 → 2026-11  Ethical Hacking Intern            CyberXchange (remote)\n2026-05 → 2026-08  Information Security Associate   Vatins Systems, Hyderabad\n2025-05 → 2025-08  UI/UX Intern                     Combined Group, Kuwait',
-      'certs.txt': '[✓] CRTA  Certified Red Team Analyst        CyberWarFare Labs   Aug 2026\n[✓] Jr Penetration Tester path              TryHackMe           Aug 2026\n[…] CRTP  Certified Red Team Professional   Altered Security    in progress\n[…] CRTO  Certified Red Team Operator       Zero-Point Security in progress',
+      'certs.txt': '[✓] CRTP  Certified Red Team Professional   Altered Security    Dec 2026\n[✓] CRTA  Certified Red Team Analyst        CyberWarFare Labs   Aug 2026\n[✓] Jr Penetration Tester path              TryHackMe           Aug 2026\n[…] CRTO  Certified Red Team Operator       Zero-Point Security in progress',
       'contact.txt': 'email     kammarajoelraj@gmail.com\nphone     +91 70130 49874\nlinkedin  linkedin.com/in/joel-raj-kammara-71b091284\ngithub    github.com/kammara-joel-raj\nthm       tryhackme.com/p/kammarajoelraj',
       '.secret': 'ZmxhZ3tiNHMzNjRfMXNfbjB0XzNuY3J5cHQxMG59'
     };
@@ -931,7 +934,7 @@
           '  <span class="c">za warudo</span>       stop time\n' +
           '  <span class="c">resume</span> · <span class="c">contact</span> · <span class="c">clear</span>');
       },
-      whoami: function() { print('joel — offensive security engineer · CRTA · top 3% TryHackMe\n<span class="m">(you are guest. nice try.)</span>'); },
+      whoami: function() { print('joel — offensive security engineer · CRTP · CRTA · top 3% TryHackMe\n<span class="m">(you are guest. nice try.)</span>'); },
       ls: function(args) {
         var all = args.indexOf('-a') > -1 || args.indexOf('-la') > -1 || args.indexOf('-al') > -1;
         var names = Object.keys(FILES).filter(function(f) { return all || f.charAt(0) !== '.'; });
@@ -964,7 +967,8 @@
           '88/tcp    open   active-directory  <span class="m">(kerberoasting, as-rep, acl abuse)</span>\n' +
           '8080/tcp  open   burp-suite\n' +
           '8443/tcp  open   ai-ml  <span class="m">(tensorflow, pytorch, scikit-learn)</span>\n' +
-          '9001/tcp  filtered  crtp, crto  <span class="m">(in progress)</span>\n' +
+          '636/tcp   open   crtp  <span class="m">(certified)</span>\n' +
+          '9001/tcp  filtered  crto  <span class="m">(in progress)</span>\n' +
           '\nHost is up. <span class="c">Open to new opportunities.</span>');
       },
       submit: function(args) {

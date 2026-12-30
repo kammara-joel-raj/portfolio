@@ -3,6 +3,21 @@ title: Kammara Joel Raj
 url: https://kammara-joel-raj.github.io
 baseurl: /portfolio
 permalink: pretty
+# Blog: write a post as a Markdown file in _posts/, named YYYY-MM-DD-title.md (see _drafts/ for a start)
+plugins:
+  - jekyll-feed
+feed:
+  path: blog/feed.xml
+author: Kammara Joel Raj
+description: Thoughts and experience from offensive security work, by Kammara Joel Raj.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /blog/:title/
+      light: true
 exclude:
   - Gemfile
   - Gemfile.lock
