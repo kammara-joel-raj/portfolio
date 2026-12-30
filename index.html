@@ -5,171 +5,68 @@ title: "Kammara Joel Raj — portfolio page"
 description: "Kammara Joel Raj — CRTP- and CRTA-certified offensive security engineer. Web application penetration testing, Active Directory exploitation and red teaming. Top 3% on TryHackMe. Currently pursuing CRTO."
 og_description: "CRTP and CRTA certified. Top 3% on TryHackMe. I break into web apps and Active Directory, then show teams exactly how to fix them."
 ---
-<!-- HERO — the showreel -->
+<!-- HERO — hello, one line about the work, and the avatar -->
 <section class="hero" aria-label="Introduction">
   {% include contact-bar.html %}
-  <div class="reel" id="reel">
-
-    <section class="scene scene-who" data-i="0" aria-hidden="true">
-      <p class="scene-n">00 / 05</p>
-      <h2 class="scene-word"><span class="ln"><span>hello<em>.</em></span></span></h2>
-      <p class="scene-cap">That's me. Go on, drag me around.<small>$ whoami → joel raj</small></p>
-      <div class="scene-vis">
-        <div class="who-card" id="who-card">
-          <div class="who-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/joel-raj — whoami</span></div>
-          <div class="who-body">
-            <p class="who-q" aria-hidden="true">whoami ?</p>
-            <p class="who-name" aria-hidden="true"><span><i style="--r:-7deg;--y:0.03em">J</i><i style="--r:4deg;--y:-0.04em">o</i><i style="--r:-3deg;--y:0.02em">e</i><i style="--r:6deg;--y:0em">l</i></span><span><i style="--r:4deg;--y:-0.02em">R</i><i style="--r:-5deg;--y:0.03em">a</i><i style="--r:5deg;--y:-0.01em">j</i></span></p>
-            <div class="who-stage">
-              <span class="who-me" aria-hidden="true">me<svg viewBox="0 0 44 18"><path d="M2 10.5c6.5-2.2 14-3 22.4-1.6 4 .7 8.4 1.1 15.2-.6M31.4 3.2c2.9 1.8 5.6 3.6 8.4 5.6-2.7 2.1-5.6 4.4-8.6 6.6"/></svg></span>
-              <div class="av" id="av" tabindex="0" role="img" aria-label="Joel Raj's avatar — drag or grab me">
-                <div class="av-canvas">
-                  <img class="av-l av-ear-right" src="{{ site.baseurl }}/assets/avatar/ear-right.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                  <img class="av-l av-ear-left" src="{{ site.baseurl }}/assets/avatar/ear-left.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                  <img class="av-l av-head" src="{{ site.baseurl }}/assets/avatar/head.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                  <img class="av-l av-hair-back" src="{{ site.baseurl }}/assets/avatar/hair-back.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                  <div class="av-feat">
-                    <img class="av-l av-eyes av-x" data-eyes="blink" src="{{ site.baseurl }}/assets/avatar/eyes-blink.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                    <img class="av-l av-eyes av-x" data-eyes="happy" src="{{ site.baseurl }}/assets/avatar/eyes-happy.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                    <img class="av-l av-eyes av-x" data-eyes="laugh" src="{{ site.baseurl }}/assets/avatar/eyes-laugh.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                    <img class="av-l av-eyes av-x on" data-eyes="idle" src="{{ site.baseurl }}/assets/avatar/eyes-idle.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                    <img class="av-l av-nose" src="{{ site.baseurl }}/assets/avatar/nose.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                    <img class="av-l av-mouth av-x on" data-mouth="grin" src="{{ site.baseurl }}/assets/avatar/mouth-grin.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                    <img class="av-l av-mouth av-smile av-x" data-mouth="smile" src="{{ site.baseurl }}/assets/avatar/mouth-smile.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                    <img class="av-l av-mouth av-x" data-mouth="laugh" src="{{ site.baseurl }}/assets/avatar/mouth-laugh.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                    <img class="av-l av-mouth av-x" data-mouth="flat" src="{{ site.baseurl }}/assets/avatar/mouth-flat.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                    <img class="av-l av-mouth av-x" data-mouth="o" src="{{ site.baseurl }}/assets/avatar/mouth-o.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
-                  </div>
-                  <img class="av-l av-hair-front" src="{{ site.baseurl }}/assets/avatar/hair-front.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+  <div class="hero-main">
+    <div class="hero-copy">
+      <p class="hero-hi" aria-hidden="true"><span>hello<em>.</em></span></p>
+      <h1>Kammara Joel Raj — offensive security engineer. <span>I break into web apps and Active Directory, then show teams exactly how to fix them.</span></h1>
+      <div class="hero-actions">
+        <a class="cta-btn" href="#contact">
+          <span class="cta-btn-bg"></span>
+          <span class="cta-btn-text">Let's work together</span>
+          <span class="cta-btn-circle">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+        <a class="hero-more" href="{{ '/projects/' | relative_url }}">See my work</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="who-card" id="who-card">
+        <div class="who-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/joel-raj — whoami</span><em>go on, drag me around</em></div>
+        <div class="who-body">
+          <p class="who-q" aria-hidden="true">whoami ?</p>
+          <p class="who-name" aria-hidden="true"><span><i style="--r:-7deg;--y:0.03em">J</i><i style="--r:4deg;--y:-0.04em">o</i><i style="--r:-3deg;--y:0.02em">e</i><i style="--r:6deg;--y:0em">l</i></span><span><i style="--r:4deg;--y:-0.02em">R</i><i style="--r:-5deg;--y:0.03em">a</i><i style="--r:5deg;--y:-0.01em">j</i></span></p>
+          <div class="who-stage">
+            <span class="who-me" aria-hidden="true">me<svg viewBox="0 0 44 18"><path d="M2 10.5c6.5-2.2 14-3 22.4-1.6 4 .7 8.4 1.1 15.2-.6M31.4 3.2c2.9 1.8 5.6 3.6 8.4 5.6-2.7 2.1-5.6 4.4-8.6 6.6"/></svg></span>
+            <div class="av" id="av" tabindex="0" role="img" aria-label="Joel Raj's avatar — drag or grab me">
+              <div class="av-canvas">
+                <img class="av-l av-ear-right" src="{{ site.baseurl }}/assets/avatar/ear-right.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                <img class="av-l av-ear-left" src="{{ site.baseurl }}/assets/avatar/ear-left.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                <img class="av-l av-head" src="{{ site.baseurl }}/assets/avatar/head.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                <img class="av-l av-hair-back" src="{{ site.baseurl }}/assets/avatar/hair-back.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                <div class="av-feat">
+                  <img class="av-l av-eyes av-x" data-eyes="blink" src="{{ site.baseurl }}/assets/avatar/eyes-blink.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-eyes av-x" data-eyes="happy" src="{{ site.baseurl }}/assets/avatar/eyes-happy.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-eyes av-x" data-eyes="laugh" src="{{ site.baseurl }}/assets/avatar/eyes-laugh.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-eyes av-x on" data-eyes="idle" src="{{ site.baseurl }}/assets/avatar/eyes-idle.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-nose" src="{{ site.baseurl }}/assets/avatar/nose.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-mouth av-x on" data-mouth="grin" src="{{ site.baseurl }}/assets/avatar/mouth-grin.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-mouth av-smile av-x" data-mouth="smile" src="{{ site.baseurl }}/assets/avatar/mouth-smile.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-mouth av-x" data-mouth="laugh" src="{{ site.baseurl }}/assets/avatar/mouth-laugh.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-mouth av-x" data-mouth="flat" src="{{ site.baseurl }}/assets/avatar/mouth-flat.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
+                  <img class="av-l av-mouth av-x" data-mouth="o" src="{{ site.baseurl }}/assets/avatar/mouth-o.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
                 </div>
+                <img class="av-l av-hair-front" src="{{ site.baseurl }}/assets/avatar/hair-front.webp" alt="" width="768" height="768" draggable="false" decoding="async"/>
               </div>
             </div>
-            <div class="who-doodles" aria-hidden="true">
-              <figure class="doodle d-drag">
-                <svg viewBox="0 0 64 48"><path d="M11.4 11.6c-.4-3 2-5.5 5-5.4 2.8.1 4.9 2.6 4.6 5.4-.3 2.7-2.7 4.6-5.2 4.4-2.4-.2-4.2-2-4.4-4.4z"/><path d="M17.2 16.4c.8 5.2 2.8 10.6 5.6 15.4"/><path d="M22.8 31.8c-2.4 3.8-5.4 7.6-9 11.2M22.8 31.8c1.4 4 3.6 7.8 6.8 11.4"/><path d="M18.4 20.6c4.6.8 9.6.2 14-1.6M19.2 23.8c4.4-.2 8.8-1.4 13-3.4"/><path d="M32.4 19.6c7.2-2.6 14.6-4.8 22.6-6.4"/><path d="M55 13.2c2.6-.9 4.8 1.2 3.6 3.4-1 1.8-3.8 1.4-4.2-.6"/><path d="M4.6 23.4h4.6M3.6 28.6h5.6"/></svg>
-                <figcaption>drag</figcaption>
-              </figure>
-              <figure class="doodle d-grab">
-                <svg viewBox="0 0 64 48"><path d="M21.6 15.8c-1.8-5.6 2.8-11.4 9.2-11.8 6.6-.4 11.8 5 10.2 11.2-1 4-6.2 2.6-9.8 2.8-3.6.2-8.6 1.8-9.6-2.2z"/><path d="M26.6 10.6c.2.6.2 1.2 0 1.8M34.2 10.2c.2.6.2 1.2 0 1.8M27.8 14.2c1.8 1 3.8 1 5.6-.2"/><path d="M26.8 23.4c-.2-2.6 1.8-4.8 4.4-4.8 2.6 0 4.6 2.2 4.4 4.8-.2 2.4-2.2 4.2-4.6 4-2.2-.2-4-1.8-4.2-4z"/><path d="M31.2 28c-.4 4.2-.2 8.2.6 12.2"/><path d="M31.8 40.2c-2.6 2.4-5 4.6-7.8 6.4M31.8 40.2c2 2.4 4.4 4.6 7.4 6.4"/><path d="M30.8 30.4c-3.4-2.8-5.6-6.8-7-11.4M31.4 30.4c3.6-2.6 6.4-6.4 7.8-11"/></svg>
-                <figcaption>grab</figcaption>
-              </figure>
-            </div>
+          </div>
+          <div class="who-doodles" aria-hidden="true">
+            <figure class="doodle d-drag">
+              <svg viewBox="0 0 64 48"><path d="M11.4 11.6c-.4-3 2-5.5 5-5.4 2.8.1 4.9 2.6 4.6 5.4-.3 2.7-2.7 4.6-5.2 4.4-2.4-.2-4.2-2-4.4-4.4z"/><path d="M17.2 16.4c.8 5.2 2.8 10.6 5.6 15.4"/><path d="M22.8 31.8c-2.4 3.8-5.4 7.6-9 11.2M22.8 31.8c1.4 4 3.6 7.8 6.8 11.4"/><path d="M18.4 20.6c4.6.8 9.6.2 14-1.6M19.2 23.8c4.4-.2 8.8-1.4 13-3.4"/><path d="M32.4 19.6c7.2-2.6 14.6-4.8 22.6-6.4"/><path d="M55 13.2c2.6-.9 4.8 1.2 3.6 3.4-1 1.8-3.8 1.4-4.2-.6"/><path d="M4.6 23.4h4.6M3.6 28.6h5.6"/></svg>
+              <figcaption>drag</figcaption>
+            </figure>
+            <figure class="doodle d-grab">
+              <svg viewBox="0 0 64 48"><path d="M21.6 15.8c-1.8-5.6 2.8-11.4 9.2-11.8 6.6-.4 11.8 5 10.2 11.2-1 4-6.2 2.6-9.8 2.8-3.6.2-8.6 1.8-9.6-2.2z"/><path d="M26.6 10.6c.2.6.2 1.2 0 1.8M34.2 10.2c.2.6.2 1.2 0 1.8M27.8 14.2c1.8 1 3.8 1 5.6-.2"/><path d="M26.8 23.4c-.2-2.6 1.8-4.8 4.4-4.8 2.6 0 4.6 2.2 4.4 4.8-.2 2.4-2.2 4.2-4.6 4-2.2-.2-4-1.8-4.2-4z"/><path d="M31.2 28c-.4 4.2-.2 8.2.6 12.2"/><path d="M31.8 40.2c-2.6 2.4-5 4.6-7.8 6.4M31.8 40.2c2 2.4 4.4 4.6 7.4 6.4"/><path d="M30.8 30.4c-3.4-2.8-5.6-6.8-7-11.4M31.4 30.4c3.6-2.6 6.4-6.4 7.8-11"/></svg>
+              <figcaption>grab</figcaption>
+            </figure>
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="scene" data-i="1" aria-hidden="true">
-      <p class="scene-n">01 / 05</p>
-      <h2 class="scene-word"><span class="ln"><span>recon<em>.</em></span></span></h2>
-      <p class="scene-cap">Map the attack surface — ports, services, users, paths.<small>nmap · gobuster · LDAP enumeration</small></p>
-      <div class="scene-vis"><div class="v-log"><pre id="v-log"></pre></div></div>
-    </section>
-
-    <section class="scene" data-i="2" aria-hidden="true">
-      <p class="scene-n">02 / 05</p>
-      <h2 class="scene-word"><span class="ln"><span>exploit<em>.</em></span></span></h2>
-      <p class="scene-cap">Find the one input nobody checked.<small>SQL injection · XSS · IDOR · OWASP Top 10</small></p>
-      <div class="scene-vis">
-        <div class="v-exploit">
-          <div class="v-field"><label>POST /login — username</label><span class="v-type" style="--n:13">admin' OR 1=1</span></div>
-          <div class="v-shell">✓ foothold — shell as www-data</div>
-          <div class="v-resp">HTTP/1.1 302 Found<br/>Location: /dashboard<br/>Set-Cookie: session=…</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene" data-i="3" aria-hidden="true">
-      <p class="scene-n">03 / 05</p>
-      <h2 class="scene-word"><span class="ln"><span>escalate<em>.</em></span></span></h2>
-      <p class="scene-cap">Climb from a service account to the top.<small>Windows &amp; Linux privesc · lateral movement</small></p>
-      <div class="scene-vis">
-        <div class="v-ladder">
-          <div class="v-rung" style="--i:0"><span>www-data</span><span>web01</span></div>
-          <div class="v-rung" style="--i:1"><span>local admin</span><span>ws-014</span></div>
-          <div class="v-rung" style="--i:2"><span>svc_sql</span><span>sql01</span></div>
-          <div class="v-rung" style="--i:3"><span>Domain Admins</span><span>dc01</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene" data-i="4" aria-hidden="true">
-      <p class="scene-n">04 / 05</p>
-      <h2 class="scene-word"><span class="ln"><span>own the</span></span><span class="ln"><span>domain<em>.</em></span></span></h2>
-      <p class="scene-cap">Chain small weaknesses into one path to Domain Admin.<small>Kerberoasting · AS-REP roasting · ACL abuse</small></p>
-      <div class="scene-vis">
-        <svg class="v-graph" viewBox="0 0 560 360" aria-hidden="true">
-          <g>
-            <line class="e" x1="50" y1="180" x2="170" y2="290"/><line class="e" x1="170" y1="290" x2="300" y2="180"/>
-            <line class="e" x1="300" y1="180" x2="420" y2="290"/><line class="e" x1="420" y1="290" x2="510" y2="190"/>
-            <line class="e" x1="170" y1="70" x2="420" y2="70"/>
-            <line class="p" style="--i:0" x1="50" y1="180" x2="170" y2="70"/>
-            <line class="p" style="--i:1" x1="170" y1="70" x2="300" y2="180"/>
-            <line class="p" style="--i:2" x1="300" y1="180" x2="420" y2="70"/>
-            <line class="p" style="--i:3" x1="420" y1="70" x2="510" y2="190"/>
-          </g>
-          <g><circle cx="50" cy="180" r="14" style="fill:#cc4a40;stroke:#cc4a40"/><text x="50" y="216">you</text></g>
-          <g class="hit" style="--i:0"><circle cx="170" cy="70" r="14"/><text x="170" y="40">WEB01</text></g>
-          <g><circle cx="170" cy="290" r="14"/><text x="170" y="326">FW-EDGE</text></g>
-          <g class="hit" style="--i:1"><circle cx="300" cy="180" r="14"/><text x="300" y="216">WS-014</text></g>
-          <g class="hit" style="--i:2"><circle cx="420" cy="70" r="14"/><text x="420" y="40">SQL01</text></g>
-          <g><circle cx="420" cy="290" r="14"/><text x="420" y="326">FILE01</text></g>
-          <g class="hit dc" style="--i:3"><circle class="ring" cx="510" cy="190" r="18"/><circle cx="510" cy="190" r="18"/><text x="510" y="232">DC01</text></g>
-        </svg>
-      </div>
-    </section>
-
-    <section class="scene" data-i="5" aria-hidden="true">
-      <p class="scene-n">05 / 05</p>
-      <h2 class="scene-word"><span class="ln"><span>then fix</span></span><span class="ln"><span>it<em>.</em></span></span></h2>
-      <p class="scene-cap">Write the report that closes every door I opened.<small>findings · risk · remediation — for engineers and execs</small></p>
-      <div class="scene-vis">
-        <div class="v-fix">
-          <div class="v-report">
-            <h4>Remediation <span>pentest-report.pdf</span></h4>
-            <ul>
-              <li style="--i:0"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Parameterise the login query</li>
-              <li style="--i:1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Unique local admin passwords (LAPS)</li>
-              <li style="--i:2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Rotate svc_sql, enforce AES</li>
-              <li style="--i:3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Tighten ACLs on Domain Admins</li>
-            </ul>
-          </div>
-          <svg class="v-tbc" viewBox="0 0 380 56" aria-hidden="true">
-            <path fill="#f6b780" d="M0 28 L40 0 L40 13 L372 13 Q380 13 380 21 L380 35 Q380 43 372 43 L40 43 L40 56 Z"/>
-            <text x="214" y="35" text-anchor="middle" fill="#0d0c0f" font-family="Inter, sans-serif" font-size="19" font-weight="700" font-style="italic" letter-spacing="1.5">TO BE CONTINUED</text>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-  </div>
-
-  <div class="reel-foot">
-    <div class="reel-intro">
-      <h1>Kammara Joel Raj — offensive security engineer. <span>I break into web apps and Active Directory, then show teams exactly how to fix them.</span></h1>
-      <a class="cta-btn" href="#contact">
-        <span class="cta-btn-bg"></span>
-        <span class="cta-btn-text">Let's work together</span>
-        <span class="cta-btn-circle">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 13L13 5M13 5H6M13 5V12" stroke="#e6e7e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-      </a>
-    </div>
-    <div class="reel-ctl">
-      <div class="segs" id="segs" aria-label="Reel scenes">
-        <button class="seg" data-i="0"><i><b></b></i><span>whoami</span></button>
-        <button class="seg" data-i="1"><i><b></b></i><span>recon</span></button>
-        <button class="seg" data-i="2"><i><b></b></i><span>exploit</span></button>
-        <button class="seg" data-i="3"><i><b></b></i><span>escalate</span></button>
-        <button class="seg" data-i="4"><i><b></b></i><span>own</span></button>
-        <button class="seg" data-i="5"><i><b></b></i><span>fix</span></button>
-      </div>
-      <button class="pp" id="pp" aria-label="Pause reel">
-        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
-        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
-      </button>
     </div>
   </div>
 
@@ -180,7 +77,6 @@ og_description: "CRTP and CRTA certified. Top 3% on TryHackMe. I break into web 
     </div>
   </div>
 </section>
-<div class="reel-cursor" id="reel-cursor" aria-hidden="true">pause</div>
 
 <!-- ABOUT — the short version; the rest is on /about/ -->
 <section class="section home-sec" id="about">

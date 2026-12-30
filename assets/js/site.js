@@ -214,335 +214,235 @@
     document.querySelectorAll('.mm-node.pivoting').forEach(function(a) { a.classList.remove('pivoting'); });
   });
 
-  /* ---------- Hero showreel (home page only) ---------- */
+  /* ---------- Hero (home page only): the avatar (drag / grab) and a light that follows the pointer ---------- */
   var hero = document.querySelector('.hero');
-  var reel = hero ? (function() {
-    var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
-    var segs = Array.prototype.slice.call(document.querySelectorAll('.seg'));
-    var pp = document.getElementById('pp');
-    var cursorEl = document.getElementById('reel-cursor');
-    var DUR = [7000, 4200, 4400, 4400, 4800, 6200];
-    var sceneIdx = -1, sceneElapsed = 0, reelPlaying = !reduceMotion, heroInView = true, lastT = null;
-    var reelHold = false; // set while someone is playing with the avatar on scene 00
-
-    // recon log + strip contents
-    var RECON_LOG = [
-      '<b>$ nmap -sC -sV 10.10.20.0/24</b>',
-      'PORT      STATE  SERVICE        VERSION',
-      '53/tcp    open   domain         Simple DNS Plus',
-      '88/tcp    open   kerberos-sec   Microsoft Windows Kerberos',
-      '135/tcp   open   msrpc          Microsoft Windows RPC',
-      '389/tcp   open   ldap           AD LDAP (corp.local)',
-      '443/tcp   open   https          nginx 1.18.0',
-      '445/tcp   open   microsoft-ds',
-      '1433/tcp  open   ms-sql-s       SQL Server 2019',
-      '<b>$ gobuster dir -u https://web01 -w common.txt</b>',
-      '/login     (Status: 200)',
-      '/admin     (Status: 302)',
-      '/api/users (Status: 200)',
-      '/backup    (Status: 403)',
-      '<b>$ ldapsearch -x -b "dc=corp,dc=local"</b>',
-      '<i>[+]</i> 214 users · 38 groups · 61 computers',
-      '<i>[+]</i> SPN: MSSQLSvc/sql01.corp.local  (svc_sql)',
-      '<i>[+]</i> DONT_REQ_PREAUTH: j.doe',
-      ''
-    ];
-    var logHtml = RECON_LOG.join('\n');
-    document.getElementById('v-log').innerHTML = logHtml + '\n' + logHtml;
-    // (the name / location strip is plain HTML in index.html, so it scrolls even without JavaScript)
-
-    // attack-path line lengths for the draw-on animation
-    document.querySelectorAll('.v-graph .p').forEach(function(l) {
-      var len = Math.hypot(l.x2.baseVal.value - l.x1.baseVal.value, l.y2.baseVal.value - l.y1.baseVal.value);
-      l.style.setProperty('--len', len.toFixed(1));
-    });
-
-    function setFill(i, k) { segs[i].querySelector('b').style.transform = 'scaleX(' + k + ')'; }
-    function goScene(i) {
-      if (i === sceneIdx) return;
-      var prev = scenes[sceneIdx];
-      if (prev) {
-        prev.classList.remove('on'); prev.classList.add('out'); prev.setAttribute('aria-hidden', 'true');
-        setTimeout(function() { prev.classList.remove('out'); }, 650);
-      }
-      sceneIdx = i; sceneElapsed = 0;
-      var s = scenes[i];
-      s.classList.remove('out'); void s.offsetWidth; s.classList.add('on'); s.setAttribute('aria-hidden', 'false');
-      segs.forEach(function(g, j) { g.classList.toggle('on', j === i); setFill(j, j < i ? 1 : 0); g.setAttribute('aria-current', j === i ? 'step' : 'false'); });
-    }
-    function setPlaying(p) {
-      reelPlaying = p;
-      hero.classList.toggle('paused', !p);
-      pp.setAttribute('aria-label', p ? 'Pause reel' : 'Play reel');
-      cursorEl.textContent = p ? 'pause' : 'play';
-    }
-    function reelTick(t) {
-      if (lastT === null) lastT = t;
-      var dt = Math.min(64, t - lastT); lastT = t;
-      if (reelPlaying && heroInView && !document.hidden && !reelHold) {
-        sceneElapsed += dt;
-        if (sceneElapsed >= DUR[sceneIdx]) goScene((sceneIdx + 1) % scenes.length);
-        setFill(sceneIdx, Math.min(1, sceneElapsed / DUR[sceneIdx]));
-      }
-      requestAnimationFrame(reelTick);
-    }
-    // start right away, or as the splash boxes slide off on a first visit
-    setTimeout(function() { goScene(0); setPlaying(!reduceMotion); requestAnimationFrame(reelTick); }, root.classList.contains('splash-on') ? 250 : 0);
-
-    segs.forEach(function(g) { g.addEventListener('click', function(e) { e.stopPropagation(); goScene(+g.getAttribute('data-i')); }); });
-    pp.addEventListener('click', function(e) { e.stopPropagation(); setPlaying(!reelPlaying); });
-    document.getElementById('reel').addEventListener('click', function() { setPlaying(!reelPlaying); });
-    new IntersectionObserver(function(en) { heroInView = en[0].isIntersecting; }).observe(hero);
-
-    // custom "pause / play" cursor over the reel
-    var curX = -200, curY = -200, tgtX = -200, tgtY = -200, overReel = false;
-    var reelEl = document.getElementById('reel');
-    reelEl.addEventListener('pointermove', function(e) {
+  (function() {
+    if (!hero) return;
+    hero.addEventListener('pointermove', function(e) {
       if (e.pointerType !== 'mouse') return;
-      tgtX = e.clientX; tgtY = e.clientY;
-      // the whoami card has its own cursor (grab), so hide the pause/play label over it
-      if (e.target.closest && e.target.closest('.who-card')) { overReel = false; cursorEl.classList.remove('show'); return; }
-      if (!overReel) { overReel = true; curX = tgtX; curY = tgtY; cursorEl.classList.add('show'); }
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--cx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--cy', (e.clientY - r.top) + 'px');
     });
-    reelEl.addEventListener('pointerleave', function() { overReel = false; cursorEl.classList.remove('show'); });
-    (function follow() {
-      curX += (tgtX - curX) * 0.22; curY += (tgtY - curY) * 0.22;
-      cursorEl.style.left = curX + 'px'; cursorEl.style.top = curY + 'px';
-      requestAnimationFrame(follow);
-    })();
+    var card = document.getElementById('who-card');
+    var av = document.getElementById('av');
+    if (!card || !av) return;
+    var canvas = av.querySelector('.av-canvas');
+    var eyesEls = {}, mouthEls = {};
+    av.querySelectorAll('[data-eyes]').forEach(function(el) { eyesEls[el.getAttribute('data-eyes')] = el; });
+    av.querySelectorAll('[data-mouth]').forEach(function(el) { mouthEls[el.getAttribute('data-mouth')] = el; });
 
-    /* ---------- Scene 00: whoami avatar (drag / grab) ---------- */
-    (function() {
-      var scene = document.querySelector('.scene-who');
-      var card = document.getElementById('who-card');
-      var av = document.getElementById('av');
-      if (!scene || !card || !av) return;
-      var canvas = av.querySelector('.av-canvas');
-      var eyesEls = {}, mouthEls = {};
-      av.querySelectorAll('[data-eyes]').forEach(function(el) { eyesEls[el.getAttribute('data-eyes')] = el; });
-      av.querySelectorAll('[data-mouth]').forEach(function(el) { mouthEls[el.getAttribute('data-mouth')] = el; });
+    var active = false, frozen = false, running = false, lastFrame = null;
+    var hovering = false, dragging = false, blinking = false;
+    var temp = null, tempUntil = 0, tempTimer = null, blinkTimer = null, hoverAt = 0, hoverTimer = null;
+    var S = { x: 0, y: 0, vx: 0, vy: 0, rot: 0, vrot: 0, sc: 1, vsc: 0, sq: 0, vsq: 0, px: 0, py: 0, tpx: 0, tpy: 0 };
+    var drag = null, B = { x0: -1e4, x1: 1e4, y0: -1e4, y1: 1e4 };
+    var curEyes = 'idle', curMouth = 'grin', restMouth = 'grin', restTimer = null;
+    var HELD = 0.82; // size while you're holding him
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
-      var active = false, frozen = false, running = false, lastFrame = null;
-      var hovering = false, overCard = false, dragging = false, focusHold = false, blinking = false;
-      var temp = null, tempUntil = 0, tempTimer = null, blinkTimer = null, hoverAt = 0, hoverTimer = null;
-      var S = { x: 0, y: 0, vx: 0, vy: 0, rot: 0, vrot: 0, sc: 1, vsc: 0, sq: 0, vsq: 0, px: 0, py: 0, tpx: 0, tpy: 0 };
-      var drag = null, B = { x0: -1e4, x1: 1e4, y0: -1e4, y1: 1e4 };
-      var curEyes = 'idle', curMouth = 'grin', restMouth = 'grin', restTimer = null;
-      var HELD = 0.82; // size while you're holding him
-      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-
-      // expressions: one eyes layer + one mouth layer visible at a time
-      function setFace(e, m) {
-        if (e !== curEyes) { eyesEls[curEyes].classList.remove('on'); eyesEls[e].classList.add('on'); curEyes = e; }
-        if (m !== curMouth) { mouthEls[curMouth].classList.remove('on'); mouthEls[m].classList.add('on'); curMouth = m; }
-      }
-      function renderFace() {
-        if (frozen) return;
-        var e = 'idle', m = restMouth, t = temp && Date.now() < tempUntil;
-        if (t) { e = temp[0]; m = temp[1]; }                                     // laugh after a grab / throw
-        else if (dragging) { e = 'happy'; m = 'flat'; }                          // held: screwed-up eyes, tight mouth
-        else if (hovering && Date.now() - hoverAt < 1400) { m = 'o'; }           // pointer moving over him: "ooh"
-        if (blinking && !t && !dragging) e = 'blink';
-        setFace(e, m);
-      }
-      function showTemp(e, m, ms) {
-        temp = [e, m]; tempUntil = Date.now() + ms; renderFace();
-        clearTimeout(tempTimer); tempTimer = setTimeout(function() { temp = null; renderFace(); }, ms);
-      }
-      function poke() { // any interaction starts his resting cycle again from the grin
-        restMouth = 'grin'; scheduleRest();
-      }
-      function scheduleBlink() {
-        clearTimeout(blinkTimer);
-        if (!active || reduceMotion) return;
-        blinkTimer = setTimeout(function() {
-          if (!frozen && !dragging && !temp && !reduceMotion) {
-            blinking = true; renderFace();
-            setTimeout(function() { blinking = false; renderFace(); }, 120);
-          }
-          scheduleBlink();
-        }, 3000 + Math.random() * 3000);
-      }
-      // at rest he cycles: big grin -> closed smile -> plain face, 3 s each
-      var REST = ['grin', 'smile', 'flat'], REST_MS = 3000;
-      function scheduleRest() {
-        clearTimeout(restTimer);
-        if (!active) return;
-        restTimer = setTimeout(function() {
-          if (!frozen) { restMouth = REST[(REST.indexOf(restMouth) + 1) % REST.length]; renderFace(); }
-          scheduleRest();
-        }, REST_MS);
-      }
-      function updateHold() { reelHold = active && (overCard || dragging || focusHold); }
-
-      // physics: springs while released, direct manipulation while held
-      function apply() {
-        var sx = S.sc * (1 + 0.1 * S.sq), sy = S.sc * (1 - 0.1 * S.sq);
-        av.style.transform = 'translate3d(' + S.x.toFixed(2) + 'px,' + S.y.toFixed(2) + 'px,0) rotate(' + S.rot.toFixed(2) + 'deg) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
-        canvas.style.setProperty('--px', S.px.toFixed(3));
-        canvas.style.setProperty('--py', S.py.toFixed(3));
-      }
-      function spring(pos, vel, target, k, c, dt) { vel += (-k * (pos - target) - c * vel) * dt; return [pos + vel * dt, vel]; }
-      function step(t) {
-        if (!active || frozen) { running = false; lastFrame = null; return; }
-        var dt = lastFrame === null ? 1 / 60 : Math.min(1 / 30, (t - lastFrame) / 1000), r;
-        lastFrame = t;
-        if (dragging) { // held: he shrinks in your grip and leans the way he's pulled
-          S.rot += (drag.rotT - S.rot) * Math.min(1, dt * 14);
-          S.sc += (HELD - S.sc) * Math.min(1, dt * 20);
-          drag.rotT *= Math.pow(0.03, dt); // ease the tilt back when the pointer stops
-        } else {        // let go: he flies home and pops back to full size with a little overshoot
-          r = spring(S.x, S.vx, 0, 240, 17, dt); S.x = r[0]; S.vx = r[1];
-          r = spring(S.y, S.vy, 0, 240, 17, dt); S.y = r[0]; S.vy = r[1];
-          if (S.x < B.x0 || S.x > B.x1) { S.x = clamp(S.x, B.x0, B.x1); S.vx *= -0.4; }
-          if (S.y < B.y0 || S.y > B.y1) { S.y = clamp(S.y, B.y0, B.y1); S.vy *= -0.4; }
-          r = spring(S.rot, S.vrot, 0, 160, 12, dt); S.rot = r[0]; S.vrot = r[1];
-          r = spring(S.sc, S.vsc, 1, 300, 13, dt); S.sc = r[0]; S.vsc = r[1];
+    // expressions: one eyes layer + one mouth layer visible at a time
+    function setFace(e, m) {
+      if (e !== curEyes) { eyesEls[curEyes].classList.remove('on'); eyesEls[e].classList.add('on'); curEyes = e; }
+      if (m !== curMouth) { mouthEls[curMouth].classList.remove('on'); mouthEls[m].classList.add('on'); curMouth = m; }
+    }
+    function renderFace() {
+      if (frozen) return;
+      var e = 'idle', m = restMouth, t = temp && Date.now() < tempUntil;
+      if (t) { e = temp[0]; m = temp[1]; }                                     // laugh after a grab / throw
+      else if (dragging) { e = 'happy'; m = 'flat'; }                          // held: screwed-up eyes, tight mouth
+      else if (hovering && Date.now() - hoverAt < 1400) { m = 'o'; }           // pointer moving over him: "ooh"
+      if (blinking && !t && !dragging) e = 'blink';
+      setFace(e, m);
+    }
+    function showTemp(e, m, ms) {
+      temp = [e, m]; tempUntil = Date.now() + ms; renderFace();
+      clearTimeout(tempTimer); tempTimer = setTimeout(function() { temp = null; renderFace(); }, ms);
+    }
+    function poke() { // any interaction starts his resting cycle again from the grin
+      restMouth = 'grin'; scheduleRest();
+    }
+    function scheduleBlink() {
+      clearTimeout(blinkTimer);
+      if (!active || reduceMotion) return;
+      blinkTimer = setTimeout(function() {
+        if (!frozen && !dragging && !temp && !reduceMotion) {
+          blinking = true; renderFace();
+          setTimeout(function() { blinking = false; renderFace(); }, 120);
         }
-        r = spring(S.sq, S.vsq, 0, 520, 16, dt); S.sq = r[0]; S.vsq = r[1];
-        S.px += (S.tpx - S.px) * Math.min(1, dt * 10); S.py += (S.tpy - S.py) * Math.min(1, dt * 10);
-        apply();
-        var rest = !dragging && Math.abs(S.x) + Math.abs(S.y) < 0.05 && Math.abs(S.vx) + Math.abs(S.vy) < 0.05 &&
-          Math.abs(S.rot) < 0.02 && Math.abs(S.vrot) < 0.05 && Math.abs(S.sc - 1) < 0.0005 && Math.abs(S.vsc) < 0.005 &&
-          Math.abs(S.sq) < 0.001 && Math.abs(S.vsq) < 0.01 && Math.abs(S.tpx - S.px) + Math.abs(S.tpy - S.py) < 0.004;
-        if (rest) {
-          S.x = S.y = S.vx = S.vy = S.rot = S.vrot = S.vsc = S.sq = S.vsq = 0; S.sc = 1; S.px = S.tpx; S.py = S.tpy;
-          apply(); running = false; lastFrame = null; return;
-        }
-        requestAnimationFrame(step);
-      }
-      function kick() { if (!running && active && !frozen) { running = true; lastFrame = null; requestAnimationFrame(step); } }
-      function home() { // reduced motion: fade out, jump home, fade back in
-        av.classList.add('av-fade');
-        setTimeout(function() { S.x = S.y = S.rot = S.sq = 0; S.sc = 1; apply(); av.classList.remove('av-fade'); }, 160);
-      }
-      function squish() { // a grab / Enter: dip, pop back with a squash, and laugh
-        poke(); showTemp('laugh', 'laugh', 600);
-        if (reduceMotion) return;
-        S.sc = Math.min(S.sc, 0.86); S.vsc = 0; S.sq = 1; S.vsq = 0; kick();
-      }
+        scheduleBlink();
+      }, 3000 + Math.random() * 3000);
+    }
+    // at rest he cycles: big grin -> closed smile -> plain face, 3 s each
+    var REST = ['grin', 'smile', 'flat'], REST_MS = 3000;
+    function scheduleRest() {
+      clearTimeout(restTimer);
+      if (!active) return;
+      restTimer = setTimeout(function() {
+        if (!frozen) { restMouth = REST[(REST.indexOf(restMouth) + 1) % REST.length]; renderFace(); }
+        scheduleRest();
+      }, REST_MS);
+    }
 
-      // DRAG + GRAB (pointer events; the reel never sees these clicks)
-      av.addEventListener('pointerdown', function(e) {
-        e.stopPropagation();
-        if (!active || frozen || (e.pointerType === 'mouse' && e.button !== 0)) return;
-        e.preventDefault();
-        try { av.setPointerCapture(e.pointerId); } catch (err) {}
-        var sr = av.offsetParent.getBoundingClientRect(), h = hero.getBoundingClientRect();
-        var L = sr.left + av.offsetLeft, T = sr.top + av.offsetTop;
-        B = { x0: h.left - L, x1: h.right - (L + av.offsetWidth), y0: h.top - T, y1: h.bottom - (T + av.offsetHeight) };
-        var now = performance.now();
-        drag = { id: e.pointerId, ox: e.clientX - S.x, oy: e.clientY - S.y, x0: e.clientX, y0: e.clientY, t0: now, moved: false, rotT: S.rot, samples: [[now, e.clientX, e.clientY]] };
-        dragging = true; S.vx = S.vy = 0;
-        av.classList.add('dragging'); hero.classList.add('av-grabbing');
-        poke(); updateHold(); renderFace();
-        if (!reduceMotion) kick(); // reduced motion: the avatar just follows the pointer, no lift or tilt
-      });
-      av.addEventListener('pointermove', function(e) {
-        if (!drag || e.pointerId !== drag.id || frozen) return;
-        var now = performance.now();
-        if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 5) drag.moved = true;
-        S.x = clamp(e.clientX - drag.ox, B.x0, B.x1);
-        S.y = clamp(e.clientY - drag.oy, B.y0, B.y1);
-        drag.samples.push([now, e.clientX, e.clientY]);
-        while (drag.samples.length > 2 && now - drag.samples[0][0] > 100) drag.samples.shift();
-        var prev = drag.samples[drag.samples.length - 2];
-        if (!reduceMotion) drag.rotT = clamp((e.clientX - prev[1]) / Math.max(1, now - prev[0]) * 10, -16, 16);
-        if (reduceMotion) apply(); else kick();
-      });
-      function endDrag(e) {
-        if (!drag || (e && e.pointerId !== drag.id)) return;
-        if (e) e.stopPropagation();
-        var d = drag, now = performance.now();
-        drag = null; dragging = false;
-        av.classList.remove('dragging'); hero.classList.remove('av-grabbing');
-        try { av.releasePointerCapture(d.id); } catch (err) {}
-        var a = d.samples[0], b = d.samples[d.samples.length - 1], span = Math.max(16, b[0] - a[0]);
-        var fresh = now - b[0] < 80;
-        var vx = fresh ? (b[1] - a[1]) / span * 1000 : 0, vy = fresh ? (b[2] - a[2]) / span * 1000 : 0;
-        if (!d.moved && now - d.t0 < 300) { poke(); showTemp('laugh', 'laugh', 600); if (!reduceMotion) { S.sq = 1; S.vsq = 0; } } // GRAB: quick click / tap
-        else showTemp('laugh', 'laugh', 750);                                 // DRAG: laughs all the way home
-        if (reduceMotion) { if (d.moved) home(); }
-        else { S.vx = clamp(vx, -2600, 2600); S.vy = clamp(vy, -2600, 2600); S.vrot += clamp(vx / 40, -60, 60); kick(); }
-        overCard = card.matches(':hover');
-        updateHold(); renderFace(); poke();
+    // physics: springs while released, direct manipulation while held
+    function apply() {
+      var sx = S.sc * (1 + 0.1 * S.sq), sy = S.sc * (1 - 0.1 * S.sq);
+      av.style.transform = 'translate3d(' + S.x.toFixed(2) + 'px,' + S.y.toFixed(2) + 'px,0) rotate(' + S.rot.toFixed(2) + 'deg) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
+      canvas.style.setProperty('--px', S.px.toFixed(3));
+      canvas.style.setProperty('--py', S.py.toFixed(3));
+    }
+    function spring(pos, vel, target, k, c, dt) { vel += (-k * (pos - target) - c * vel) * dt; return [pos + vel * dt, vel]; }
+    function step(t) {
+      if (!active || frozen) { running = false; lastFrame = null; return; }
+      var dt = lastFrame === null ? 1 / 60 : Math.min(1 / 30, (t - lastFrame) / 1000), r;
+      lastFrame = t;
+      if (dragging) { // held: he shrinks in your grip and leans the way he's pulled
+        S.rot += (drag.rotT - S.rot) * Math.min(1, dt * 14);
+        S.sc += (HELD - S.sc) * Math.min(1, dt * 20);
+        drag.rotT *= Math.pow(0.03, dt); // ease the tilt back when the pointer stops
+      } else {        // let go: he flies home and pops back to full size with a little overshoot
+        r = spring(S.x, S.vx, 0, 240, 17, dt); S.x = r[0]; S.vx = r[1];
+        r = spring(S.y, S.vy, 0, 240, 17, dt); S.y = r[0]; S.vy = r[1];
+        if (S.x < B.x0 || S.x > B.x1) { S.x = clamp(S.x, B.x0, B.x1); S.vx *= -0.4; }
+        if (S.y < B.y0 || S.y > B.y1) { S.y = clamp(S.y, B.y0, B.y1); S.vy *= -0.4; }
+        r = spring(S.rot, S.vrot, 0, 160, 12, dt); S.rot = r[0]; S.vrot = r[1];
+        r = spring(S.sc, S.vsc, 1, 300, 13, dt); S.sc = r[0]; S.vsc = r[1];
       }
-      av.addEventListener('pointerup', endDrag);
-      av.addEventListener('pointercancel', endDrag);
-      av.addEventListener('lostpointercapture', endDrag);
-      av.addEventListener('click', function(e) { e.stopPropagation(); });
-      function hoverMove() { // the "o" face lasts while the pointer keeps moving over him
-        hoverAt = Date.now(); renderFace();
-        clearTimeout(hoverTimer); hoverTimer = setTimeout(renderFace, 1450);
-      }
-      av.addEventListener('pointerenter', function(e) { if (e.pointerType === 'mouse') { hovering = true; poke(); hoverMove(); } });
-      av.addEventListener('pointermove', function(e) { if (hovering && !drag && e.pointerType === 'mouse' && Date.now() - hoverAt > 120) hoverMove(); });
-      av.addEventListener('pointerleave', function() { hovering = false; clearTimeout(hoverTimer); renderFace(); });
-
-      // the card: hold the reel on this scene, hide the pause/play cursor, swallow clicks
-      card.addEventListener('pointerenter', function() { overCard = true; updateHold(); cursorEl.classList.remove('show'); });
-      card.addEventListener('pointerleave', function() { overCard = false; updateHold(); });
-      card.addEventListener('click', function(e) { e.stopPropagation(); });
-      card.querySelector('.d-grab').addEventListener('click', function() { if (active && !frozen) squish(); });
-      card.querySelector('.d-drag').addEventListener('click', function() {
-        if (!active || frozen) return;
-        poke(); showTemp('happy', 'flat', 450);
-        setTimeout(function() { if (active && !frozen && !dragging) showTemp('laugh', 'laugh', 500); }, 450);
-        if (!reduceMotion) { S.vx -= 700; S.vy += 600; S.vrot -= 140; S.sc = Math.min(S.sc, 0.9); kick(); }
-      });
-
-      // keyboard: Enter / Space squish, arrows nudge (then it springs back)
-      av.addEventListener('keydown', function(e) {
-        if (!active || frozen) return;
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); squish(); return; }
-        var dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
-        if (!dir) return;
-        e.preventDefault(); poke();
-        showTemp('laugh', 'laugh', 450);
-        if (reduceMotion) return;
-        B = { x0: -1e4, x1: 1e4, y0: -1e4, y1: 1e4 };
-        S.vx += dir[0] * 900; S.vy += dir[1] * 900; S.vrot += dir[0] * 120; kick();
-      });
-      av.addEventListener('focus', function() { focusHold = av.matches(':focus-visible'); updateHold(); });
-      av.addEventListener('blur', function() { focusHold = false; updateHold(); });
-
-      // he looks at the pointer: eyes, nose and mouth slide toward it (less up/down, so they stay below the hairline)
-      hero.addEventListener('pointermove', function(e) {
-        if (!active || frozen || reduceMotion || e.pointerType !== 'mouse') return;
-        var r = av.getBoundingClientRect();
-        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), dist = Math.hypot(dx, dy) || 1;
-        var k = Math.min(1, dist / 300);
-        // the face is narrower on his left (the hair covers it) and short above the eyes, so those ways travel less
-        S.tpx = dx / dist * k * (dx < 0 ? 0.5 : 1); S.tpy = dy / dist * k * (dy < 0 ? 0.35 : 0.6); kick();
-      });
-      hero.addEventListener('pointerleave', function() { S.tpx = S.tpy = 0; kick(); });
-
-      // only run while scene 00 is on screen; reset everything when it leaves
-      function setActive(on) {
-        if (on === active) return;
-        active = on;
-        if (on) { restMouth = 'grin'; renderFace(); scheduleBlink(); scheduleRest(); return; }
-        clearTimeout(blinkTimer); clearTimeout(tempTimer); clearTimeout(hoverTimer); clearTimeout(restTimer); restMouth = 'grin';
-        if (drag) { try { av.releasePointerCapture(drag.id); } catch (err) {} drag = null; }
-        temp = null; blinking = hovering = overCard = dragging = focusHold = false;
-        av.classList.remove('dragging', 'av-fade'); hero.classList.remove('av-grabbing');
-        S = { x: 0, y: 0, vx: 0, vy: 0, rot: 0, vrot: 0, sc: 1, vsc: 0, sq: 0, vsq: 0, px: 0, py: 0, tpx: 0, tpy: 0 };
-        apply(); renderFace(); updateHold();
-      }
-      new MutationObserver(function() { setActive(scene.classList.contains('on')); }).observe(scene, { attributes: true, attributeFilter: ['class'] });
-
-      // ZA WARUDO: the avatar freezes with everything else
-      new MutationObserver(function() {
-        var f = document.body.classList.contains('timestop');
-        if (f === frozen) return;
-        frozen = f;
-        if (!f) { renderFace(); kick(); }
-      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      r = spring(S.sq, S.vsq, 0, 520, 16, dt); S.sq = r[0]; S.vsq = r[1];
+      S.px += (S.tpx - S.px) * Math.min(1, dt * 10); S.py += (S.tpy - S.py) * Math.min(1, dt * 10);
       apply();
-    })();
+      var rest = !dragging && Math.abs(S.x) + Math.abs(S.y) < 0.05 && Math.abs(S.vx) + Math.abs(S.vy) < 0.05 &&
+        Math.abs(S.rot) < 0.02 && Math.abs(S.vrot) < 0.05 && Math.abs(S.sc - 1) < 0.0005 && Math.abs(S.vsc) < 0.005 &&
+        Math.abs(S.sq) < 0.001 && Math.abs(S.vsq) < 0.01 && Math.abs(S.tpx - S.px) + Math.abs(S.tpy - S.py) < 0.004;
+      if (rest) {
+        S.x = S.y = S.vx = S.vy = S.rot = S.vrot = S.vsc = S.sq = S.vsq = 0; S.sc = 1; S.px = S.tpx; S.py = S.tpy;
+        apply(); running = false; lastFrame = null; return;
+      }
+      requestAnimationFrame(step);
+    }
+    function kick() { if (!running && active && !frozen) { running = true; lastFrame = null; requestAnimationFrame(step); } }
+    function home() { // reduced motion: fade out, jump home, fade back in
+      av.classList.add('av-fade');
+      setTimeout(function() { S.x = S.y = S.rot = S.sq = 0; S.sc = 1; apply(); av.classList.remove('av-fade'); }, 160);
+    }
+    function squish() { // a grab / Enter: dip, pop back with a squash, and laugh
+      poke(); showTemp('laugh', 'laugh', 600);
+      if (reduceMotion) return;
+      S.sc = Math.min(S.sc, 0.86); S.vsc = 0; S.sq = 1; S.vsq = 0; kick();
+    }
 
-    return { setPlaying: setPlaying, playing: function() { return reelPlaying; } };
-  })() : null;
+    // DRAG + GRAB (pointer events)
+    av.addEventListener('pointerdown', function(e) {
+      e.stopPropagation();
+      if (!active || frozen || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      e.preventDefault();
+      try { av.setPointerCapture(e.pointerId); } catch (err) {}
+      var sr = av.offsetParent.getBoundingClientRect(), h = hero.getBoundingClientRect();
+      var L = sr.left + av.offsetLeft, T = sr.top + av.offsetTop;
+      B = { x0: h.left - L, x1: h.right - (L + av.offsetWidth), y0: h.top - T, y1: h.bottom - (T + av.offsetHeight) };
+      var now = performance.now();
+      drag = { id: e.pointerId, ox: e.clientX - S.x, oy: e.clientY - S.y, x0: e.clientX, y0: e.clientY, t0: now, moved: false, rotT: S.rot, samples: [[now, e.clientX, e.clientY]] };
+      dragging = true; S.vx = S.vy = 0;
+      av.classList.add('dragging'); hero.classList.add('av-grabbing');
+      poke(); renderFace();
+      if (!reduceMotion) kick(); // reduced motion: the avatar just follows the pointer, no lift or tilt
+    });
+    av.addEventListener('pointermove', function(e) {
+      if (!drag || e.pointerId !== drag.id || frozen) return;
+      var now = performance.now();
+      if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 5) drag.moved = true;
+      S.x = clamp(e.clientX - drag.ox, B.x0, B.x1);
+      S.y = clamp(e.clientY - drag.oy, B.y0, B.y1);
+      drag.samples.push([now, e.clientX, e.clientY]);
+      while (drag.samples.length > 2 && now - drag.samples[0][0] > 100) drag.samples.shift();
+      var prev = drag.samples[drag.samples.length - 2];
+      if (!reduceMotion) drag.rotT = clamp((e.clientX - prev[1]) / Math.max(1, now - prev[0]) * 10, -16, 16);
+      if (reduceMotion) apply(); else kick();
+    });
+    function endDrag(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      if (e) e.stopPropagation();
+      var d = drag, now = performance.now();
+      drag = null; dragging = false;
+      av.classList.remove('dragging'); hero.classList.remove('av-grabbing');
+      try { av.releasePointerCapture(d.id); } catch (err) {}
+      var a = d.samples[0], b = d.samples[d.samples.length - 1], span = Math.max(16, b[0] - a[0]);
+      var fresh = now - b[0] < 80;
+      var vx = fresh ? (b[1] - a[1]) / span * 1000 : 0, vy = fresh ? (b[2] - a[2]) / span * 1000 : 0;
+      if (!d.moved && now - d.t0 < 300) { poke(); showTemp('laugh', 'laugh', 600); if (!reduceMotion) { S.sq = 1; S.vsq = 0; } } // GRAB: quick click / tap
+      else showTemp('laugh', 'laugh', 750);                                 // DRAG: laughs all the way home
+      if (reduceMotion) { if (d.moved) home(); }
+      else { S.vx = clamp(vx, -2600, 2600); S.vy = clamp(vy, -2600, 2600); S.vrot += clamp(vx / 40, -60, 60); kick(); }
+      renderFace(); poke();
+    }
+    av.addEventListener('pointerup', endDrag);
+    av.addEventListener('pointercancel', endDrag);
+    av.addEventListener('lostpointercapture', endDrag);
+    av.addEventListener('click', function(e) { e.stopPropagation(); });
+    function hoverMove() { // the "o" face lasts while the pointer keeps moving over him
+      hoverAt = Date.now(); renderFace();
+      clearTimeout(hoverTimer); hoverTimer = setTimeout(renderFace, 1450);
+    }
+    av.addEventListener('pointerenter', function(e) { if (e.pointerType === 'mouse') { hovering = true; poke(); hoverMove(); } });
+    av.addEventListener('pointermove', function(e) { if (hovering && !drag && e.pointerType === 'mouse' && Date.now() - hoverAt > 120) hoverMove(); });
+    av.addEventListener('pointerleave', function() { hovering = false; clearTimeout(hoverTimer); renderFace(); });
+
+    // the doodles under him do what they say
+    card.querySelector('.d-grab').addEventListener('click', function() { if (active && !frozen) squish(); });
+    card.querySelector('.d-drag').addEventListener('click', function() {
+      if (!active || frozen) return;
+      poke(); showTemp('happy', 'flat', 450);
+      setTimeout(function() { if (active && !frozen && !dragging) showTemp('laugh', 'laugh', 500); }, 450);
+      if (!reduceMotion) { S.vx -= 700; S.vy += 600; S.vrot -= 140; S.sc = Math.min(S.sc, 0.9); kick(); }
+    });
+
+    // keyboard: Enter / Space squish, arrows nudge (then it springs back)
+    av.addEventListener('keydown', function(e) {
+      if (!active || frozen) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); squish(); return; }
+      var dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!dir) return;
+      e.preventDefault(); poke();
+      showTemp('laugh', 'laugh', 450);
+      if (reduceMotion) return;
+      B = { x0: -1e4, x1: 1e4, y0: -1e4, y1: 1e4 };
+      S.vx += dir[0] * 900; S.vy += dir[1] * 900; S.vrot += dir[0] * 120; kick();
+    });
+
+    // he looks at the pointer: eyes, nose and mouth slide toward it (less up/down, so they stay below the hairline)
+    hero.addEventListener('pointermove', function(e) {
+      if (!active || frozen || reduceMotion || e.pointerType !== 'mouse') return;
+      var r = av.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), dist = Math.hypot(dx, dy) || 1;
+      var k = Math.min(1, dist / 300);
+      // the face is narrower on his left (the hair covers it) and short above the eyes, so those ways travel less
+      S.tpx = dx / dist * k * (dx < 0 ? 0.5 : 1); S.tpy = dy / dist * k * (dy < 0 ? 0.35 : 0.6); kick();
+    });
+    hero.addEventListener('pointerleave', function() { S.tpx = S.tpy = 0; kick(); });
+
+    // only run while he is on screen; reset everything when he scrolls away
+    function setActive(on) {
+      if (on === active) return;
+      active = on;
+      if (on) { restMouth = 'grin'; renderFace(); scheduleBlink(); scheduleRest(); return; }
+      clearTimeout(blinkTimer); clearTimeout(tempTimer); clearTimeout(hoverTimer); clearTimeout(restTimer); restMouth = 'grin';
+      if (drag) { try { av.releasePointerCapture(drag.id); } catch (err) {} drag = null; }
+      temp = null; blinking = hovering = dragging = false;
+      av.classList.remove('dragging', 'av-fade'); hero.classList.remove('av-grabbing');
+      S = { x: 0, y: 0, vx: 0, vy: 0, rot: 0, vrot: 0, sc: 1, vsc: 0, sq: 0, vsq: 0, px: 0, py: 0, tpx: 0, tpy: 0 };
+      apply(); renderFace();
+    }
+    setActive(true);
+    new IntersectionObserver(function(en) { setActive(en[en.length - 1].isIntersecting); }).observe(hero);
+
+    // ZA WARUDO: the avatar freezes with everything else
+    new MutationObserver(function() {
+      var f = document.body.classList.contains('timestop');
+      if (f === frozen) return;
+      frozen = f;
+      if (!f) { renderFace(); kick(); }
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    apply();
+  })();
 
   /* ---------- Stands ---------- */
   var STANDS = [
@@ -698,6 +598,50 @@
     document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && lb.hasAttribute('open')) closeLb(); });
   }
 
+  /* ---------- Credentials: pick a certificate and it takes over the panel ---------- */
+  (function() {
+    var bar = byId('cred-tabs'); if (!bar) return;
+    var tabs = Array.prototype.slice.call(bar.querySelectorAll('.cred-tab'));
+    var panels = tabs.map(function(t) { return byId(t.getAttribute('href').slice(1)); });
+    bar.setAttribute('role', 'tablist');
+    tabs.forEach(function(t, i) {
+      t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', panels[i].id);
+      panels[i].setAttribute('role', 'tabpanel');
+    });
+    function pick(i, animate) {
+      tabs.forEach(function(t, k) {
+        t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1;
+        panels[k].classList.toggle('on', k === i); panels[k].classList.remove('swap');
+      });
+      if (animate) { void panels[i].offsetWidth; panels[i].classList.add('swap'); }
+    }
+    function current() { return panels.findIndex(function(p) { return p.classList.contains('on'); }); }
+    function open(i) { if (i !== current()) pick(i, true); history.replaceState(null, '', '#' + panels[i].id); }
+    tabs.forEach(function(t, i) {
+      t.addEventListener('click', function(e) { if (!plainClick(e)) return; e.preventDefault(); open(i); });
+    });
+    bar.addEventListener('keydown', function(e) { // arrows, Home and End move between certificates
+      var n = tabs.length, at = tabs.indexOf(document.activeElement); if (at < 0) return;
+      var to = { ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, Home: 0, End: n - 1 }[e.key];
+      if (e.key === ' ') to = at; if (to === undefined) return;
+      e.preventDefault(); to = (to + n) % n; open(to); tabs[to].focus();
+    });
+    // /credentials/#crta opens that certificate; a link to something inside one (#ad-skills) opens it and goes there
+    function fromHash() {
+      var el = location.hash && byId(location.hash.slice(1)), p = el && el.closest('.cred'), i = panels.indexOf(p);
+      if (i < 0) return false;
+      if (i !== current()) pick(i, false);
+      el.scrollIntoView({ behavior: 'instant', block: 'start' });
+      return true;
+    }
+    // jumping to a certificate leaves the row of tabs in view above it, clear of the nav
+    function leaveRoom() { panels.forEach(function(p) { p.style.scrollMarginTop = 112 + bar.offsetHeight + 'px'; }); }
+    leaveRoom(); window.addEventListener('resize', leaveRoom);
+    pick(0, false);
+    if (fromHash()) window.addEventListener('load', fromHash); // again once the images have settled the layout
+    window.addEventListener('hashchange', fromHash);
+  })();
+
   // the Offensive Active Directory list moved from /about/ to the CRTP certificate on /credentials/
   if (PAGE === 'about' && location.hash === '#ad-skills') location.replace(BASE + 'credentials/#ad-skills');
 
@@ -779,7 +723,7 @@
   var zwBtn = document.getElementById('zw-btn'), zwTip = document.getElementById('zw-tip');
   var zwSphere = document.getElementById('zw-sphere'), zwFlash = document.getElementById('zw-flash');
   var zwMain = document.getElementById('zw-main'), zwSub = document.getElementById('zw-sub');
-  var STOP_MS = 5000, stopped = false, zwBusy = false, zwTimer = null, reelWasPlaying = false, frozen = [];
+  var STOP_MS = 5000, stopped = false, zwBusy = false, zwTimer = null, frozen = [];
   function zwFlashText(main, sub) {
     zwMain.textContent = main; zwSub.textContent = sub;
     zwFlash.classList.remove('run'); void zwFlash.offsetWidth; zwFlash.classList.add('run');
@@ -799,7 +743,6 @@
     if (x == null) { x = r.left + r.width / 2; y = r.top + r.height / 2; }
     if (!stopped) {
       stopped = true;
-      reelWasPlaying = !!(reel && reel.playing()); if (reel) reel.setPlaying(false);
       document.body.style.setProperty('--zw-t', STOP_MS + 'ms');
       document.body.classList.add('timestop');
       zwBtn.setAttribute('aria-label', 'Resume time'); zwTip.textContent = 'Resume time';
@@ -812,7 +755,6 @@
       document.body.classList.remove('timestop');
       zwBtn.setAttribute('aria-label', 'Stop time (ZA WARUDO)'); zwTip.textContent = 'Stop time';
       zwFlashText('…and time resumes.', 'ora ora ora');
-      if (reelWasPlaying && reel) reel.setPlaying(true);
       frozen.forEach(function(a) { a.play(); }); frozen = [];
     }
     zwVis();
