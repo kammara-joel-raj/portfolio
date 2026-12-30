@@ -20,7 +20,7 @@
     <ul class="mm-list">
       {%- for p in site.data.pages %}
       <li class="mm-item" style="--x:{{ p.x }};--y:{{ p.y }}">
-        <a class="mm-node{% if p.kind %} mm-{{ p.kind }}{% endif %}" href="{{ p.url | relative_url }}" data-page="{{ p.id }}"{% if p.id == page.id %} aria-current="page"{% endif %}>
+        <a class="mm-node{% if p.kind %} mm-{{ p.kind }}{% endif %}" href="{{ p.url | relative_url }}" data-page="{{ p.id }}"{% if p.id == pid %} aria-current="page"{% endif %}>
           <span class="mm-dot" aria-hidden="true"></span>
           <span class="mm-txt"><b>{{ p.label }}</b><small aria-hidden="true">{{ p.host }}</small></span>
           <em class="mm-own"><span aria-hidden="true">owned</span><span class="sr-only">(visited)</span></em>

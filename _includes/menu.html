@@ -3,7 +3,7 @@
   <nav class="mn" aria-label="Main">
     <ul class="mn-list">
       {%- for p in site.data.pages %}
-      <li><a class="mn-link" href="{{ p.url | relative_url }}"{% if p.id == page.id %} aria-current="page"{% endif %}><span class="mn-dot" aria-hidden="true"></span>{{ p.label }}</a></li>
+      <li><a class="mn-link" href="{{ p.url | relative_url }}"{% if p.id == pid %} aria-current="page"{% endif %}><span class="mn-dot" aria-hidden="true"></span>{{ p.label }}</a></li>
       {%- endfor %}
     </ul>
   </nav>

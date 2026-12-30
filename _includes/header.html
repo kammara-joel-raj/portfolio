@@ -1,4 +1,4 @@
-{%- assign this_page = site.data.pages | where: "id", page.id | first -%}
+{%- assign this_page = site.data.pages | where: "id", pid | first -%}
 <!-- LOGO -->
 <div class="logo-wrapper">
   <div class="inner">
@@ -25,13 +25,13 @@
         <summary>More <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <ul class="sn-drop">
           {%- for q in site.data.pages %}{% if q.more %}
-          <li><a class="sn-link" href="{{ q.url | relative_url }}"{% if q.id == page.id %} aria-current="page"{% endif %}>{{ q.label }}</a></li>
+          <li><a class="sn-link" href="{{ q.url | relative_url }}"{% if q.id == pid %} aria-current="page"{% endif %}>{{ q.label }}</a></li>
           {%- endif %}{% endfor %}
         </ul>
       </details>
     </li>
     {%- endif %}
-    <li{% if p.more %} class="sn-wide"{% endif %}><a class="sn-link" href="{{ p.url | relative_url }}"{% if p.id == page.id %} aria-current="page"{% endif %}>{{ p.label }}</a></li>
+    <li{% if p.more %} class="sn-wide"{% endif %}><a class="sn-link" href="{{ p.url | relative_url }}"{% if p.id == pid %} aria-current="page"{% endif %}>{{ p.label }}</a></li>
     {%- endfor %}
   </ul>
   {% include owned-badge.html %}

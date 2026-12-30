@@ -1,7 +1,8 @@
+{%- assign pid = pid | default: page.id -%}
 <footer class="foot">
   <nav class="foot-nav" aria-label="All pages">
     {%- for p in site.data.pages %}
-    <a href="{{ p.url | relative_url }}"{% if p.id == page.id %} aria-current="page"{% endif %}>{{ p.label }}</a>
+    <a href="{{ p.url | relative_url }}"{% if p.id == pid %} aria-current="page"{% endif %}>{{ p.label }}</a>
     {%- endfor %}
   </nav>
   <span>© 2026 Kammara Joel Raj</span>
